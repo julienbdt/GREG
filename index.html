@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Agrég' SII-IC Trainer — Préparation Écrits</title>
+  <meta name="theme-color" content="#0f172a" />
+  <!-- KaTeX pour rendu LaTeX rapide et propre -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Desktop / Drawer Mobile -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-badge">SII</span>
+          <div>
+            <div class="brand-title">Agrég' Interne IC</div>
+            <div class="brand-sub">Objectif Écrits • 80/20</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Fermer le menu">✕</button>
+      </div>
+
+      <div class="sidebar-cta sprint-mobile-only-block">
+        <button class="btn-sprint-sidebar" id="sidebarSprintBtn">
+          ⚡ Sprint 5 min <span class="sprint-pill">Mobile</span>
+        </button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Tableau de bord</span>
+        </button>
+        <div class="nav-section-title">Les 8 modules</div>
+        <!-- Injecté dynamiquement par app.js -->
+        <div id="moduleNavItems"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-ghost btn-sm" id="themeToggleBtn">🌙 Mode sombre</button>
+        <div class="sync-row">
+          <button class="btn-ghost btn-xs" id="exportBtn" title="Exporter progression JSON">⬇ Export</button>
+          <label class="btn-ghost btn-xs" for="importInput" title="Importer progression JSON" style="cursor:pointer;">⬆ Import</label>
+          <input type="file" id="importInput" accept=".json" style="display:none;" />
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Ouvrir le menu">☰</button>
+        <div class="topbar-title" id="topbarTitle">Tableau de bord</div>
+        <div class="topbar-actions">
+          <span class="countdown-chip" id="countdownChip" title="Cliquer pour ajuster la date des écrits">J-??</span>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- Contenu injecté par app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Nav Mobile -->
+  <nav class="bottom-nav mobile-only" id="bottomNav">
+    <button class="bottom-nav-btn active" data-action="dashboard">
+      <span>📊</span><small>Accueil</small>
+    </button>
+    <button class="bottom-nav-btn" data-action="current-lessons">
+      <span>📘</span><small>Fiches</small>
+    </button>
+    <button class="bottom-nav-btn accent" data-action="sprint">
+      <span>⚡</span><small>Sprint 5m</small>
+    </button>
+    <button class="bottom-nav-btn" data-action="current-drills">
+      <span>✅</span><small>QCM</small>
+    </button>
+    <button class="bottom-nav-btn" data-action="menu">
+      <span>☰</span><small>Modules</small>
+    </button>
+  </nav>
+
+  <!-- Modal Sprint 5 min (Smartphone uniquement) -->
+  <div class="modal-overlay" id="sprintModal" aria-hidden="true">
+    <div class="modal-card sprint-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="sprintTitle">⚡ Sprint 5 minutes</h2>
+          <div class="sprint-meta" id="sprintMeta">Session rapide • Répétition ciblée</div>
+        </div>
+        <button class="icon-btn" id="closeSprintBtn" aria-label="Fermer">✕</button>
+      </div>
+      <div class="sprint-progress-bar"><div class="sprint-progress-fill" id="sprintProgressFill"></div></div>
+      <div class="modal-body" id="sprintBody"></div>
+    </div>
+  </div>
+
+  <!-- Registre global de données (aucun fetch/CORS nécessaire en file://) -->
+  <script>
+    window.AGREG_DATA = {};
+  </script>
+  <script src="data/maths.js"></script>
+  <script src="data/meca.js"></script>
+  <script src="data/elec.js"></script>
+  <script src="data/asserv.js"></script>
+  <script src="data/info.js"></script>
+  <script src="data/construction.js"></script>
+  <script src="data/energetique.js"></script>
+  <script src="data/pedago.js"></script>
+
+  <script src="js/drills.js"></script>
+  <script src="js/simulators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
