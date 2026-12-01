@@ -3,9 +3,10 @@
    ========================================================================== */
 (function () {
   const STORAGE_KEY = "agreg_sii_ic_state_v1";
-  const SYNC_URL_KEY = "agreg_sii_ic_sync_url_v1";
-  // 👇 COLLE TON URL GOOGLE APPS SCRIPT ICI ENTRE LES GUILLEMETS 👇
-  const CLOUD_SYNC_URL = "[https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQhTelCPaFb0ieE3SaC4gdNOBztM0aza8tI4UJk1kG7l_2TjAZ9OJ9thVvIU7XFrTmCRxohcjXd5vFxhNwjVYqcxLjJ_bbdvJHJ_I75EtZsQQ3N6tUa6mCZQJd7X1dn1c_c9comC1HQW7jCN4rxknYWOR3HlQOYNIEEKGV-8pgXLiQ255s6_jrBtwVZ8zVK0rjilPxdRYu8v_rS0qafOTxc_023sk2AqWnnYzZxdVBa6ESRYOlsFvf1URFF_O4vkDoKENUvIsOz8osbWgsEOBUpDmdGOA&lib=MH8mwmXTGTxEm-jvLL2IRfal7W-TIeaEJ]";
+  const SYNC_URL_KEY = "agreg_sii_ic_firebase_url_v2";
+  // 👇 COLLE L'URL DE TA BASE FIREBASE REALTIME DATABASE ICI ENTRE LES GUILLEMETS 👇
+  // Exemple : "https://greg-agreg-default-rtdb.europe-west1.firebasedatabase.app"
+  const FIREBASE_DB_URL = "https://console.firebase.google.com/project/greg-agreg/database/greg-agreg-default-rtdb/data/~2F";
   const MODULE_ORDER = [
     "maths",
     "meca",
@@ -19,7 +20,7 @@
 
   const defaultState = {
     theme: "light",
-    examDate: "2027-01-25",
+    examDate: "2027-01-27",
     lessonStatus: {},      // { "maths_f1": "todo" | "review" | "done" }
     flashcardLevel: {},    // { "maths_fc1": 0 (revoir) | 1 (moyen) | 2 (acquis) }
     drillStats: { attempted: 0, correct: 0 },
@@ -51,7 +52,15 @@
 
   function getSyncUrl() {
     const localUrl = (localStorage.getItem(SYNC_URL_KEY) || "").trim();
-    return localUrl || (CLOUD_SYNC_URL || "").trim();
+    const raw = localUrl || (FIREBASE_DB_URL || "").trim();
+    if (!raw || !raw.startsWith("http")) return "";
+    return raw.replace(/\/+$/, "");
+  }
+
+  function getFirebaseEndpoint() {
+    const base = getSyncUrl();
+    if (!base) return "";
+    return base.endsWith(".json") ? base : `${base}/greg_progress.json`;
   }
 
   function setSyncIndicator(text, tone = "muted") {
@@ -116,30 +125,29 @@
   }
 
   async function pushCloudState() {
-    const url = getSyncUrl();
-    if (!url) return;
+    const endpoint = getFirebaseEndpoint();
+    if (!endpoint) return;
     try {
       setSyncIndicator("☁️ Envoi...", "muted");
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
+      const res = await fetch(endpoint, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(state)
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
       setSyncIndicator("☁️ Synchro OK", "ok");
     } catch (e) {
-      console.warn("Erreur envoi Google Sheet :", e);
+      console.warn("Erreur envoi Firebase :", e);
       setSyncIndicator("☁️ Hors ligne", "err");
     }
   }
 
   async function pullCloudState(forceNotify = false) {
-    const url = getSyncUrl();
-    if (!url) return;
+    const endpoint = getFirebaseEndpoint();
+    if (!endpoint) return;
     try {
       setSyncIndicator("☁️ Synchro...", "muted");
-      const sep = url.includes("?") ? "&" : "?";
-      const res = await fetch(url + sep + "t=" + Date.now());
+      const res = await fetch(endpoint + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const cloud = await res.json();
       const cloudTs = (cloud && typeof cloud.updatedAt === "number") ? cloud.updatedAt : 0;
@@ -163,18 +171,18 @@
         if (currentView === "dashboard") renderDashboard();
         else if (window.AGREG_DATA[currentView]) renderModuleView(window.AGREG_DATA[currentView]);
         setSyncIndicator("☁️ Synchro OK", "ok");
-        if (forceNotify) alert("Progression récupérée depuis Google Sheet !");
+        if (forceNotify) alert("Progression récupérée depuis Firebase !");
       } else if (localTs > cloudTs) {
         await pushCloudState();
-        if (forceNotify) alert("Progression locale envoyée vers Google Sheet !");
+        if (forceNotify) alert("Progression locale envoyée vers Firebase !");
       } else {
         setSyncIndicator("☁️ Synchro OK", "ok");
         if (forceNotify) alert("Ta progression est déjà à jour !");
       }
     } catch (e) {
-      console.warn("Erreur lecture Google Sheet :", e);
+      console.warn("Erreur lecture Firebase :", e);
       setSyncIndicator("☁️ Hors ligne", "err");
-      if (forceNotify) alert("Impossible de joindre Google Sheet. Vérifie ton URL Apps Script et ta connexion.");
+      if (forceNotify) alert("Impossible de joindre Firebase. Vérifie l'URL de ta base et les règles de lecture/écriture.");
     }
   }
 
@@ -415,7 +423,7 @@
           Ta progression est enregistrée automatiquement dans ce navigateur (<code>localStorage</code>). Pour transférer tes progrès entre ton PC et ton téléphone, clique sur <strong>Exporter</strong>, envoie le fichier <code>.json</code> sur l'autre appareil, puis clique sur <strong>Importer</strong>.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="btn-primary btn-sm" id="dashSyncNowBtn">${getSyncUrl() ? "☁️ Synchroniser maintenant" : "☁️ Configurer Synchro Google Sheet"}</button>
+          <button class="btn-primary btn-sm" id="dashSyncNowBtn">${getSyncUrl() ? "☁️ Synchroniser maintenant" : "☁️ Configurer Synchro Firebase"}</button>
           ${getSyncUrl() ? `<button class="btn-secondary btn-sm" id="dashEditSyncUrlBtn">⚙️ Modifier URL Synchro</button>` : ""}
           <button class="btn-secondary btn-sm" id="dashExportBtn">⬇ Exporter (.json)</button>
           <label class="btn-secondary btn-sm" for="importInput" style="cursor:pointer;">⬆ Importer (.json)</label>
@@ -433,7 +441,7 @@
     });
     main.querySelector("#dashSyncNowBtn").onclick = () => {
       if (!getSyncUrl()) {
-        const u = prompt("Colle l'URL de ton application web Google Apps Script (se terminant par /exec) :");
+        const u = prompt("Colle l'URL de ta base Firebase Realtime Database (ex. https://greg-agreg-default-rtdb.europe-west1.firebasedatabase.app) :");
         if (u && u.trim().startsWith("http")) {
           localStorage.setItem(SYNC_URL_KEY, u.trim());
           pullCloudState(true);
@@ -446,7 +454,7 @@
     const editSyncBtn = main.querySelector("#dashEditSyncUrlBtn");
     if (editSyncBtn) {
       editSyncBtn.onclick = () => {
-        const u = prompt("URL Google Apps Script (laisser vide pour utiliser celle du fichier app.js) :", localStorage.getItem(SYNC_URL_KEY) || getSyncUrl());
+        const u = prompt("URL Firebase Realtime Database (laisser vide pour utiliser celle du fichier app.js) :", localStorage.getItem(SYNC_URL_KEY) || getSyncUrl());
         if (u !== null) {
           localStorage.setItem(SYNC_URL_KEY, u.trim());
           renderDashboard();
@@ -1383,7 +1391,7 @@
       const chip = document.createElement("button");
       chip.id = "syncStatusChip";
       chip.type = "button";
-      chip.title = "Cliquer pour forcer la synchronisation Google Sheet";
+      chip.title = "Cliquer pour forcer la synchronisation Firebase";
       chip.style.cssText = "display:none;align-items:center;gap:4px;background:var(--surface-alt);border:1px solid var(--border);border-radius:99px;padding:4px 9px;font-size:0.75rem;font-weight:700;cursor:pointer;";
       chip.onclick = () => pullCloudState(true);
       topActions.insertBefore(chip, topActions.firstChild);
