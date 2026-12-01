@@ -6,7 +6,7 @@
   const SYNC_URL_KEY = "agreg_sii_ic_firebase_url_v2";
   // 👇 COLLE L'URL DE TA BASE FIREBASE REALTIME DATABASE ICI ENTRE LES GUILLEMETS 👇
   // Exemple : "https://greg-agreg-default-rtdb.europe-west1.firebasedatabase.app"
-  const FIREBASE_DB_URL = "https://console.firebase.google.com/project/greg-agreg/database/greg-agreg-default-rtdb/data/~2F";
+  const FIREBASE_DB_URL = "https://greg-agreg-default-rtdb.europe-west1.firebasedatabase.app/";
   const MODULE_ORDER = [
     "maths",
     "meca",
