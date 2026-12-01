@@ -5,7 +5,7 @@
   const STORAGE_KEY = "agreg_sii_ic_state_v1";
   const SYNC_URL_KEY = "agreg_sii_ic_sync_url_v1";
   // 👇 COLLE TON URL GOOGLE APPS SCRIPT ICI ENTRE LES GUILLEMETS 👇
-  const CLOUD_SYNC_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQhTelCPaFb0ieE3SaC4gdNOBztM0aza8tI4UJk1kG7l_2TjAZ9OJ9thVvIU7XFrTmCRxohcjXd5vFxhNwjVYqcxLjJ_bbdvJHJ_I75EtZsQQ3N6tUa6mCZQJd7X1dn1c_c9comC1HQW7jCN4rxknYWOR3HlQOYNIEEKGV-8pgXLiQ255s6_jrBtwVZ8zVK0rjilPxdRYu8v_rS0qafOTxc_023sk2AqWnnYzZxdVBa6ESRYOlsFvf1URFF_O4vkDoKENUvIsOz8osbWgsEOBUpDmdGOA&lib=MH8mwmXTGTxEm-jvLL2IRfal7W-TIeaEJ";
+  const CLOUD_SYNC_URL = "[https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQhTelCPaFb0ieE3SaC4gdNOBztM0aza8tI4UJk1kG7l_2TjAZ9OJ9thVvIU7XFrTmCRxohcjXd5vFxhNwjVYqcxLjJ_bbdvJHJ_I75EtZsQQ3N6tUa6mCZQJd7X1dn1c_c9comC1HQW7jCN4rxknYWOR3HlQOYNIEEKGV-8pgXLiQ255s6_jrBtwVZ8zVK0rjilPxdRYu8v_rS0qafOTxc_023sk2AqWnnYzZxdVBa6ESRYOlsFvf1URFF_O4vkDoKENUvIsOz8osbWgsEOBUpDmdGOA&lib=MH8mwmXTGTxEm-jvLL2IRfal7W-TIeaEJ]";
   const MODULE_ORDER = [
     "maths",
     "meca",
