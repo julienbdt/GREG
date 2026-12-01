@@ -3,6 +3,9 @@
    ========================================================================== */
 (function () {
   const STORAGE_KEY = "agreg_sii_ic_state_v1";
+  const SYNC_URL_KEY = "agreg_sii_ic_sync_url_v1";
+  // 👇 COLLE TON URL GOOGLE APPS SCRIPT ICI ENTRE LES GUILLEMETS 👇
+  const CLOUD_SYNC_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQhTelCPaFb0ieE3SaC4gdNOBztM0aza8tI4UJk1kG7l_2TjAZ9OJ9thVvIU7XFrTmCRxohcjXd5vFxhNwjVYqcxLjJ_bbdvJHJ_I75EtZsQQ3N6tUa6mCZQJd7X1dn1c_c9comC1HQW7jCN4rxknYWOR3HlQOYNIEEKGV-8pgXLiQ255s6_jrBtwVZ8zVK0rjilPxdRYu8v_rS0qafOTxc_023sk2AqWnnYzZxdVBa6ESRYOlsFvf1URFF_O4vkDoKENUvIsOz8osbWgsEOBUpDmdGOA&lib=MH8mwmXTGTxEm-jvLL2IRfal7W-TIeaEJ";
   const MODULE_ORDER = [
     "maths",
     "meca",
@@ -27,7 +30,8 @@
     lastView: "dashboard",
     lastModule: "maths",
     lastSubtab: "lessons",
-    lastLessonIndex: 0
+    lastLessonIndex: 0,
+    updatedAt: 0
   };
 
   let state = loadState();
@@ -42,14 +46,41 @@
   // ------------------------------------------------------------------------
   // Persistence & KaTeX helper
   // ------------------------------------------------------------------------
+  let syncTimer = null;
+  let syncStatusText = "";
+
+  function getSyncUrl() {
+    const localUrl = (localStorage.getItem(SYNC_URL_KEY) || "").trim();
+    return localUrl || (CLOUD_SYNC_URL || "").trim();
+  }
+
+  function setSyncIndicator(text, tone = "muted") {
+    syncStatusText = text;
+    const chip = document.getElementById("syncStatusChip");
+    if (!chip) return;
+    if (!text) {
+      chip.style.display = "none";
+      return;
+    }
+    chip.style.display = "inline-flex";
+    chip.textContent = text;
+    chip.style.color = tone === "ok" ? "var(--success)" : (tone === "err" ? "var(--danger)" : "var(--text-muted)");
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return structuredClone(defaultState);
       const parsed = JSON.parse(raw);
+      const hasProgress =
+        Object.keys(parsed.lessonStatus || {}).length > 0 ||
+        Object.keys(parsed.flashcardLevel || {}).length > 0 ||
+        ((parsed.drillStats && parsed.drillStats.attempted) || 0) > 0 ||
+        (parsed.sprintCount || 0) > 0;
       return {
         ...structuredClone(defaultState),
         ...parsed,
+        updatedAt: parsed.updatedAt || (hasProgress ? 1 : 0),
         lessonStatus: { ...(parsed.lessonStatus || {}) },
         flashcardLevel: { ...(parsed.flashcardLevel || {}) },
         drillStats: { attempted: 0, correct: 0, ...(parsed.drillStats || {}) },
@@ -62,11 +93,88 @@
     }
   }
 
-  function saveState() {
+  function saveState(syncToCloud = true) {
+    if (syncToCloud) {
+      state.updatedAt = Date.now();
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
       console.warn("Impossible de sauvegarder dans localStorage :", e);
+    }
+    if (syncToCloud && getSyncUrl()) {
+      scheduleCloudPush();
+    }
+  }
+
+  function scheduleCloudPush() {
+    if (syncTimer) clearTimeout(syncTimer);
+    setSyncIndicator("☁️ Envoi...", "muted");
+    syncTimer = setTimeout(() => {
+      pushCloudState();
+    }, 900);
+  }
+
+  async function pushCloudState() {
+    const url = getSyncUrl();
+    if (!url) return;
+    try {
+      setSyncIndicator("☁️ Envoi...", "muted");
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(state)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      setSyncIndicator("☁️ Synchro OK", "ok");
+    } catch (e) {
+      console.warn("Erreur envoi Google Sheet :", e);
+      setSyncIndicator("☁️ Hors ligne", "err");
+    }
+  }
+
+  async function pullCloudState(forceNotify = false) {
+    const url = getSyncUrl();
+    if (!url) return;
+    try {
+      setSyncIndicator("☁️ Synchro...", "muted");
+      const sep = url.includes("?") ? "&" : "?";
+      const res = await fetch(url + sep + "t=" + Date.now());
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const cloud = await res.json();
+      const cloudTs = (cloud && typeof cloud.updatedAt === "number") ? cloud.updatedAt : 0;
+      const localTs = state.updatedAt || 0;
+
+      if (cloud && cloudTs > localTs) {
+        state = {
+          ...structuredClone(defaultState),
+          ...cloud,
+          lessonStatus: { ...(cloud.lessonStatus || {}) },
+          flashcardLevel: { ...(cloud.flashcardLevel || {}) },
+          drillStats: { attempted: 0, correct: 0, ...(cloud.drillStats || {}) },
+          sprintSelectedMods: Array.isArray(cloud.sprintSelectedMods) && cloud.sprintSelectedMods.length
+            ? cloud.sprintSelectedMods
+            : ["maths"]
+        };
+        saveState(false);
+        applyTheme();
+        updateCountdown();
+        renderSidebar();
+        if (currentView === "dashboard") renderDashboard();
+        else if (window.AGREG_DATA[currentView]) renderModuleView(window.AGREG_DATA[currentView]);
+        setSyncIndicator("☁️ Synchro OK", "ok");
+        if (forceNotify) alert("Progression récupérée depuis Google Sheet !");
+      } else if (localTs > cloudTs) {
+        await pushCloudState();
+        if (forceNotify) alert("Progression locale envoyée vers Google Sheet !");
+      } else {
+        setSyncIndicator("☁️ Synchro OK", "ok");
+        if (forceNotify) alert("Ta progression est déjà à jour !");
+      }
+    } catch (e) {
+      console.warn("Erreur lecture Google Sheet :", e);
+      setSyncIndicator("☁️ Hors ligne", "err");
+      if (forceNotify) alert("Impossible de joindre Google Sheet. Vérifie ton URL Apps Script et ta connexion.");
     }
   }
 
@@ -180,7 +288,7 @@
       currentLessonIdx = lessonIdx;
     }
     state.lastView = view;
-    saveState();
+    saveState(false);
     renderSidebar();
     updateBottomNav();
     if (view === "dashboard") {
@@ -307,9 +415,11 @@
           Ta progression est enregistrée automatiquement dans ce navigateur (<code>localStorage</code>). Pour transférer tes progrès entre ton PC et ton téléphone, clique sur <strong>Exporter</strong>, envoie le fichier <code>.json</code> sur l'autre appareil, puis clique sur <strong>Importer</strong>.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button class="btn-secondary btn-sm" id="dashExportBtn">⬇ Exporter progression (.json)</button>
-          <label class="btn-secondary btn-sm" for="importInput" style="cursor:pointer;">⬆ Importer progression (.json)</label>
-          <button class="btn-secondary btn-sm" id="dashDateBtn">📅 Changer date des écrits (${state.examDate})</button>
+          <button class="btn-primary btn-sm" id="dashSyncNowBtn">${getSyncUrl() ? "☁️ Synchroniser maintenant" : "☁️ Configurer Synchro Google Sheet"}</button>
+          ${getSyncUrl() ? `<button class="btn-secondary btn-sm" id="dashEditSyncUrlBtn">⚙️ Modifier URL Synchro</button>` : ""}
+          <button class="btn-secondary btn-sm" id="dashExportBtn">⬇ Exporter (.json)</button>
+          <label class="btn-secondary btn-sm" for="importInput" style="cursor:pointer;">⬆ Importer (.json)</label>
+          <button class="btn-secondary btn-sm" id="dashDateBtn">📅 Date écrits (${state.examDate})</button>
           <button class="btn-secondary btn-sm" id="dashResetBtn" style="color:var(--danger);">🗑 Réinitialiser</button>
         </div>
       </section>
@@ -321,6 +431,28 @@
     main.querySelectorAll("[data-open-mod]").forEach((card) => {
       card.onclick = () => navigateTo(card.dataset.openMod, "lessons", 0);
     });
+    main.querySelector("#dashSyncNowBtn").onclick = () => {
+      if (!getSyncUrl()) {
+        const u = prompt("Colle l'URL de ton application web Google Apps Script (se terminant par /exec) :");
+        if (u && u.trim().startsWith("http")) {
+          localStorage.setItem(SYNC_URL_KEY, u.trim());
+          pullCloudState(true);
+          renderDashboard();
+        }
+      } else {
+        pullCloudState(true);
+      }
+    };
+    const editSyncBtn = main.querySelector("#dashEditSyncUrlBtn");
+    if (editSyncBtn) {
+      editSyncBtn.onclick = () => {
+        const u = prompt("URL Google Apps Script (laisser vide pour utiliser celle du fichier app.js) :", localStorage.getItem(SYNC_URL_KEY) || getSyncUrl());
+        if (u !== null) {
+          localStorage.setItem(SYNC_URL_KEY, u.trim());
+          renderDashboard();
+        }
+      };
+    }
     main.querySelector("#dashExportBtn").onclick = exportProgress;
     main.querySelector("#dashDateBtn").onclick = promptExamDate;
     main.querySelector("#dashResetBtn").onclick = () => {
@@ -1245,8 +1377,21 @@
       };
     });
 
+    // Pastille de statut Cloud Sync dans la topbar
+    const topActions = document.querySelector(".topbar-actions");
+    if (topActions && !document.getElementById("syncStatusChip")) {
+      const chip = document.createElement("button");
+      chip.id = "syncStatusChip";
+      chip.type = "button";
+      chip.title = "Cliquer pour forcer la synchronisation Google Sheet";
+      chip.style.cssText = "display:none;align-items:center;gap:4px;background:var(--surface-alt);border:1px solid var(--border);border-radius:99px;padding:4px 9px;font-size:0.75rem;font-weight:700;cursor:pointer;";
+      chip.onclick = () => pullCloudState(true);
+      topActions.insertBefore(chip, topActions.firstChild);
+    }
+
     renderSidebar();
     navigateTo("dashboard");
+    pullCloudState(false);
 
     window.addEventListener("load", () => {
       window.renderMathSafe(document.getElementById("mainContent"));
