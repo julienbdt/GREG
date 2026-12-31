@@ -6,7 +6,7 @@ window.AGREG_DATA.maths = {
   "criticite": "Indispensable",
   "epreuve": "Transversal E1 & E2",
   "ready": true,
-  "description": "Le socle calculatoire expliqué simplement et en images : conversions SI, homogénéité, cercle trigonométrique & projections, vecteurs, dérivées/intégrales, logarithmes (dB, bits, DTLM), 2nd degré, complexes et EDO 1er/2nd ordre.",
+  "description": "Le socle calculatoire expliqué simplement et en images : conversions SI, homogénéité, cercle trigonométrique & projections, vecteurs, dérivées/intégrales, logarithmes (dB, bits, DTLM), 2nd degré, complexes, EDO 1er/2nd ordre et incertitudes.",
   "lessons": [
     {
       "id": "maths_f1",
@@ -145,8 +145,7 @@ window.AGREG_DATA.maths = {
         {
           "heading": "2. Reconnaître un 1er ordre vs un 2nd ordre en un clin d'œil",
           "html": "\n                      <p>Une équation différentielle décrit comment un système (température d'une pièce, vitesse d'un moteur) évolue dans le temps quand on lui donne une consigne brusque (un « échelon »). Voici comment distinguer les deux grands modèles sur un graphique :</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 165\" width=\"440\" height=\"158\" xmlns=\"http://www.w3.org/2000/svg\">\n    <!-- Gauche : 1er ordre -->\n    <rect x=\"6\" y=\"8\" width=\"216\" height=\"148\" rx=\"8\" fill=\"rgba(22,163,74,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"114\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">1er Ordre : JAMAIS de dépassement</text>\n    <line x1=\"28\" y1=\"132\" x2=\"206\" y2=\"132\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"132\" x2=\"28\" y2=\"40\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"58\" x2=\"204\" y2=\"58\" stroke=\"#16a34a\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n    <!-- Tangente en 0 -->\n    <line x1=\"28\" y1=\"132\" x2=\"72\" y2=\"58\" stroke=\"#f59e0b\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n    <line x1=\"72\" y1=\"58\" x2=\"72\" y2=\"132\" stroke=\"#f59e0b\" stroke-width=\"1\" stroke-dasharray=\"2,2\"/>\n    <text x=\"72\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#d97706\">τ</text>\n    <text x=\"155\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">3τ (95%)</text>\n    <path d=\"M 28 132 Q 55 64 202 59\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n    <text x=\"122\" y=\"52\" font-size=\"10\" fill=\"#16a34a\">Consigne</text>\n\n    <!-- Droite : 2nd ordre -->\n    <rect x=\"236\" y=\"8\" width=\"218\" height=\"148\" rx=\"8\" fill=\"rgba(220,38,38,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"345\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">2nd Ordre : Dépassement (si ξ &lt; 1)</text>\n    <line x1=\"258\" y1=\"132\" x2=\"438\" y2=\"132\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"258\" y1=\"132\" x2=\"258\" y2=\"40\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"258\" y1=\"74\" x2=\"436\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n    <!-- Courbe 2nd ordre avec tangente horizontale en 0 et overshoot -->\n    <path d=\"M 258 132 C 282 132, 294 42, 318 48 C 340 54, 348 86, 372 80 C 392 75, 410 73, 434 74\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n    <line x1=\"316\" y1=\"48\" x2=\"316\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n    <text x=\"322\" y=\"45\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Dépassement D%</text>\n    <text x=\"298\" y=\"146\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Départ à plat (tangente = 0)</text>\n  </svg>\n  <div class=\"svg-caption\">Un seul coup d'œil suffit à identifier l'ordre : départ incliné sans bosse = 1er ordre ; départ plat + bosse = 2nd ordre.</div>\n</div>\n\n                      <table class=\"data-table\">\n                        <thead><tr><th>Propriété</th><th>1er ordre</th><th>2nd ordre</th></tr></thead>\n                        <tbody>\n                          <tr><td><strong>Départ en $t = 0$</strong></td><td>Pente non nulle (coupe la consigne en $t = \\tau$)</td><td>Pente horizontale ($s'(0) = 0$)</td></tr>\n                          <tr><td><strong>Dépassement</strong></td><td><strong>Impossible</strong></td><td><strong>Oui si $\\xi < 1$</strong></td></tr>\n                          <tr><td><strong>Temps de réponse $t_{5\\%}$</strong></td><td>$t_{5\\%} = 3\\tau$</td><td>Minimal autour de $\\xi \\approx 0{,}7$</td></tr>\n                          <tr><td><strong>En Laplace (CI nulles)</strong></td><td>$H(p) = \\dfrac{K}{1 + \\tau p}$</td><td>$H(p) = \\dfrac{K}{1 + \\frac{2\\xi}{\\omega_0}p + \\frac{1}{\\omega_0^2}p^2}$</td></tr>\n                        </tbody>\n                      </table>\n                      <p><em>Teste le <strong>Labo 3 interactif</strong> pour faire bouger $\\tau$, $\\xi$ et $\\omega_0$ et voir la courbe réagir en direct !</em></p>\n                    "
-        }
-      ],
+        },
         {
           "heading": "3. Systèmes linéaires & Matrices de passage (PFS / Cinématique)",
           "html": `
@@ -154,11 +153,11 @@ window.AGREG_DATA.maths = {
             $$\\begin{pmatrix} x_0 \\\\ y_0 \\end{pmatrix} = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ y_1 \\end{pmatrix}$$
             <p><em>Propriété utile :</em> une matrice de rotation est <strong>orthogonale</strong>, son inverse est simplement sa transposée ($R^{-1} = R^T$, soit remplacer $\\theta$ par $-\\theta$).</p>
           `
-        },
+        }
+      ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Additionner $R$ et $X$ directement :</strong> $|\\underline{Z}| = \\sqrt{R^2 + X^2}$ (Pythagore), JAMAIS $R + X$ !</li>\n                <li><strong>Oublier de justifier le choix entre les 2 racines d'un 2nd degré :</strong> le jury attend l'argument physique (ex. plus petite résistance $\\implies$ meilleur rendement).</li>\n                <li><strong>Répondre « 1er ordre » devant une courbe qui a un petit dépassement :</strong> la moindre bosse au-dessus de la consigne impose un <strong>2nd ordre</strong> (Q27 E1 2026).</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé (Q26 E1 2026 — Résistance rotorique MAS) :</strong> L'équation du couple de démarrage donne $R^2 - 10{,}07\\,R + 5{,}29 = 0$. Déterminer la valeur numérique retenue pour $R$.</p>\n              <p><strong>1. Identification :</strong> $a = 1$, $b = -10{,}07$, $c = 5{,}29$.</p>\n              <p><strong>2. Discriminant :</strong> $\\Delta = (-10{,}07)^2 - 4(1)(5{,}29) = 101{,}40 - 21{,}16 = 80{,}24 \\implies \\sqrt{\\Delta} \\approx 8{,}958$.</p>\n              <p><strong>3. Racines :</strong> $R_1 = \\dfrac{10{,}07 - 8{,}958}{2} \\approx \\mathbf{0{,}56\\,\\Omega}$ et $R_2 = \\dfrac{10{,}07 + 8{,}958}{2} \\approx 9{,}51\\,\\Omega$.</p>\n              <p><strong>4. Conclusion :</strong> On retient la plus petite valeur $\\mathbf{R = 0{,}56\\,\\Omega}$ pour limiter les pertes par effet Joule et maximiser le rendement de la machine.</p>\n            "
-    }
-  ],
+    },
     {
       "id": "maths_f7",
       "shortTitle": "F7. Incertitudes & Statistiques",
@@ -220,7 +219,8 @@ window.AGREG_DATA.maths = {
         <p><strong>3. Incertitude élargie ($k = 2$) :</strong> $U = 2 \\times 0{,}275 = 0{,}55\\text{ A} \\approx \\mathbf{0{,}6\\text{ A}}$.</p>
         <p><strong>4. Écriture normalisée :</strong> $\\mathbf{I = 27{,}2 \\pm 0{,}6\\text{ A}}$ (intervalle $[26{,}6\\text{ A} ; 27{,}8\\text{ A}]$).</p>
       `
-    },
+    }
+  ],
   "flashcards": [
     {
       "id": "maths_fc1",
@@ -431,8 +431,7 @@ window.AGREG_DATA.maths = {
       "tag": "F6 • EDO",
       "front": "À l'observation d'une courbe temporelle (Q27 E1 2026), quel indice prouve immédiatement que le système est au moins du 2nd ordre ?",
       "back": "La présence d'un <strong>dépassement</strong> (bosse au-dessus de la consigne, $\\xi < 1$) ou d'une <strong>tangente horizontale</strong> au départ."
-    }
-  ],
+    },
     {
       "id": "maths_fc31",
       "lessonId": "maths_f7",
@@ -460,7 +459,8 @@ window.AGREG_DATA.maths = {
       "tag": "F7 • Propagation",
       "front": "Pour un produit $P = U\\cdot I$, comment relier l'incertitude relative $u(P)/P$ à celles de $U$ et $I$ ?",
       "back": "$$\\frac{u(P)}{P} = \\sqrt{\\left(\\frac{u(U)}{U}\\right)^2 + \\left(\\frac{u(I)}{I}\\right)^2}$$"
-    },
+    }
+  ],
   "qcm": [
     {
       "lessonId": "maths_f1",
