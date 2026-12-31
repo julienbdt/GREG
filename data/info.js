@@ -1,12 +1,12 @@
 window.AGREG_DATA.info = {
   "id": "info",
   "shortTitle": "5. Info & Python",
-  "title": "Informatique, Algorithmique & Python scientifique",
+  "title": "Informatique, Algorithmique, Python & Réseaux",
   "icon": "💻",
   "criticite": "Indispensable",
   "epreuve": "Épreuve 1 (Fort levier jury)",
   "ready": true,
-  "description": "Un levier énorme en Épreuve 1 (les jurys signalent des abandons massifs sur les questions Python, même très simples !) : syntaxe de base, Pandas/Matplotlib (E1 2026), Dichotomie (E1 2025), Euler, Filtrage FIR (E1 2026) et codage binaire/hexadécimal.",
+  "description": "Un levier énorme en Épreuve 1 (les jurys signalent des abandons massifs sur les questions Python, même très simples !) : syntaxe de base, Pandas/Matplotlib (E1 2026), Dichotomie (E1 2025), Euler, Filtrage FIR (E1 2026), codage binaire/C2, intégration/dérivation numériques et réseaux/bus industriels.",
   "lessons": [
     {
       "id": "info_f1",
@@ -112,6 +112,149 @@ window.AGREG_DATA.info = {
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Croire que le maximum sur 8 bits non signés est $256$ :</strong> non ! Il y a $256$ valeurs, de $0$ à $\\mathbf{255}$ ($2^8 - 1$).</li>\n                <li><strong>Oublier d'ajouter $+1$</strong> après avoir inversé les bits dans le complément à 2.</li>\n                <li><strong>Écrire <code>if a == 0.3:</code> en Python</strong> sur des flottants issus d'un calcul : risque de renvoyer <code>False</code> à cause de la précision IEEE 754 !</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé :</strong> Un capteur transmet sur un bus CAN l'octet hexadécimal <code>0xE6</code>. 1) Convertir <code>0xE6</code> en binaire puis en décimal non signé. 2) Si cet octet code une température signée en complément à 2 sur 8 bits, quelle température représente-t-il ?</p>\n              <p><strong>1. Conversion Hexa $\\to$ Binaire (par paquets de 4 bits) :</strong>\n              <code>E</code> $= 14 = \\texttt{1110}_2$ et <code>6</code> $= \\texttt{0110}_2 \\implies \\texttt{0xE6} = \\mathbf{\\texttt{1110 0110}_2}$.</p>\n              <p><strong>2. En décimal non signé :</strong> $14 \\times 16 + 6 = 224 + 6 = \\mathbf{230}$.</p>\n              <p><strong>3. En signé (Complément à 2 sur 8 bits) :</strong> Le bit de poids fort vaut $1$ $\\implies$ nombre négatif ! Sa valeur vaut $230 - 256 = \\mathbf{-26\\,^\\circ\\text{C}}$.</p>\n              <p><strong>4. Vérification :</strong> $+26 = \\texttt{0001 1010} \\xrightarrow{\\text{inv}} \\texttt{1110 0101} \\xrightarrow{+1} \\texttt{1110 0110} = \\texttt{0xE6}$ ✓.</p>\n            "
+    },
+    {
+      "id": "info_f6",
+      "shortTitle": "F6. Intégration & Dérivation num.",
+      "title": "Fiche 6 — Intégration (Trapèzes) & Dérivation numériques (Différences finies)",
+      "criticite": "Fréquent",
+      "readTime": "12 min",
+      "annales": "E1 2022–2026 (Calcul d'énergie consommée ∫P·dt ou d'accélération dv/dt depuis un relevé Excel)",
+      "essentials": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Intégration numérique — Méthode des trapèzes :</strong> pour intégrer une liste de mesures $y[i]$ relevées aux instants $t[i]$ (ex. énergie $E = \\int P(t)\\,dt$) :
+            $$I = \\sum_{i=0}^{n-2} \\frac{y[i] + y[i+1]}{2} \\cdot (t[i+1] - t[i])$$
+            (Nettement plus précise que la méthode des rectangles !)
+          </li>
+          <li><strong>Dérivation numérique (différences finies) :</strong> pour obtenir une vitesse $v = dx/dt$ ou une accélération $a = dv/dt$ depuis une liste de mesures :
+            <ul>
+              <li><strong>Dérivée avant (ordre 1) :</strong> $y'[i] \\approx \\dfrac{y[i+1] - y[i]}{t[i+1] - t[i]}$</li>
+              <li><strong>Dérivée centrée (ordre 2, plus précise !) :</strong> $y'[i] \\approx \\dfrac{y[i+1] - y[i-1]}{t[i+1] - t[i-1]}$</li>
+            </ul>
+          </li>
+          <li><strong>Piège bruit capteur :</strong> dériver numériquement un signal bruité <strong>amplifie fortement le bruit</strong> $\\implies$ il faut toujours <strong>filtrer</strong> (moyenne glissante FIR, Fiche 4) avant ou après !</li>
+        </ul>
+      `,
+      "sections": [
+        {
+          "heading": "1. Visualiser les Trapèzes et les Différences finies + Codes Python",
+          "html": `
+            <div class="svg-figure">
+              <svg viewBox="0 0 460 155" width="440" height="148" xmlns="http://www.w3.org/2000/svg">
+                <!-- Gauche : Trapèzes -->
+                <rect x="6" y="8" width="218" height="138" rx="8" fill="rgba(37,99,235,0.04)" stroke="#cbd5e1"/>
+                <text x="115" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Méthode des Trapèzes (∫ y·dt)</text>
+                <line x1="24" y1="118" x2="206" y2="118" stroke="#64748b" stroke-width="1.5"/>
+                <polygon points="44,118 44,72 96,52 96,118" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1.8"/>
+                <polygon points="96,118 96,52 148,66 148,118" fill="rgba(22,163,74,0.22)" stroke="#16a34a" stroke-width="1.8"/>
+                <polygon points="148,118 148,66 196,42 196,118" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="1.8"/>
+                <text x="115" y="136" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Aire_i = (y[i]+y[i+1])/2 · Δt</text>
+
+                <!-- Droite : Différences finies -->
+                <rect x="234" y="8" width="220" height="138" rx="8" fill="rgba(22,163,74,0.04)" stroke="#cbd5e1"/>
+                <text x="344" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Dérivée numérique (Pente)</text>
+                <line x1="252" y1="118" x2="438" y2="118" stroke="#64748b" stroke-width="1.5"/>
+                <path d="M 262 108 Q 344 76 424 38" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+                <circle cx="296" cy="92" r="4" fill="#2563eb"/>
+                <circle cx="344" cy="72" r="4" fill="#dc2626"/>
+                <circle cx="392" cy="52" r="4" fill="#2563eb"/>
+                <line x1="296" y1="92" x2="392" y2="52" stroke="#16a34a" stroke-width="2.5"/>
+                <text x="344" y="136" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">Centrée : (y[i+1]−y[i−1]) / (2·Δt)</text>
+              </svg>
+              <div class="svg-caption">Trapèzes = somme d'aires (énergie, distance). Différences finies = pente locale (vitesse, accélération).</div>
+            </div>
+            <pre style="background:var(--surface-alt);padding:12px;border-radius:8px;overflow-x:auto;font-size:0.85rem;border:1px solid var(--border);"><code>def integrale_trapezes(t, y):
+    aire = 0.0
+    for i in range(len(t) - 1):
+        aire = aire + 0.5 * (y[i] + y[i+1]) * (t[i+1] - t[i])
+    return aire</code></pre>
+            <p><em>Astuce NumPy :</em> <code>np.trapz(y, t)</code> (ou <code>np.trapezoid(y, t)</code>) et <code>np.gradient(y, t)</code> font respectivement les trapèzes et la dérivée en une ligne !</p>
+          `
+        }
+      ],
+      "traps": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Écrire <code>for i in range(len(t)):</code> au lieu de <code>len(t) - 1</code> :</strong> l'accès à <code>y[i+1]</code> au dernier tour déclenche immédiatement une <code>IndexError</code> !</li>
+          <li><strong>Oublier les unités de temps :</strong> si $P$ est en $\\text{W}$ et $t$ en $\\text{s}$, l'intégrale donne des <strong>Joules</strong> (diviser par $3{,}6\\times 10^6$ pour obtenir des $\\text{kWh}$ !).</li>
+          <li><strong>Dériver un signal brut bruité sans filtrage préalable :</strong> diviser un petit bruit par un pas $\\Delta t = 0{,}01\\text{ s}$ le multiplie par $100$ !</li>
+        </ul>
+      `,
+      "workedExample": `
+        <p><strong>Énoncé :</strong> On mesure la puissance d'un moteur toutes les $2\\text{ s}$ : <code>t = [0, 2, 4, 6]</code> (s) et <code>P = [0, 1000, 2000, 2000]</code> (W). Calculer l'énergie consommée $E$ sur $[0, 6\\text{ s}]$ par la méthode des trapèzes.</p>
+        <p><strong>1. Somme des 3 trapèzes ($\\Delta t = 2\\text{ s}$) :</strong><br>
+        • $[0, 2]$ : $\\frac{0 + 1000}{2} \\times 2 = 1\\,000\\text{ J}$<br>
+        • $[2, 4]$ : $\\frac{1000 + 2000}{2} \\times 2 = 3\\,000\\text{ J}$<br>
+        • $[4, 6]$ : $\\frac{2000 + 2000}{2} \\times 2 = 4\\,000\\text{ J}$.</p>
+        <p><strong>2. Total :</strong> $E = 1\\,000 + 3\\,000 + 4\\,000 = \\mathbf{8\\,000\\text{ J} = 8\\text{ kJ}}$.</p>
+      `
+    },
+    {
+      "id": "info_f7",
+      "shortTitle": "F7. Réseaux & Bus industriels",
+      "title": "Fiche 7 — Réseaux, Bus industriels (CAN, Modbus), Débits & Adressage IP",
+      "criticite": "Fréquent",
+      "readTime": "12 min",
+      "annales": "E1 2022–2026 (Communication variateur/automate, GTB/GTC bâtiment, bus CAN)",
+      "essentials": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Débit binaire $D$ (en $\\text{bit/s}$) vs Rapidité de modulation $R$ (en $\\text{bauds}$) :</strong>
+            $$D = R \\cdot \\log_2(M) \\qquad (\\text{en binaire pur } M = 2 \\implies D = R \\text{ et } T_{\\text{bit}} = 1/D)$$
+          </li>
+          <li><strong>Bus industriels incontournables en SII / Bâtiment (GTB) :</strong>
+            <ul>
+              <li><strong>Bus CAN</strong> (automobile, machines) : paire différentielle (immunité aux parasites), accès par priorité d'identifiant (arbitrage non destructif), jusqu'à $1\\text{ Mbit/s}$.</li>
+              <li><strong>Modbus RTU (RS485) / BACnet / KNX</strong> (CVC &amp; GTB bâtiment) : architecture Maître/Esclave (ou Client/Serveur en Modbus TCP), jusqu'à $1200\\text{ m}$ en RS485.</li>
+            </ul>
+          </li>
+          <li><strong>Adressage IPv4 (4 octets, ex. <code>192.168.1.25 / 24</code>) :</strong> le masque (<code>255.255.255.0</code> ou <code>/24</code>) sépare la partie <strong>Réseau</strong> (24 bits) et la partie <strong>Hôte</strong> ($n = 8$ bits $\\implies \\mathbf{2^n - 2 = 254}$ machines adressables, car <code>.0</code> = réseau et <code>.255</code> = broadcast).</li>
+        </ul>
+      `,
+      "sections": [
+        {
+          "heading": "1. Trame industrielle & Adressage IPv4 en un coup d'œil",
+          "html": `
+            <div class="svg-figure">
+              <svg viewBox="0 0 460 150" width="440" height="144" xmlns="http://www.w3.org/2000/svg">
+                <!-- Haut : Structure d'une trame -->
+                <text x="230" y="19" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Structure type d'une trame industrielle (CAN / Modbus)</text>
+                <g transform="translate(16, 28)">
+                  <rect x="0" y="0" width="54" height="32" fill="rgba(100,116,139,0.18)" stroke="#475569"/>
+                  <text x="27" y="20" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">SOF</text>
+                  <rect x="54" y="0" width="90" height="32" fill="rgba(37,99,235,0.16)" stroke="#2563eb"/>
+                  <text x="99" y="20" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">ID (Priorité)</text>
+                  <rect x="144" y="0" width="150" height="32" fill="rgba(22,163,74,0.18)" stroke="#16a34a"/>
+                  <text x="219" y="20" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">Données utiles (0–8 octets)</text>
+                  <rect x="294" y="0" width="76" height="32" fill="rgba(245,158,11,0.20)" stroke="#d97706"/>
+                  <text x="332" y="20" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">CRC (Erreur)</text>
+                  <rect x="370" y="0" width="58" height="32" fill="rgba(100,116,139,0.18)" stroke="#475569"/>
+                  <text x="399" y="20" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">ACK/EOF</text>
+                </g>
+
+                <!-- Bas : IPv4 + Masque -->
+                <text x="230" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Adresse IPv4 : 192.168.10.42  /  Masque 255.255.255.0 (/24)</text>
+                <rect x="44" y="94" width="248" height="32" rx="5" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="168" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">192 . 168 . 10  (ID Réseau — 24 bits)</text>
+                <rect x="298" y="94" width="118" height="32" rx="5" fill="rgba(22,163,74,0.14)" stroke="#16a34a" stroke-width="1.8"/>
+                <text x="357" y="114" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">. 42 (Hôte — 8 bits)</text>
+                <text x="230" y="142" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">2 équipements communiquent directement s'ils ont le MÊME ID Réseau (ET logique IP &amp; Masque) !</text>
+              </svg>
+              <div class="svg-caption">Le CRC détecte les erreurs de transmission ; en IPv4, le masque sépare l'identifiant réseau de l'identifiant machine.</div>
+            </div>
+          `
+        }
+      ],
+      "traps": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Oublier le <code>- 2</code> dans le nombre d'hôtes IPv4 ($2^n - 2$) :</strong> la première adresse (tous les bits hôte à 0) est l'adresse du réseau et la dernière (tous à 1) est l'adresse de diffusion (broadcast).</li>
+          <li><strong>Confondre octets (Bytes, B) et bits (b) :</strong> $1\\text{ octet} = 8\\text{ bits}$ ! Une trame de $10\\text{ octets}$ transmise à $100\\text{ kbit/s}$ dure $80 / 100\\,000 = 0{,}8\\text{ ms}$.</li>
+          <li><strong>Oublier que sur un bus CAN, l'identifiant le plus PETIT est le plus PRIORITAIRE</strong> (bit dominant 0 écrase bit récessif 1).</li>
+        </ul>
+      `,
+      "workedExample": `
+        <p><strong>Énoncé :</strong> Un automate de GTB a l'adresse <code>192.168.1.10 / 24</code>. 1) Peut-il dialoguer directement avec une CTA d'adresse <code>192.168.1.200 / 24</code> ? 2) Combien de temps faut-il pour transmettre une trame de $128\\text{ bits}$ sur un bus CAN à $250\\text{ kbit/s}$ ?</p>
+        <p><strong>1. Même réseau IP ?</strong> Avec le masque <code>/24</code> (<code>255.255.255.0</code>), les 3 premiers octets sont identiques (<code>192.168.1</code>) $\\implies$ <strong>OUI</strong>, ils sont sur le même sous-réseau.</p>
+        <p><strong>2. Durée de transmission :</strong> $t = \\dfrac{N_{\\text{bits}}}{D} = \\dfrac{128}{250\\,000} = 5{,}12\\times 10^{-4}\\text{ s} = \\mathbf{0{,}512\\text{ ms}}$.</p>
+      `
     }
   ],
   "flashcards": [
@@ -324,6 +467,48 @@ window.AGREG_DATA.info = {
       "tag": "F5 • Hexa",
       "front": "Comment convertir l'octet <code>0x3A</code> en décimal non signé ?",
       "back": "$$3\\times 16 + 10 = 48 + 10 = \\mathbf{58}$$"
+    },
+    {
+      "id": "info_fc31",
+      "lessonId": "info_f6",
+      "tag": "F6 • Trapèzes",
+      "front": "Écrire la formule de l'intégrale numérique par la <strong>méthode des trapèzes</strong> sur un intervalle $[t_i, t_{i+1}]$.",
+      "back": "$$\\text{Aire}_i = \\frac{y[i] + y[i+1]}{2} \\cdot (t[i+1] - t[i])$$"
+    },
+    {
+      "id": "info_fc32",
+      "lessonId": "info_f6",
+      "tag": "F6 • Dérivation",
+      "front": "Écrire la formule de la <strong>dérivée numérique centrée</strong> (ordre 2) en un point $i$.",
+      "back": "$$y'[i] \\approx \\frac{y[i+1] - y[i-1]}{t[i+1] - t[i-1]}$$"
+    },
+    {
+      "id": "info_fc33",
+      "lessonId": "info_f6",
+      "tag": "F6 • Bruit",
+      "front": "Pourquoi faut-il filtrer un signal capteur (FIR) <strong>avant</strong> de le dériver numériquement ?",
+      "back": "Parce que la dérivation numérique divise les variations par $\\Delta t$ très petit, ce qui <strong>amplifie énormément le bruit haute fréquence</strong> !"
+    },
+    {
+      "id": "info_fc34",
+      "lessonId": "info_f7",
+      "tag": "F7 • IPv4",
+      "front": "Avec un masque de sous-réseau <code>/24</code> (<code>255.255.255.0</code>), combien de machines (hôtes) peuvent être adressées sur le réseau ?",
+      "back": "Il reste $n = 8$ bits pour l'hôte : $2^8 - 2 = \\mathbf{254\\text{ hôtes}}$ (on retire <code>.0</code> réseau et <code>.255</code> broadcast)."
+    },
+    {
+      "id": "info_fc35",
+      "lessonId": "info_f7",
+      "tag": "F7 • Bus CAN",
+      "front": "Sur un bus industriel <strong>CAN</strong>, comment est gérée la priorité si deux capteurs parlent en même temps ?",
+      "back": "Par <strong>arbitrage non destructif</strong> sur l'identifiant : la trame ayant l'<strong>identifiant le plus petit</strong> est prioritaire !"
+    },
+    {
+      "id": "info_fc36",
+      "lessonId": "info_f7",
+      "tag": "F7 • Trame",
+      "front": "À quoi sert le champ <strong>CRC</strong> à la fin d'une trame CAN ou Modbus ?",
+      "back": "À <strong>détecter les erreurs de transmission</strong> (parasites électromagnétiques) sur la ligne."
     }
   ],
   "qcm": [
@@ -686,6 +871,78 @@ window.AGREG_DATA.info = {
       ],
       "answer": 0,
       "explanation": "Sur 8 bits en Complément à 2, la plage s'étend de $-128$ à $+127$."
+    },
+    {
+      "lessonId": "info_f6",
+      "question": "Pour intégrer une courbe sur $n$ points par la méthode des trapèzes, jusqu'à quel indice doit aller la boucle Python <code>for i in range(...)</code> ?",
+      "choices": [
+        "<code>len(t) - 1</code> (car on accède à <code>t[i+1]</code>)",
+        "<code>len(t)</code>",
+        "<code>len(t) + 1</code>",
+        "<code>len(t) // 2</code>"
+      ],
+      "answer": 0,
+      "explanation": "Entre $n$ points, il y a exactement $n - 1$ intervalles (trapèzes) : on s'arrête donc à <code>len(t) - 1</code>."
+    },
+    {
+      "lessonId": "info_f6",
+      "question": "On relève une puissance $P = [10, 30]\\text{ W}$ aux instants $t = [0, 4]\\text{ s}$. Quelle énergie (en Joules) donne la méthode des trapèzes ?",
+      "choices": [
+        "$80\\text{ J}$",
+        "$40\\text{ J}$",
+        "$120\\text{ J}$",
+        "$160\\text{ J}$"
+      ],
+      "answer": 0,
+      "explanation": "$E = \\frac{10 + 30}{2} \\times (4 - 0) = 20 \\times 4 = 80\\text{ J}$."
+    },
+    {
+      "lessonId": "info_f6",
+      "question": "On dispose d'une position $x = [0, 2, 6]$ relevée à $t = [0, 1, 2]$ (en $\\text{s}$). Que vaut la vitesse en $t = 1\\text{ s}$ par <strong>dérivée centrée</strong> ?",
+      "choices": [
+        "$3\\text{ m/s}$",
+        "$2\\text{ m/s}$",
+        "$4\\text{ m/s}$",
+        "$6\\text{ m/s}$"
+      ],
+      "answer": 0,
+      "explanation": "$v[1] = (x[2] - x[0]) / (t[2] - t[0]) = (6 - 0) / (2 - 0) = 3\\text{ m/s}$."
+    },
+    {
+      "lessonId": "info_f7",
+      "question": "Combien d'appareils (hôtes) peut-on adresser sur un réseau IPv4 de masque <code>255.255.255.0</code> (<code>/24</code>) ?",
+      "choices": [
+        "$254$ ($2^8 - 2$)",
+        "$256$",
+        "$255$",
+        "$128$"
+      ],
+      "answer": 0,
+      "explanation": "On retire l'adresse du réseau (<code>.0</code>) et celle de broadcast (<code>.255</code>) : $256 - 2 = 254$."
+    },
+    {
+      "lessonId": "info_f7",
+      "question": "Quelle est la durée de transmission d'une trame de $100\\text{ bits}$ sur un bus CAN cadencé à $500\\text{ kbit/s}$ ?",
+      "choices": [
+        "$0{,}2\\text{ ms}$ ($200\\,\\mu\\text{s}$)",
+        "$2\\text{ ms}$",
+        "$5\\text{ ms}$",
+        "$0{,}02\\text{ ms}$"
+      ],
+      "answer": 0,
+      "explanation": "$t = 100 / 500\\,000 = 2\\times 10^{-4}\\text{ s} = 0{,}2\\text{ ms}$."
+    },
+    {
+      "lessonId": "info_f7",
+      "question": "Sur un bus industriel <strong>CAN</strong>, si deux nœuds émettent simultanément les identifiants <code>0x102</code> et <code>0x050</code>, lequel obtient la priorité ?",
+      "choices": [
+        "<code>0x050</code> (l'identifiant le plus petit est prioritaire)",
+        "<code>0x102</code> (l'identifiant le plus grand)",
+        "Les deux trames sont détruites",
+        "Celui qui est le plus proche du maître"
+      ],
+      "answer": 0,
+      "explanation": "En bus CAN, l'arbitrage non destructif donne toujours la priorité à l'identifiant numérique le plus faible."
     }
   ]
 };
