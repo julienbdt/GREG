@@ -6,7 +6,7 @@ window.AGREG_DATA.asserv = {
   "criticite": "Fréquent",
   "epreuve": "Épreuve 1 (3/5)",
   "ready": true,
-  "description": "Architecture en boucle fermée, schémas-blocs (Black), identification temporelle 1er/2nd ordre, codeurs & CAN, transformée de Laplace, diagrammes de Bode (marges) et correcteurs PID.",
+  "description": "Architecture en boucle fermée, schémas-blocs (Black), identification temporelle 1er/2nd ordre, codeurs & CAN, transformée de Laplace, diagrammes de Bode (marges), critère de Routh-Hurwitz, erreur de traînage et réglage PID.",
   "lessons": [
     {
       "id": "asserv_f1",
@@ -73,16 +73,30 @@ window.AGREG_DATA.asserv = {
     },
     {
       "id": "asserv_f4",
-      "shortTitle": "F4. Laplace & Diagramme de Bode",
-      "title": "Fiche 4 — Bases de Laplace, Fonctions de transfert & Diagramme de Bode (Marges)",
+      "shortTitle": "F4. Laplace, Bode & Routh",
+      "title": "Fiche 4 — Bases de Laplace, Diagramme de Bode (Marges) & Critère de Routh-Hurwitz",
       "criticite": "Fréquent",
-      "readTime": "14 min",
-      "annales": "Programme commun SII (E1) — Indispensable pour la stabilité fréquentielle",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Transformée de Laplace (à conditions initiales nulles) :</strong>\n                  <ul>\n                    <li><strong>Dériver</strong> dans le temps $\\iff$ <strong>multiplier par $p$</strong> : $\\mathcal{L}[s'(t)] = p\\,S(p)$ et $\\mathcal{L}[s''(t)] = p^2 S(p)$.</li>\n                    <li><strong>Intégrer</strong> dans le temps $\\iff$ <strong>diviser par $p$</strong> : $\\mathcal{L}\\!\\left[\\int s\\right] = \\dfrac{S(p)}{p}$.</li>\n                  </ul>\n                </li>\n                <li><strong>Théorème de la valeur finale (si système stable) :</strong> $\\displaystyle\\lim_{t\\to\\infty} s(t) = \\lim_{p\\to 0} p\\cdot S(p)$ (avec échelon $E(p) = E_0/p$).</li>\n                <li><strong>Diagramme de Bode (en posant $p = j\\omega$) :</strong>\n                  <ul>\n                    <li><strong>Gain en dB :</strong> $G_{\\text{dB}}(\\omega) = \\mathbf{20\\,\\log_{10}|H(j\\omega)|}$ &nbsp;|&nbsp; <strong>Phase :</strong> $\\varphi(\\omega) = \\arg(H(j\\omega))$ (en degrés).</li>\n                    <li><strong>1er ordre $\\dfrac{K}{1+\\tau p}$ :</strong> cassure à $\\omega_c = 1/\\tau$ ; plat à $20\\log_{10}K$ avant, puis pente $\\mathbf{-20\\text{ dB/déc}}$ ; phase va de $0^\\circ$ à $\\mathbf{-90^\\circ}$ ($-45^\\circ$ à $\\omega_c$).</li>\n                    <li><strong>2nd ordre :</strong> cassure à $\\omega_0$, pente $\\mathbf{-40\\text{ dB/déc}}$, phase va de $0^\\circ$ à $\\mathbf{-180^\\circ}$ ($-90^\\circ$ à $\\omega_0$).</li>\n                    <li><strong>Intégrateur $1/p$ :</strong> pente constante $\\mathbf{-20\\text{ dB/déc}}$ et phase constante $\\mathbf{-90^\\circ}$.</li>\n                  </ul>\n                </li>\n                <li><strong>Marges de stabilité (lues sur le Bode de la FTBO) :</strong>\n                  $$M_\\varphi = 180^\\circ + \\varphi(\\omega_{0\\text{dB}}) \\quad (\\text{visé } \\ge 45^\\circ) \\qquad ; \\qquad M_G = -G_{\\text{dB}}(\\omega_{-180^\\circ}) \\quad (\\text{visé } \\ge 6\\text{ dB})$$\n                </li>\n              </ul>\n            ",
+      "readTime": "16 min",
+      "annales": "Programme commun SII (E1) — Indispensable pour la stabilité fréquentielle et algébrique",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Transformée de Laplace (à conditions initiales nulles) :</strong>\n                  <ul>\n                    <li><strong>Dériver</strong> dans le temps $\\iff$ <strong>multiplier par $p$</strong> : $\\mathcal{L}[s'(t)] = p\\,S(p)$ et $\\mathcal{L}[s''(t)] = p^2 S(p)$.</li>\n                    <li><strong>Intégrer</strong> dans le temps $\\iff$ <strong>diviser par $p$</strong> : $\\mathcal{L}\\!\\left[\\int s\\right] = \\dfrac{S(p)}{p}$.</li>\n                  </ul>\n                </li>\n                <li><strong>Théorème de la valeur finale (si système stable) :</strong> $\\displaystyle\\lim_{t\\to\\infty} s(t) = \\lim_{p\\to 0} p\\cdot S(p)$ (avec échelon $E(p) = E_0/p$).</li>\n                <li><strong>Diagramme de Bode (en posant $p = j\\omega$) :</strong>\n                  <ul>\n                    <li><strong>Gain en dB :</strong> $G_{\\text{dB}}(\\omega) = \\mathbf{20\\,\\log_{10}|H(j\\omega)|}$ &nbsp;|&nbsp; <strong>Phase :</strong> $\\varphi(\\omega) = \\arg(H(j\\omega))$ (en degrés).</li>\n                    <li><strong>1er ordre $\\dfrac{K}{1+\\tau p}$ :</strong> cassure à $\\omega_c = 1/\\tau$ ; plat à $20\\log_{10}K$ avant, puis pente $\\mathbf{-20\\text{ dB/déc}}$ ; phase va de $0^\\circ$ à $\\mathbf{-90^\\circ}$ ($-45^\\circ$ à $\\omega_c$).</li>\n                    <li><strong>2nd ordre :</strong> cassure à $\\omega_0$, pente $\\mathbf{-40\\text{ dB/déc}}$, phase va de $0^\\circ$ à $\\mathbf{-180^\\circ}$ ($-90^\\circ$ à $\\omega_0$).</li>\n                    <li><strong>Intégrateur $1/p$ :</strong> pente constante $\\mathbf{-20\\text{ dB/déc}}$ et phase constante $\\mathbf{-90^\\circ}$.</li>\n                  </ul>\n                </li>\n                <li><strong>Marges de stabilité (lues sur le Bode de la FTBO) :</strong>\n                  $$M_\\varphi = 180^\\circ + \\varphi(\\omega_{0\\text{dB}}) \\quad (\\text{visé } \\ge 45^\\circ) \\qquad ; \\qquad M_G = -G_{\\text{dB}}(\\omega_{-180^\\circ}) \\quad (\\text{visé } \\ge 6\\text{ dB})$$\n                </li>\n                <li><strong>Critère algébrique de Routh-Hurwitz (stabilité de la FTBF sans tracer Bode) :</strong> tous les pôles de la FTBF doivent être à partie réelle strictement négative ($\\text{Re}(p_i) < 0$).</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Pourquoi utilise-t-on Laplace et Bode ?",
           "html": "\n                      <p>Laplace est une « machine à transformer les équations différentielles en simples fractions ». Par exemple, $\\tau s'(t) + s(t) = K e(t)$ devient instantanément $(\\tau p + 1)S(p) = K E(p)$, donc $H(p) = \\dfrac{K}{1 + \\tau p}$ !</p>\n                      <p>Ensuite, le <strong>diagramme de Bode</strong> répond à une question physique simple : <em>« Si j'envoie une sinusoïde de pulsation $\\omega$ à l'entrée, de combien est-elle amplifiée/atténuée ($G_{\\text{dB}}$) et de combien est-elle retardée ($\\varphi$) ? »</em></p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 205\" width=\"440\" height=\"196\" xmlns=\"http://www.w3.org/2000/svg\">\n    <!-- Haut : Gain (dB) -->\n    <rect x=\"6\" y=\"6\" width=\"448\" height=\"94\" rx=\"6\" fill=\"rgba(37,99,235,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"16\" y=\"21\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#2563eb\">Gain G_dB = 20·log₁₀|H(jω)|</text>\n    <!-- Axe 0 dB -->\n    <line x1=\"36\" y1=\"54\" x2=\"438\" y2=\"54\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n    <text x=\"14\" y=\"58\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">0 dB</text>\n    <!-- Courbe gain décroissante -->\n    <path d=\"M 42 26 L 160 26 Q 210 26 248 54 L 395 92\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.6\"/>\n    <circle cx=\"248\" cy=\"54\" r=\"4.5\" fill=\"#16a34a\"/>\n    <text x=\"256\" y=\"47\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">ω_0dB</text>\n    <!-- Marge de gain M_G à ω_-180 (x = 345) -->\n    <line x1=\"345\" y1=\"54\" x2=\"345\" y2=\"79\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n    <text x=\"353\" y=\"70\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">M_G (&gt; 6 dB)</text>\n\n    <!-- Bas : Phase (°) -->\n    <rect x=\"6\" y=\"106\" width=\"448\" height=\"94\" rx=\"6\" fill=\"rgba(245,158,11,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"16\" y=\"121\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b45309\">Phase φ(ω) [degrés]</text>\n    <!-- Axe -180° -->\n    <line x1=\"36\" y1=\"176\" x2=\"438\" y2=\"176\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n    <text x=\"10\" y=\"180\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#dc2626\">−180°</text>\n    <!-- Courbe phase -->\n    <path d=\"M 42 126 Q 190 128 248 148 T 345 176 T 432 192\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.6\"/>\n    <!-- Lignes verticales de correspondance -->\n    <line x1=\"248\" y1=\"54\" x2=\"248\" y2=\"176\" stroke=\"#16a34a\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n    <line x1=\"345\" y1=\"54\" x2=\"345\" y2=\"176\" stroke=\"#dc2626\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n    <!-- Marge de phase M_phi à x = 248 -->\n    <line x1=\"248\" y1=\"148\" x2=\"248\" y2=\"176\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n    <circle cx=\"248\" cy=\"148\" r=\"4\" fill=\"#16a34a\"/>\n    <text x=\"255\" y=\"166\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#16a34a\">M_φ (&gt; 45°)</text>\n    <circle cx=\"345\" cy=\"176\" r=\"4\" fill=\"#dc2626\"/>\n    <text x=\"352\" y=\"191\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">ω_−180°</text>\n  </svg>\n  <div class=\"svg-caption\">Stabilité en boucle fermée lue sur le Bode de la FTBO : le système est stable si M_φ &gt; 0° et M_G &gt; 0 dB (confortable si M_φ ≥ 45°).</div>\n</div>\n\n                      <p><strong>Repères dB en automatique ($20\\log_{10}$, différent du $10\\log_{10}$ de l'acoustique !) :</strong></p>\n                      <ul>\n                        <li>$|H| = 1 \\iff \\mathbf{0\\text{ dB}}$ &nbsp;|&nbsp; $|H| = 10 \\iff \\mathbf{+20\\text{ dB}}$ &nbsp;|&nbsp; $|H| = 0{,}1 \\iff \\mathbf{-20\\text{ dB}}$</li>\n                        <li>$|H| = 2 \\iff \\mathbf{+6\\text{ dB}}$ &nbsp;|&nbsp; $|H| = 1/\\sqrt{2} \\approx 0{,}707 \\iff \\mathbf{-3\\text{ dB}}$ (à la pulsation de coupure $\\omega_c$ d'un 1er ordre !).</li>\n                      </ul>\n                      <p><em>Manipule le <strong>Labo 2 interactif (Diagramme de Bode)</strong> pour voir les courbes de gain, de phase et la marge de phase bouger sous tes yeux !</em></p>\n                    "
+        },
+        {
+          "heading": "2. Critère algébrique de Routh-Hurwitz (trouver K_p max sans tracer Bode)",
+          "html": `
+            <p>Soit le dénominateur de la FTBF (polynôme caractéristique $D(p) = 1 + \\text{FTBO}(p) = 0$) : $a_n p^n + a_{n-1} p^{n-1} + \\dots + a_1 p + a_0 = 0$.</p>
+            <ul>
+              <li><strong>Condition nécessaire (tous degrés) :</strong> tous les coefficients $a_i$ doivent être <strong>non nuls et de même signe</strong> (si un terme manque ou est négatif $\\implies$ <strong>instable immédiatement</strong> !).</li>
+              <li><strong>Degré 1 ou 2 :</strong> la condition de même signe est <strong>nécessaire ET suffisante</strong>.</li>
+              <li><strong>Degré 3 ($a_3 p^3 + a_2 p^2 + a_1 p + a_0 = 0$, cas le plus fréquent en concours !) :</strong> stable si et seulement si tous les $a_i > 0$ <strong>ET</strong> :
+                $$\\mathbf{a_1 \\cdot a_2 > a_0 \\cdot a_3}$$
+                <em>Astuce :</em> cette seule inéquation permet de trouver en 2 lignes la valeur limite $K_{p,\\max}$ qui rend un système du 3e ordre instable !
+              </li>
+            </ul>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Utiliser $10\\log_{10}$ au lieu de $20\\log_{10}$</strong> pour un gain en tension/vitesse/position dans Bode !</li>\n                <li><strong>Lire les marges de stabilité sur le Bode de la FTBF :</strong> NON ! Les marges $M_G$ et $M_\\varphi$ se lisent TOUJOURS sur le Bode de la <strong>FTBO</strong> (Boucle Ouverte) !</li>\n                <li><strong>Oublier le facteur $p$ dans le théorème de la valeur finale :</strong> c'est $\\lim_{p\\to 0} \\mathbf{p}\\cdot S(p)$, et on ne peut l'appliquer que si le système est stable.</li>\n              </ul>\n            ",
@@ -90,12 +104,12 @@ window.AGREG_DATA.asserv = {
     },
     {
       "id": "asserv_f5",
-      "shortTitle": "F5. Correcteurs P, PI, PID",
-      "title": "Fiche 5 — Correcteurs P, PI, PID & Compromis Précision / Rapidité / Stabilité",
+      "shortTitle": "F5. Correcteurs P, PI, PID & Réglage",
+      "title": "Fiche 5 — Correcteurs P, PI, PID, Erreur de traînage & Méthodes de réglage",
       "criticite": "Fréquent",
-      "readTime": "12 min",
+      "readTime": "14 min",
       "annales": "E1 2022–2026 (choix et réglage d'un correcteur face aux exigences SysML)",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Théorème fondamental sur la précision (classe $\\alpha$ = nombre d'intégrateurs $1/p$ dans la FTBO) :</strong>\n                  <ul>\n                    <li><strong>Classe 0</strong> (aucun $1/p$ dans la FTBO) : sur un échelon $E_0$, erreur statique <strong>non nulle</strong> : $\\mathbf{\\varepsilon_s = \\dfrac{E_0}{1 + K_{BO}}}$.</li>\n                    <li><strong>Classe $\\ge 1$</strong> (au moins un $1/p$ dans la FTBO) : sur un échelon, erreur statique <strong>rigoureusement NULLE ($\\varepsilon_s = 0$)</strong> !</li>\n                  </ul>\n                </li>\n                <li><strong>Correcteur PID parallèle :</strong> $C(p) = K_p + \\dfrac{K_i}{p} + K_d\\,p$ (ou forme standard $K_p\\!\\left(1 + \\frac{1}{T_i p} + T_d p\\right)$).</li>\n                <li><strong>Le dilemme de l'automaticien :</strong> augmenter le gain $K_p$ améliore la précision et la rapidité, mais <strong>dégrade la stabilité</strong> (dépassement $D\\%$ augmente, marge de phase baisse).</li>\n              </ul>\n            ",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Théorème fondamental sur la précision (classe $\\alpha$ = nombre d'intégrateurs $1/p$ dans la FTBO) :</strong>\n                  <ul>\n                    <li><strong>Sur un échelon $E_0$ :</strong> Classe 0 $\\implies \\varepsilon_s = \\dfrac{E_0}{1 + K_{BO}}$ ; Classe $\\ge 1 \\implies \\mathbf{\\varepsilon_s = 0}$.</li>\n                    <li><strong>Sur une rampe $v\\cdot t$ (erreur de traînage) :</strong> Classe 0 $\\implies \\varepsilon_v = \\infty$ ; Classe 1 $\\implies \\mathbf{\\varepsilon_v = \\dfrac{v}{K_{BO}}}$ ; Classe $\\ge 2 \\implies \\varepsilon_v = 0$.</li>\n                  </ul>\n                </li>\n                <li><strong>Correcteur PID parallèle :</strong> $C(p) = K_p + \\dfrac{K_i}{p} + K_d\\,p$ (ou forme standard $K_p\\!\\left(1 + \\frac{1}{T_i p} + T_d p\\right)$).</li>\n                <li><strong>Le dilemme de l'automaticien :</strong> augmenter le gain $K_p$ améliore la précision et la rapidité, mais <strong>dégrade la stabilité</strong> (dépassement $D\\%$ augmente, marge de phase baisse).</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Le rôle concret des 3 actions P, I et D",
@@ -104,6 +118,25 @@ window.AGREG_DATA.asserv = {
         {
           "heading": "2. Tableau de décision rapide face à un cahier des charges SysML",
           "html": "\n                      <table class=\"data-table\">\n                        <thead><tr><th>Problème constaté sur la courbe BF</th><th>Action corrective à proposer au jury</th></tr></thead>\n                        <tbody>\n                          <tr><td><strong>Erreur statique $\\varepsilon_s \\neq 0$</strong> sur un échelon</td><td>Ajouter une action <strong>Intégrale (I)</strong> (passer de P à PI) pour obtenir $\\varepsilon_s = 0$ !</td></tr>\n                          <tr><td><strong>Système trop lent</strong> ($t_{5\\%}$ trop grand)</td><td>Augmenter le gain proportionnel <strong>$K_p$</strong> (attention aux oscillations).</td></tr>\n                          <tr><td><strong>Dépassement $D\\%$ trop fort / oscillations</strong></td><td>Diminuer $K_p$ (ou $K_i$) et/ou ajouter une action <strong>Dérivée (D)</strong> (PID / avance de phase).</td></tr>\n                          <tr><td><strong>Perturbation constante non rejetée</strong></td><td>Placer un intégrateur (action <strong>I</strong>) en amont de la perturbation.</td></tr>\n                        </tbody>\n                      </table>\n                    "
+        },
+        {
+          "heading": "3. Erreur de traînage (rampe) & Méthode pratique de réglage (Ziegler-Nichols)",
+          "html": `
+            <p><strong>Précision sur une rampe $e(t) = v\\cdot t$ (ex. suivi d'une rampe d'accélération) :</strong></p>
+            <table class="data-table">
+              <thead><tr><th>Classe $\\alpha$ (nb de $1/p$ dans FTBO)</th><th>Erreur sur échelon $E_0$</th><th>Erreur de traînage sur rampe $v\\cdot t$</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Classe 0</strong></td><td>$\\varepsilon_s = E_0 / (1 + K_{BO})$</td><td>$\\infty$ (ne suit pas la rampe)</td></tr>
+                <tr><td><strong>Classe 1</strong></td><td>$\\mathbf{0}$</td><td>$\\mathbf{\\varepsilon_v = v / K_{BO}}$ (constante finie)</td></tr>
+                <tr><td><strong>Classe 2</strong></td><td>$\\mathbf{0}$</td><td>$\\mathbf{0}$</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Réglage expérimental de Ziegler-Nichols (en boucle fermée, sans connaître le modèle !) :</strong></p>
+            <ol>
+              <li>Mettre $K_i = 0$ et $K_d = 0$, puis augmenter $K_p$ jusqu'à la <strong>limite de pompage</strong> (oscillations entretenues constantes) : on relève le gain critique $K_u$ et la période d'oscillation $T_u$.</li>
+              <li>Appliquer le tableau : pour un <strong>PI</strong> ($K_p = 0{,}45\\,K_u$, $T_i = 0{,}83\\,T_u$) ; pour un <strong>PID</strong> ($K_p = 0{,}60\\,K_u$, $T_i = 0{,}50\\,T_u$, $T_d = 0{,}125\\,T_u$).</li>
+            </ol>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Proposer d'augmenter $K_p$ à l'infini pour annuler l'erreur statique :</strong> en pratique, un gain trop grand fait saturer l'actionneur et rend le système instable ! Seule l'action <strong>Intégrale (I)</strong> annule proprement $\\varepsilon_s$.</li>\n                <li><strong>Oublier que l'action Intégrale dégrade la stabilité</strong> (elle ajoute $-90^\\circ$ de phase dans Bode, donc réduit la marge de phase).</li>\n                <li><strong>Utiliser un dérivateur pur $K_d p$ sur un signal bruité :</strong> en réalité, on filtre toujours le terme dérivé pour ne pas amplifier le bruit haute fréquence du capteur.</li>\n              </ul>\n            ",
@@ -320,6 +353,34 @@ window.AGREG_DATA.asserv = {
       "tag": "F5 • Réglage",
       "front": "Un système en boucle fermée est rapide et stable, mais se stabilise à $18\\text{ tr/min}$ pour une consigne de $20\\text{ tr/min}$. Quel correcteur recommander ?",
       "back": "Un correcteur <strong>PI</strong> (ajout d'une action Intégrale pour annuler l'erreur statique de $2\\text{ tr/min}$)."
+    },
+    {
+      "id": "asserv_fc31",
+      "lessonId": "asserv_f4",
+      "tag": "F4 • Routh",
+      "front": "Énoncer la condition nécessaire et suffisante de stabilité de <strong>Routh-Hurwitz</strong> pour un polynôme caractéristique du 3e degré $a_3 p^3 + a_2 p^2 + a_1 p + a_0 = 0$.",
+      "back": "Tous les coefficients $a_i$ strictement positifs ($> 0$) <strong>ET</strong> $$\\mathbf{a_1 \\cdot a_2 > a_0 \\cdot a_3}$$"
+    },
+    {
+      "id": "asserv_fc32",
+      "lessonId": "asserv_f5",
+      "tag": "F5 • Rampe",
+      "front": "Que vaut l'<strong>erreur de traînage</strong> $\\varepsilon_v$ sur une rampe $e(t) = v\\cdot t$ pour une FTBO de classe 0, classe 1 et classe 2 ?",
+      "back": "• Classe 0 : $\\infty$<br>• Classe 1 : $\\mathbf{\\varepsilon_v = \\dfrac{v}{K_{BO}}}$<br>• Classe 2 : $\\mathbf{0}$."
+    },
+    {
+      "id": "asserv_fc33",
+      "lessonId": "asserv_f5",
+      "tag": "F5 • Ziegler-Nichols",
+      "front": "Comment détermine-t-on expérimentalement $K_u$ et $T_u$ dans la méthode de <strong>Ziegler-Nichols</strong> en boucle fermée ?",
+      "back": "En correcteur <strong>P seul</strong> ($K_i = K_d = 0$), on augmente $K_p$ jusqu'à obtenir des <strong>oscillations entretenues constantes</strong> (limite de stabilité) : on relève $K_u$ et la période $T_u$."
+    },
+    {
+      "id": "asserv_fc34",
+      "lessonId": "asserv_f4",
+      "tag": "F4 • Stabilité",
+      "front": "Quelle est la condition mathématique générale sur les <strong>pôles de la FTBF</strong> pour qu'un système linéaire soit stable ?",
+      "back": "Tous les pôles (racines du dénominateur $1 + \\text{FTBO}(p) = 0$) doivent avoir une <strong>partie réelle strictement négative</strong> ($\\text{Re}(p_i) < 0$)."
     }
   ],
   "qcm": [
@@ -682,6 +743,54 @@ window.AGREG_DATA.asserv = {
       ],
       "answer": 0,
       "explanation": "L'intégrateur $1/p$ ajoute $-90^\\circ$ de déphasage, ce qui réduit la marge de phase."
+    },
+    {
+      "lessonId": "asserv_f4",
+      "question": "Le polynôme caractéristique d'une FTBF est $p^3 + 3p^2 + 2p + K = 0$ ($K > 0$). Selon le critère de <strong>Routh-Hurwitz</strong> ($a_1 a_2 > a_0 a_3$), pour quelles valeurs de $K$ le système est-il stable ?",
+      "choices": [
+        "$0 < K < 6$",
+        "$K > 6$",
+        "$0 < K < 5$",
+        "Pour tout $K > 0$"
+      ],
+      "answer": 0,
+      "explanation": "$a_3 = 1, a_2 = 3, a_1 = 2, a_0 = K \\implies a_1 a_2 > a_0 a_3 \\iff 2\\times 3 > K\\times 1 \\iff K < 6$."
+    },
+    {
+      "lessonId": "asserv_f4",
+      "question": "Un système en boucle fermée a pour polynôme caractéristique $p^3 + 2p + 4 = 0$ (le terme en $p^2$ est manquant). Que conclut-on immédiatement par Routh-Hurwitz ?",
+      "choices": [
+        "Le système est <strong>instable</strong> (coefficient nul)",
+        "Le système est stable",
+        "Il faut tracer Bode pour conclure",
+        "L'erreur statique est nulle"
+      ],
+      "answer": 0,
+      "explanation": "Condition nécessaire de Routh : tous les coefficients doivent être strictement de même signe et non nuls."
+    },
+    {
+      "lessonId": "asserv_f5",
+      "question": "Une FTBO de <strong>classe 1</strong> (1 intégrateur) et de gain $K_{BO} = 5$ est soumise à une rampe de consigne $e(t) = 10\\,t$. Que vaut l'erreur de traînage $\\varepsilon_v = v / K_{BO}$ ?",
+      "choices": [
+        "$2$",
+        "$0$",
+        "$\\infty$",
+        "$50$"
+      ],
+      "answer": 0,
+      "explanation": "En classe 1, l'erreur de traînage sur une rampe de pente $v$ vaut $\\varepsilon_v = v / K_{BO} = 10 / 5 = 2$."
+    },
+    {
+      "lessonId": "asserv_f5",
+      "question": "Dans la méthode expérimentale de <strong>Ziegler-Nichols</strong> en boucle fermée, quelle valeur relève-t-on en augmentant $K_p$ seul jusqu'aux oscillations entretenues ?",
+      "choices": [
+        "Le gain critique $K_u$ et la période d'oscillation $T_u$",
+        "La constante de temps $\\tau$ en boucle ouverte",
+        "L'erreur statique $\\varepsilon_s$",
+        "La fréquence d'échantillonnage $f_{\\text{ech}}$"
+      ],
+      "answer": 0,
+      "explanation": "Ziegler-Nichols en boucle fermée repose sur la mesure du gain limite de pompage $K_u$ et de la période $T_u$."
     }
   ]
 };
