@@ -6,7 +6,7 @@ window.AGREG_DATA.construction = {
   "criticite": "Indispensable",
   "epreuve": "Épreuve 2 (4/5) & Épreuve 1 (3/5)",
   "ready": true,
-  "description": "Cœur de l'option Ingénierie des Constructions : descente de charges & Eurocodes 0/1, diagrammes N/V/Mf, contraintes/flèches/flambement, Béton Armé (EC2), Construction Métallique (EC3) & Bois (EC5), ACV/FDES/Module D et géotechnique/chantier.",
+  "description": "Cœur de l'option Ingénierie des Constructions : descente de charges & Eurocodes 0/1, diagrammes N/V/Mf, contraintes/flèches/flambement/cisaillement, Béton Armé (EC2), Construction Métallique (EC3) & Bois (EC5), ACV/FDES/Module D, géotechnique/chantier, treillis & assemblages.",
   "lessons": [
     {
       "id": "const_f1",
@@ -44,16 +44,30 @@ window.AGREG_DATA.construction = {
     },
     {
       "id": "const_f3",
-      "shortTitle": "F3. RDM : σ, Inertie, Flèche, Euler",
-      "title": "Fiche 3 — RDM : Contraintes, Moments quadratiques, Flèche & Flambement d'Euler",
+      "shortTitle": "F3. RDM : σ, τ, Flèche & Euler",
+      "title": "Fiche 3 — RDM : Contraintes (Flexion, Cisaillement, Torsion), Inertie, Flèche & Euler",
       "criticite": "Indispensable",
-      "readTime": "15 min",
+      "readTime": "16 min",
       "annales": "E2 2023, E2 2025 (Q3 vibration, Q16–Q20 PRS & flambement), E2 2026",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Contrainte normale en flexion composée ($N$ + $M_f$) :</strong>\n                  $$\\sigma(y) = \\frac{N}{A} \\pm \\frac{M_f \\cdot y}{I_G} \\qquad \\left(\\text{flexion simple : } \\sigma_{\\max} = \\frac{|M_f|}{W_{\\text{el}}} \\text{ avec } W_{\\text{el}} = \\frac{I_G}{v}\\right)$$\n                </li>\n                <li><strong>Moment quadratique $I_G$ ($\\text{m}^4$ ou $\\text{cm}^4$, avec $1\\text{ cm}^4 = 10^{-8}\\text{ m}^4$) :</strong>\n                  <ul>\n                    <li>Rectangle $b\\times h$ : $\\mathbf{I_G = \\dfrac{b\\,h^3}{12}}$ &nbsp;|&nbsp; Disque plein : $I_G = \\dfrac{\\pi D^4}{64}$ &nbsp;|&nbsp; Tube creux : $I_G = \\dfrac{\\pi(D^4 - d^4)}{64}$.</li>\n                    <li><strong>Huygens (profilé en I / PRS) :</strong> $\\mathbf{I_{\\text{tot}} = \\sum (I_{G,i} + A_i\\,d_i^2)}$.</li>\n                  </ul>\n                </li>\n                <li><strong>Flèche maximale ELS (poutre 2 appuis, charge répartie $q$) :</strong>\n                  $$f_{\\max} = \\mathbf{\\frac{5\\,q\\,L^4}{384\\,E\\,I}} \\le f_{\\text{adm}} \\quad \\left(\\text{souvent } \\frac{L}{250} \\text{ ou } \\frac{L}{300}\\right)$$\n                  (Force ponctuelle $F$ au milieu : $f_{\\max} = \\dfrac{FL^3}{48EI}$ ; Console charge $F$ en bout : $f_{\\max} = \\dfrac{FL^3}{3EI}$.)\n                </li>\n                <li><strong>Flambement d'Euler (poteau comprimé de longueur de flambement $L_f = k\\cdot L$) :</strong>\n                  $$\\mathbf{N_{cr} = \\frac{\\pi^2\\,E\\,I_{\\min}}{L_f^2}} \\qquad (k = 1\\text{ bi-articulé},\\; 0{,}5\\text{ bi-encastré},\\; 0{,}7\\text{ enc-art},\\; 2\\text{ mât libre})$$\n                </li>\n              </ul>\n            ",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Contrainte normale en flexion composée ($N$ + $M_f$) :</strong>\n                  $$\\sigma(y) = \\frac{N}{A} \\pm \\frac{M_f \\cdot y}{I_G} \\qquad \\left(\\text{flexion simple : } \\sigma_{\\max} = \\frac{|M_f|}{W_{\\text{el}}} \\text{ avec } W_{\\text{el}} = \\frac{I_G}{v}\\right)$$\n                </li>\n                <li><strong>Contrainte de cisaillement (Jourawski) &amp; Torsion :</strong>\n                  $$\\tau = \\frac{V\\cdot S_z}{I_G\\cdot b} \\quad (\\text{rectangle : } \\mathbf{\\tau_{\\max} = \\frac{3}{2}\\frac{V}{b\\,h}}) \\qquad | \\qquad \\text{Torsion (arbre rond) : } \\mathbf{\\tau_{\\max} = \\frac{M_t\\cdot R}{I_0}}$$\n                </li>\n                <li><strong>Moment quadratique $I_G$ ($\\text{m}^4$ ou $\\text{cm}^4$, avec $1\\text{ cm}^4 = 10^{-8}\\text{ m}^4$) :</strong>\n                  <ul>\n                    <li>Rectangle $b\\times h$ : $\\mathbf{I_G = \\dfrac{b\\,h^3}{12}}$ &nbsp;|&nbsp; Disque plein : $I_G = \\dfrac{\\pi D^4}{64}$ ($I_0 = \\dfrac{\\pi D^4}{32}$) &nbsp;|&nbsp; Tube creux : $I_G = \\dfrac{\\pi(D^4 - d^4)}{64}$.</li>\n                    <li><strong>Huygens (profilé en I / PRS) :</strong> $\\mathbf{I_{\\text{tot}} = \\sum (I_{G,i} + A_i\\,d_i^2)}$.</li>\n                  </ul>\n                </li>\n                <li><strong>Flèche maximale ELS (poutre 2 appuis, charge répartie $q$) :</strong>\n                  $$f_{\\max} = \\mathbf{\\frac{5\\,q\\,L^4}{384\\,E\\,I}} \\le f_{\\text{adm}} \\quad \\left(\\text{souvent } \\frac{L}{250} \\text{ ou } \\frac{L}{300}\\right)$$\n                </li>\n                <li><strong>Flambement d'Euler (poteau comprimé de longueur de flambement $L_f = k\\cdot L$) :</strong>\n                  $$\\mathbf{N_{cr} = \\frac{\\pi^2\\,E\\,I_{\\min}}{L_f^2}} \\qquad (k = 1\\text{ bi-articulé},\\; 0{,}5\\text{ bi-encastré},\\; 0{,}7\\text{ enc-art},\\; 2\\text{ mât libre})$$\n                </li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Flexion, Inertie et Flambement d'Euler en images",
           "html": "\n                      <p>En RDM, deux lois géométriques dominent tout le dimensionnement des bâtiments : en flexion, la hauteur $h$ intervient au <strong>cube</strong> ($bh^3/12$, d'où les profilés en I avec la matière loin du centre) ; en compression, un poteau élancé cède par <strong>flambement</strong> bien avant d'écraser le matériau :</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 170\" width=\"440\" height=\"162\" xmlns=\"http://www.w3.org/2000/svg\">\n    <!-- Gauche : Section en flexion -->\n    <rect x=\"6\" y=\"8\" width=\"218\" height=\"154\" rx=\"8\" fill=\"rgba(37,99,235,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"115\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Flexion simple : σ = Mf·y / I_G</text>\n    <!-- Section rectangle b x h -->\n    <rect x=\"30\" y=\"42\" width=\"46\" height=\"84\" fill=\"rgba(100,116,139,0.20)\" stroke=\"#0f172a\" stroke-width=\"2\"/>\n    <line x1=\"20\" y1=\"84\" x2=\"195\" y2=\"84\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n    <text x=\"53\" y=\"139\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">b</text>\n    <text x=\"18\" y=\"88\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">G</text>\n    <!-- Diagramme contraintes papillon -->\n    <polygon points=\"145,84 145,42 106,42\" fill=\"rgba(220,38,38,0.26)\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n    <polygon points=\"145,84 145,126 184,126\" fill=\"rgba(22,163,74,0.26)\" stroke=\"#16a34a\" stroke-width=\"1.8\"/>\n    <text x=\"122\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#dc2626\">Compression (−)</text>\n    <text x=\"166\" y=\"140\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#16a34a\">Traction (+)</text>\n    <text x=\"115\" y=\"155\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#2563eb\">I_G = b·h³/12  (h est au CUBE !)</text>\n\n    <!-- Droite : Flambement d'Euler (4 cas Lf) -->\n    <rect x=\"234\" y=\"8\" width=\"220\" height=\"154\" rx=\"8\" fill=\"rgba(245,158,11,0.05)\" stroke=\"#cbd5e1\"/>\n    <text x=\"344\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">Flambement Euler : N_cr = π²EI / L_f²</text>\n    <!-- 4 petits poteaux -->\n    <g transform=\"translate(248, 38)\">\n      <!-- Bi-articulé k=1 -->\n      <path d=\"M 16 0 Q 32 36 16 72\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.4\"/>\n      <circle cx=\"16\" cy=\"0\" r=\"3\" fill=\"#0f172a\"/><circle cx=\"16\" cy=\"72\" r=\"3\" fill=\"#0f172a\"/>\n      <text x=\"16\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#2563eb\">k = 1</text>\n      <text x=\"16\" y=\"100\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#64748b\">Art-Art</text>\n      <!-- Bi-encastré k=0.5 -->\n      <path d=\"M 68 0 C 68 22, 82 22, 82 36 C 82 50, 68 50, 68 72\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.4\"/>\n      <line x1=\"58\" y1=\"0\" x2=\"78\" y2=\"0\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><line x1=\"58\" y1=\"72\" x2=\"78\" y2=\"72\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n      <text x=\"68\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#16a34a\">k = 0,5</text>\n      <text x=\"68\" y=\"100\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#64748b\">Enc-Enc</text>\n      <!-- Enc-Art k=0.7 -->\n      <path d=\"M 122 0 Q 138 28 122 72\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.4\"/>\n      <circle cx=\"122\" cy=\"0\" r=\"3\" fill=\"#0f172a\"/><line x1=\"112\" y1=\"72\" x2=\"132\" y2=\"72\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n      <text x=\"122\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#d97706\">k = 0,7</text>\n      <text x=\"122\" y=\"100\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#64748b\">Enc-Art</text>\n      <!-- Mât libre k=2 -->\n      <path d=\"M 174 72 Q 174 34 192 2\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.4\"/>\n      <line x1=\"164\" y1=\"72\" x2=\"184\" y2=\"72\" stroke=\"#0f172a\" stroke-width=\"2.5\"/>\n      <text x=\"176\" y=\"88\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#dc2626\">k = 2</text>\n      <text x=\"176\" y=\"100\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#64748b\">Mât libre</text>\n    </g>\n    <text x=\"344\" y=\"155\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#0f172a\">Flambement autour de l'axe d'inertie MINIMALE I_min !</text>\n  </svg>\n  <div class=\"svg-caption\">En flexion, la contrainte est maximale aux fibres extrêmes (±h/2). En compression, le flambement dépend du carré de L_f = k·L !</div>\n</div>\n\n                      <p><strong>Astuce « profilé en I / PRS » (E2 2025) :</strong> pour un profilé composé d'une âme verticale et de deux semelles (largeur $b$, épaisseur $t_f$) situées à la distance $d$ du centre de gravité, les semelles apportent l'essentiel de l'inertie grâce au terme de Huygens $2 \\times (b\\cdot t_f)\\cdot d^2$ !</p>\n                      <p><em>Teste le <strong>Labo 2 interactif (Flambement d'Euler)</strong> pour comparer les 4 liaisons ($k = 0{,}5 ; 0{,}7 ; 1 ; 2$) et voir que passer de bi-articulé à bi-encastré multiplie la charge critique par <strong>4</strong> !</em></p>\n                    "
+        },
+        {
+          "heading": "2. Cisaillement (Jourawski) & Torsion simple (Arbres de transmission)",
+          "html": `
+            <ul>
+              <li><strong>Cisaillement de flexion (Jourawski) :</strong> contrairement à $\\sigma$ (max aux bords), la contrainte tangentielle $\\tau$ est <strong>maximale sur la fibre neutre (en $G$)</strong> et nulle aux bords !
+                <ul>
+                  <li>Section rectangulaire $b\\times h$ : $\\tau_{\\max} = \\mathbf{\\dfrac{3}{2}\\cdot\\dfrac{V}{b\\cdot h}}$ (soit $1{,}5\\times$ la contrainte moyenne $V/S$).</li>
+                  <li>Profilé métallique en I (IPE/HEA) : l'âme reprend quasi $100\\,\\%$ de l'effort tranchant $\\implies \\tau_{\\text{moy}} \\approx \\dfrac{V}{A_v} \\le \\dfrac{f_y}{\\sqrt{3}\\,\\gamma_{M0}}$ (critère de Von Mises).</li>
+                </ul>
+              </li>
+              <li><strong>Torsion simple (arbre cylindrique de diamètre $D$, couple $M_t$) :</strong> $\\tau_{\\max} = \\dfrac{M_t\\cdot R}{I_0}$ avec $I_0 = \\dfrac{\\pi D^4}{32}$ (et angle de torsion unitaire $\\theta = \\dfrac{M_t}{G\\cdot I_0}$).</li>
+            </ul>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Utiliser le mauvais axe d'inertie pour le flambement :</strong> un poteau flambe TOUJOURS autour de son <strong>axe faible ($I_{\\min} = I_z$ sur un IPE/HEA)</strong>, jamais autour de $I_y$ (sauf s'il est maintenu latéralement) !</li>\n                <li><strong>Oublier de convertir $I$ en $\\text{m}^4$ ($1\\text{ cm}^4 = 10^{-8}\\text{ m}^4$)</strong> et $E$ en $\\text{Pa}$ ($210\\text{ GPa} = 210\\times 10^9\\text{ Pa}$) dans $f_{\\max}$ ou $N_{cr}$.</li>\n                <li><strong>Inverser $b$ et $h$ dans $b h^3 / 12$ :</strong> c'est la dimension <strong>parallèle à l'effort</strong> (la hauteur $h$) qui est au cube !</li>\n              </ul>\n            ",
@@ -62,11 +76,11 @@ window.AGREG_DATA.construction = {
     {
       "id": "const_f4",
       "shortTitle": "F4. Béton Armé (Eurocode 2)",
-      "title": "Fiche 4 — Béton Armé (Eurocode 2) : classes, résistances, enrobage & calcul d'armatures",
+      "title": "Fiche 4 — Béton Armé (Eurocode 2) : classes, flexion, enrobage & armatures transversales",
       "criticite": "Indispensable",
-      "readTime": "14 min",
+      "readTime": "15 min",
       "annales": "E1 2026 (coque Terradome), E2 2026 (bassin C40/50, sections min EC2-1/EC2-3, plans ferraillage)",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Classe de béton C$f_{ck}$/$f_{ck,\\text{cube}}$ (ex. C30/37 ou C40/50) :</strong> le 1er nombre est la résistance caractéristique en compression sur cylindre $f_{ck}$ (en $\\text{MPa}$). Résistance de calcul ELU :\n                  $$f_{cd} = \\frac{f_{ck}}{\\gamma_c} = \\frac{f_{ck}}{\\mathbf{1{,}5}} \\qquad (\\text{ex. C30/37} \\to f_{cd} = 20\\text{ MPa})$$\n                </li>\n                <li><strong>Acier de béton armé B500B :</strong> $f_{yk} = 500\\text{ MPa} \\implies$ résistance de calcul ELU : $\\mathbf{f_{yd} = \\dfrac{500}{1{,}15} = 434{,}8\\text{ MPa}}$.</li>\n                <li><strong>Dimensionnement express en flexion simple (ELU) :</strong> bras de levier interne $z \\approx 0{,}9\\,d$ (avec hauteur utile $d \\approx 0{,}9\\,h$), d'où la section d'acier tendu :\n                  $$\\mathbf{A_s = \\frac{M_{Ed}}{z \\cdot f_{yd}}} \\qquad (\\text{toujours vérifier } A_s \\ge A_{s,\\min}\\text{ !})$$\n                </li>\n                <li><strong>Enrobage nominal $c_{\\text{nom}}$ :</strong> épaisseur de béton protégeant les aciers contre la corrosion et le feu ($c_{\\text{nom}} = c_{\\min} + \\Delta c_{\\text{dev}}$, typiquement $30\\text{ à }55\\text{ mm}$ selon la classe d'exposition XC, XD, XS).</li>\n              </ul>\n            ",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Classe de béton C$f_{ck}$/$f_{ck,\\text{cube}}$ (ex. C30/37 ou C40/50) :</strong> le 1er nombre est la résistance caractéristique en compression sur cylindre $f_{ck}$ (en $\\text{MPa}$). Résistance de calcul ELU :\n                  $$f_{cd} = \\frac{f_{ck}}{\\gamma_c} = \\frac{f_{ck}}{\\mathbf{1{,}5}} \\qquad (\\text{ex. C30/37} \\to f_{cd} = 20\\text{ MPa})$$\n                </li>\n                <li><strong>Acier de béton armé B500B :</strong> $f_{yk} = 500\\text{ MPa} \\implies$ résistance de calcul ELU : $\\mathbf{f_{yd} = \\dfrac{500}{1{,}15} = 434{,}8\\text{ MPa}}$.</li>\n                <li><strong>Dimensionnement express en flexion simple (ELU) :</strong> bras de levier interne $z \\approx 0{,}9\\,d$ (avec hauteur utile $d \\approx 0{,}9\\,h$), d'où la section d'acier tendu :\n                  $$\\mathbf{A_s = \\frac{M_{Ed}}{z \\cdot f_{yd}}} \\qquad (\\text{toujours vérifier } A_s \\ge A_{s,\\min}\\text{ !})$$\n                </li>\n                <li><strong>Armatures transversales (cadres/étriers — effort tranchant $V_{Ed}$) :</strong> reprennent la fissuration inclinée à $45^\\circ$ près des appuis ($V_{Rd,s} = \\dfrac{A_{sw}}{s}\\cdot z\\cdot f_{ywd} \\ge V_{Ed}$).</li>\n                <li><strong>Enrobage nominal $c_{\\text{nom}}$ :</strong> épaisseur de béton protégeant les aciers contre la corrosion et le feu ($c_{\\text{nom}} = c_{\\min} + \\Delta c_{\\text{dev}}$, typiquement $30\\text{ à }55\\text{ mm}$ selon la classe d'exposition XC, XD, XS).</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Comment travaille une poutre ou un voile en Béton Armé ?",
@@ -75,6 +89,14 @@ window.AGREG_DATA.construction = {
         {
           "heading": "2. Classes d'exposition & Sections minimales de non-fragilité (EC2)",
           "html": "\n                      <table class=\"data-table\">\n                        <thead><tr><th>Classe d'exposition</th><th>Environnement concret</th><th>Impact conception</th></tr></thead>\n                        <tbody>\n                          <tr><td><strong>XC1 à XC4</strong></td><td>Carbonatation (intérieur sec à extérieur pluie)</td><td>Enrobage $25\\text{–}40\\text{ mm}$</td></tr>\n                          <tr><td><strong>XS1–XS3 / XD1–XD3</strong></td><td>Chlorures (bord de mer / sels de déverglaçage)</td><td>Béton dense (C35/45+), enrobage $45\\text{–}55\\text{ mm}$</td></tr>\n                          <tr><td><strong>XA1–XA3</strong></td><td>Attaque chimique (eaux usées, sols agressifs)</td><td>Ciment résistant sulfates, C40/50</td></tr>\n                        </tbody>\n                      </table>\n                      <p><strong>Condition de non-fragilité ($A_{s,\\min}$) :</strong> même si le moment calculé est faible, l'EC2 impose une section minimale d'acier ($A_{s,\\min} = 0{,}26\\,\\frac{f_{ctm}}{f_{yk}}\\,b_t\\,d \\ge 0{,}0013\\,b_t\\,d$) pour éviter une rupture brutale dès la première fissure du béton !</p>\n                    "
+        },
+        {
+          "heading": "3. Armatures transversales (Cadres / Étriers) & Effort tranchant",
+          "html": `
+            <p>Près des appuis d'une poutre, l'effort tranchant $V_{Ed}$ est maximal et tend à ouvrir des <strong>fissures inclinées à $45^\\circ$</strong>. Le modèle du <strong>treillis de Mörsch</strong> (bielles de béton comprimées à $45^\\circ$ + cadres verticaux tendus) donne l'espacement $s$ des cadres de section $A_{sw}$ :</p>
+            $$\\frac{A_{sw}}{s} \\ge \\frac{V_{Ed}}{z \\cdot f_{ywd}} \\qquad (\\text{avec } z = 0{,}9\\,d \\text{ et } \\theta = 45^\\circ)$$
+            <p><em>Réflexe lecture de plan :</em> sur une poutre BA, les cadres sont toujours <strong>très resserrés près des appuis</strong> (là où $|V(x)|$ est grand) et plus espacés au milieu de la travée (là où $V(x) \\approx 0$).</p>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Confondre hauteur totale $h$ et hauteur utile $d$ :</strong> $d$ est la distance entre la fibre la plus comprimée et le centre de gravité des aciers tendus ($d = h - c_{\\text{nom}} - \\varnothing_{\\text{cadre}} - \\varnothing/2 \\approx 0{,}9\\,h$).</li>\n                <li><strong>Oublier les coefficients partiels matériaux $\\gamma_c = 1{,}5$ et $\\gamma_s = 1{,}15$</strong> à l'ELU !</li>\n                <li><strong>Utiliser le 2e chiffre de C40/50 ($50\\text{ MPa}$) :</strong> en Europe/EC2, tous les calculs se font avec $f_{ck} = \\mathbf{40\\text{ MPa}}$ (résistance sur cylindre).</li>\n              </ul>\n            ",
@@ -134,6 +156,73 @@ window.AGREG_DATA.construction = {
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Vérifier le soulèvement d'un bassin PLEIN d'eau :</strong> le cas le plus défavorable est toujours le <strong>bassin VIDE</strong> (en construction ou en maintenance) avec la nappe au niveau le plus haut !</li>\n                <li><strong>Appliquer la résultante d'une poussée triangulaire au milieu ($h/2$) :</strong> le centre de gravité d'un triangle est au <strong>tiers inférieur ($h/3$ depuis la base)</strong> !</li>\n                <li><strong>Oublier le facteur $1/2$</strong> dans l'aire du triangle de pression ($F = \\mathbf{\\frac{1}{2}} p_{\\max}\\cdot h$, pas $p_{\\max}\\cdot h$ !).</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé (stabilité au soulèvement d'un bassin enterré — type E2 2026) :</strong> Un bassin cylindrique vide de diamètre extérieur $D = 12\\text{ m}$ est immergé sur une hauteur $H = 4{,}0\\text{ m}$ dans une nappe ($\\gamma_{\\text{eau}} = 10\\text{ kN/m}^3$). Son poids propre béton vaut $G = 4\\,800\\text{ kN}$. Vérifier la stabilité au soulèvement à l'ELU ($0{,}9\\,G \\ge 1{,}1\\,F_A$).</p>\n              <p><strong>1. Volume immergé :</strong> $V_{\\text{imm}} = \\dfrac{\\pi D^2}{4}\\cdot H = \\dfrac{\\pi \\times 12^2}{4}\\times 4{,}0 \\approx 452{,}4\\text{ m}^3$.</p>\n              <p><strong>2. Poussée d'Archimède :</strong> $F_A = \\gamma_{\\text{eau}}\\cdot V_{\\text{imm}} = 10 \\times 452{,}4 = \\mathbf{4\\,524\\text{ kN}}$.</p>\n              <p><strong>3. Vérification ELU (UPL) :</strong><br>\n              • Action stabilisatrice : $0{,}9\\,G = 0{,}9 \\times 4\\,800 = \\mathbf{4\\,320\\text{ kN}}$<br>\n              • Action déstabilisatrice : $1{,}1\\,F_A = 1{,}1 \\times 4\\,524 = \\mathbf{4\\,976\\text{ kN}}$.</p>\n              <p><strong>4. Conclusion :</strong> $4\\,320 < 4\\,976\\text{ kN}$ $\\implies$ <strong>risque de soulèvement !</strong> Il faut lester (épaissir le radier / débord de radier) ou ancrer par micropieux tendus.</p>\n            "
+    },
+    {
+      "id": "const_f8",
+      "shortTitle": "F8. Treillis & Assemblages EC3",
+      "title": "Fiche 8 — Treillis (Nœuds & Ritter) & Assemblages métalliques (Boulons & Soudures EC3)",
+      "criticite": "Fréquent",
+      "readTime": "13 min",
+      "annales": "E2 2023–2025 (Poutres treillis, contreventements, attaches boulonnées & soudées EC3)",
+      "essentials": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Treillis isostatique :</strong> barres bi-articulées chargées uniquement aux nœuds $\\implies$ chaque barre travaille en <strong>effort normal pur</strong> (traction $N > 0$ ou compression $N < 0$).</li>
+          <li><strong>2 méthodes de calcul d'un treillis :</strong>
+            <ul>
+              <li><strong>Méthode des nœuds :</strong> isoler un nœud comportant au plus 2 barres inconnues et écrire $\\sum F_x = 0$ et $\\sum F_y = 0$.</li>
+              <li><strong>Méthode de Ritter (coupure) :</strong> couper au plus <strong>3 barres non concourantes</strong> et écrire l'équilibre des moments au point d'intersection des 2 autres barres pour trouver directement la 3e !</li>
+            </ul>
+          </li>
+          <li><strong>Boulons en cisaillement (EC3, $\\gamma_{M2} = 1{,}25$) :</strong>
+            $$F_{v,Rd} = \\frac{\\alpha_v \\cdot f_{ub} \\cdot A_s}{\\gamma_{M2}} \\qquad (\\text{classe } 8.8 \\implies f_{ub} = 800\\text{ MPa},\\; \\alpha_v = 0{,}6)$$
+            Vérifier aussi la <strong>pression diamétrale</strong> $F_{b,Rd}$ sur la tôle (risque d'ovalisation du trou).
+          </li>
+          <li><strong>Soudures d'angle :</strong> dimensionnées par la <strong>gorge $a$</strong> (hauteur du triangle rectangle inscrit dans le cordon, section résistante $= a \\cdot L_{\\text{eff}}$).</li>
+        </ul>
+      `,
+      "sections": [
+        {
+          "heading": "1. Méthode de Ritter & Assemblages boulonnés EC3",
+          "html": `
+            <div class="svg-figure">
+              <svg viewBox="0 0 460 155" width="440" height="148" xmlns="http://www.w3.org/2000/svg">
+                <!-- Gauche : Treillis + coupure Ritter -->
+                <rect x="6" y="8" width="222" height="138" rx="8" fill="rgba(37,99,235,0.04)" stroke="#cbd5e1"/>
+                <text x="117" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Treillis : Coupure de Ritter (≤ 3 barres)</text>
+                <polyline points="28,116 74,56 120,116 166,56 208,116" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+                <line x1="28" y1="116" x2="208" y2="116" stroke="#0f172a" stroke-width="2.2"/>
+                <line x1="74" y1="56" x2="166" y2="56" stroke="#0f172a" stroke-width="2.2"/>
+                <!-- Coupure rouge -->
+                <line x1="106" y1="40" x2="88" y2="130" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+                <text x="117" y="138" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">Couper 3 barres → ΣM au nœud opposé !</text>
+
+                <!-- Droite : Boulon en cisaillement -->
+                <rect x="236" y="8" width="218" height="138" rx="8" fill="rgba(22,163,74,0.04)" stroke="#cbd5e1"/>
+                <text x="345" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Boulon EC3 (Classe 8.8)</text>
+                <rect x="256" y="54" width="106" height="18" fill="rgba(148,163,184,0.35)" stroke="#334155"/>
+                <rect x="316" y="72" width="106" height="18" fill="rgba(148,163,184,0.35)" stroke="#334155"/>
+                <rect x="334" y="42" width="14" height="60" fill="rgba(37,99,235,0.45)" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="345" y="118" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">f_ub = 800 MPa • f_yb = 640 MPa</text>
+                <text x="345" y="136" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">F_v,Rd = α_v · f_ub · A_s / 1,25</text>
+              </svg>
+              <div class="svg-caption">Classe d'un boulon X.Y (ex. 8.8 ou 10.9) : f_ub = X × 100 MPa et f_yb = f_ub × (Y / 10) !</div>
+            </div>
+          `
+        }
+      ],
+      "traps": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Couper 4 barres ou plus dans la méthode de Ritter :</strong> en 2D, le PFS ne donne que 3 équations $\\implies$ maximum <strong>3 barres coupées</strong> !</li>
+          <li><strong>Oublier le nombre de plans de cisaillement :</strong> un boulon en <em>double cisaillement</em> (chape) résiste à $2 \\times F_{v,Rd}$.</li>
+          <li><strong>Confondre $f_y$ de la poutre (S355) et $f_{ub}$ du boulon (classe 8.8 $\\to 800\\text{ MPa}$).</strong></li>
+        </ul>
+      `,
+      "workedExample": `
+        <p><strong>Énoncé (Assemblage boulonné EC3) :</strong> Un tirant transmet un effort ELU $N_{Ed} = 180\\text{ kN}$ via $4$ boulons M16 classe 8.8 ($A_s = 157\\text{ mm}^2$, $f_{ub} = 800\\text{ MPa}$, $\\alpha_v = 0{,}6$, $\\gamma_{M2} = 1{,}25$) travaillant en <strong>cisaillement simple</strong>. Vérifier l'assemblage.</p>
+        <p><strong>1. Résistance d'un boulon :</strong> $F_{v,Rd} = \\dfrac{0{,}6 \\times 800 \\times 157}{1{,}25} = 60\\,288\\text{ N} \\approx \\mathbf{60{,}3\\text{ kN}}$.</p>
+        <p><strong>2. Résistance des 4 boulons :</strong> $F_{\\text{tot},Rd} = 4 \\times 60{,}3 = \\mathbf{241{,}2\\text{ kN}}$.</p>
+        <p><strong>3. Conclusion :</strong> $N_{Ed} = 180\\text{ kN} \\le 241{,}2\\text{ kN}$ (taux $74{,}6\\,\\%$) $\\implies$ assemblage validé au cisaillement !</p>
+      `
     }
   ],
   "flashcards": [
@@ -381,6 +470,48 @@ window.AGREG_DATA.construction = {
       "tag": "F7 • Chantier",
       "front": "Pourquoi la poussée réelle du béton frais sur une banche de grande hauteur n'augmente-t-elle pas toujours jusqu'en bas en $\\rho g H$ ?",
       "back": "Parce que si la vitesse de bétonnage est modérée, le béton coulé en pied <strong>commence sa prise</strong> et cesse de se comporter comme un fluide hydrostatique."
+    },
+    {
+      "id": "const_fc36",
+      "lessonId": "const_f3",
+      "tag": "F3 • Cisaillement",
+      "front": "Pour une poutre rectangulaire $b\\times h$ soumise à un effort tranchant $V$, où la contrainte de cisaillement $\\tau$ est-elle maximale et combien vaut-elle ?",
+      "back": "Maximale sur la <strong>fibre neutre ($y = 0$)</strong> : $$\\tau_{\\max} = \\frac{3}{2}\\cdot\\frac{V}{b\\cdot h}$$"
+    },
+    {
+      "id": "const_fc37",
+      "lessonId": "const_f3",
+      "tag": "F3 • Torsion",
+      "front": "Écrire la contrainte tangentielle maximale $\\tau_{\\max}$ dans un arbre cylindrique plein (rayon $R$, moment polaire $I_0 = \\pi D^4/32$) soumis à un couple $M_t$.",
+      "back": "$$\\tau_{\\max} = \\frac{M_t \\cdot R}{I_0}$$"
+    },
+    {
+      "id": "const_fc38",
+      "lessonId": "const_f4",
+      "tag": "F4 • Effort tranchant",
+      "front": "Quel est le rôle des <strong>cadres et étriers</strong> (armatures transversales) dans une poutre en béton armé ? Où sont-ils le plus resserrés ?",
+      "back": "Reprendre l'<strong>effort tranchant $V_{Ed}$</strong> (fissures à $45^\\circ$). Ils sont le plus resserrés <strong>près des appuis</strong> !"
+    },
+    {
+      "id": "const_fc39",
+      "lessonId": "const_f8",
+      "tag": "F8 • Treillis",
+      "front": "Quelle est la règle d'or de la <strong>méthode de Ritter</strong> pour trouver l'effort dans une barre de treillis ?",
+      "back": "Couper au maximum <strong>3 barres non concourantes</strong>, puis écrire $\\sum M_P = 0$ au point $P$ d'intersection des 2 autres barres !"
+    },
+    {
+      "id": "const_fc40",
+      "lessonId": "const_f8",
+      "tag": "F8 • Boulons EC3",
+      "front": "Que signifient les deux chiffres d'un boulon de classe <strong>8.8</strong> (ou 10.9) en Eurocode 3 ?",
+      "back": "• 1er chiffre $\\times 100 = f_{ub}$ ($800\\text{ MPa}$).<br>• Produit des 2 chiffres $\\times 10 = f_{yb}$ ($8\\times 8\\times 10 = 640\\text{ MPa}$)."
+    },
+    {
+      "id": "const_fc41",
+      "lessonId": "const_f8",
+      "tag": "F8 • Soudures",
+      "front": "Quelle dimension géométrique d'un cordon de <strong>soudure d'angle</strong> sert à calculer sa résistance en Eurocode 3 ?",
+      "back": "La <strong>gorge $a$</strong> (hauteur du plus grand triangle inscrit dans la section transversale du cordon)."
     }
   ],
   "qcm": [
@@ -887,6 +1018,66 @@ window.AGREG_DATA.construction = {
       ],
       "answer": 0,
       "explanation": "Les pieux vont chercher une couche résistante en profondeur (efforts en pointe + frottement latéral)."
+    },
+    {
+      "lessonId": "const_f3",
+      "question": "Une poutre rectangulaire de section $S = 200\\text{ cm}^2$ subit un effort tranchant $V = 100\\text{ kN}$ ($\\tau_{\\text{moy}} = 5\\text{ MPa}$). Que vaut la contrainte de cisaillement maximale $\\tau_{\\max}$ au centre ?",
+      "choices": [
+        "$7{,}5\\text{ MPa}$ ($1{,}5 \\times \\tau_{\\text{moy}}$)",
+        "$5{,}0\\text{ MPa}$",
+        "$10{,}0\\text{ MPa}$",
+        "$2{,}5\\text{ MPa}$"
+      ],
+      "answer": 0,
+      "explanation": "Pour une section rectangulaire, $\\tau_{\\max} = \\frac{3}{2}\\frac{V}{S} = 1{,}5 \\times 5 = 7{,}5\\text{ MPa}$."
+    },
+    {
+      "lessonId": "const_f4",
+      "question": "Sur un plan de ferraillage d'une poutre en béton armé sur 2 appuis, où les <strong>cadres transversaux</strong> sont-ils le plus resserrés ?",
+      "choices": [
+        "Près des <strong>appuis</strong> (là où l'effort tranchant $V$ est maximal)",
+        "Au milieu de la travée",
+        "Uniquement en partie supérieure",
+        "Ils ont toujours le même espacement"
+      ],
+      "answer": 0,
+      "explanation": "Les cadres reprennent l'effort tranchant $V(x)$, qui est maximal aux appuis et nul à mi-portée."
+    },
+    {
+      "lessonId": "const_f8",
+      "question": "Dans la <strong>méthode de Ritter</strong> (coupure d'un treillis 2D), combien de barres inconnues au maximum peut-on couper simultanément ?",
+      "choices": [
+        "$3$ barres (non concourantes)",
+        "$2$ barres",
+        "$4$ barres",
+        "$6$ barres"
+      ],
+      "answer": 0,
+      "explanation": "Le PFS en 2D fournit 3 équations : on peut donc couper au maximum 3 barres non concourantes."
+    },
+    {
+      "lessonId": "const_f8",
+      "question": "Un boulon de classe <strong>10.9</strong> en Eurocode 3 a quelle résistance ultime $f_{ub}$ et quelle limite élastique $f_{yb}$ ?",
+      "choices": [
+        "$f_{ub} = 1000\\text{ MPa}$ et $f_{yb} = 900\\text{ MPa}$",
+        "$f_{ub} = 100\\text{ MPa}$ et $f_{yb} = 90\\text{ MPa}$",
+        "$f_{ub} = 900\\text{ MPa}$ et $f_{yb} = 1000\\text{ MPa}$",
+        "$f_{ub} = 1090\\text{ MPa}$ et $f_{yb} = 500\\text{ MPa}$"
+      ],
+      "answer": 0,
+      "explanation": "Classe $10.9 \\implies f_{ub} = 10\\times 100 = 1000\\text{ MPa}$ et $f_{yb} = 1000 \\times 0{,}9 = 900\\text{ MPa}$."
+    },
+    {
+      "lessonId": "const_f8",
+      "question": "Si un boulon travaille en <strong>double cisaillement</strong> (chape à 2 plans de cisaillement) au lieu d'un cisaillement simple, sa résistance au cisaillement $F_{v,Rd}$ est :",
+      "choices": [
+        "Multipliée par $2$",
+        "Divisée par $2$",
+        "Inchangée",
+        "Multipliée par $4$"
+      ],
+      "answer": 0,
+      "explanation": "L'effort se répartit sur 2 sections cisaillées de la tige : la résistance double !"
     }
   ]
 };
