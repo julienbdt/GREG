@@ -6,23 +6,34 @@ window.AGREG_DATA.energetique = {
   "criticite": "Indispensable",
   "epreuve": "Épreuve 2 (100 % !) & Épreuve 1 (3/5)",
   "ready": true,
-  "description": "Présent dans 100 % des Épreuves 2 (2022–2026) : thermique de l'enveloppe (plane & cylindrique), CVC/CTA & free-cooling, échangeurs (DTLM/NUT & encrassement), hydraulique en charge (Bernoulli, Moody, pompes & similitude), surface libre (Manning-Strickler) et acoustique (Sabine, NR, piège à son).",
+  "description": "Présent dans 100 % des Épreuves 2 (2022–2026) : thermique de l'enveloppe (plane, cylindrique, rayonnement & inertie), CVC/CTA & free-cooling, échangeurs (DTLM/NUT & encrassement), hydraulique en charge (Bernoulli, Moody, pompes & similitude), surface libre (Manning-Strickler), acoustique (Sabine, NR) et psychrométrie / cycles frigorifiques.",
   "lessons": [
     {
       "id": "ener_f1",
       "shortTitle": "F1. Thermique de l'enveloppe",
-      "title": "Fiche 1 — Thermique de l'enveloppe : Conduction plane & cylindrique, U & Déperditions",
+      "title": "Fiche 1 — Thermique de l'enveloppe : Conduction, Rayonnement, Inertie & RE2020",
       "criticite": "Indispensable",
-      "readTime": "13 min",
+      "readTime": "15 min",
       "annales": "E1 2025 (Q24–Q25 méthaniseur), E2 2024 (enveloppe), E2 2026 (bilan thermique)",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Résistance thermique surfacique d'une couche plane :</strong> $R = \\dfrac{e}{\\lambda}$ [$\\text{m}^2\\cdot\\text{K/W}$] (avec $e$ en $\\text{m}$, $\\lambda$ en $\\text{W/(m}\\cdot\\text{K)}$).</li>\n                <li><strong>Paroi multicouche en série :</strong> $R_{\\text{tot}} = R_{si} + \\sum \\dfrac{e_i}{\\lambda_i} + R_{se}$ et coefficient de transmission surfacique :\n                  $$\\mathbf{U = \\frac{1}{R_{\\text{tot}}}} \\quad [\\text{W/(m}^2\\cdot\\text{K)}] \\qquad \\text{(ex. mur vertical : } R_{si} = 0{,}13,\\; R_{se} = 0{,}04\\text{)}$$\n                </li>\n                <li><strong>Déperditions d'un local (parois + ponts thermiques + renouvellement d'air) :</strong>\n                  $$\\Phi_{\\text{tot}} = \\left(\\sum U_i S_i + \\sum \\psi_j L_j + 0{,}34\\,q_{v,\\text{air}}\\right) \\cdot (T_{\\text{int}} - T_{\\text{ext}}) \\quad [\\text{W}]$$\n                  (avec $q_{v,\\text{air}}$ en $\\text{m}^3/\\text{h}$, $\\psi$ en $\\text{W/(m}\\cdot\\text{K)}$, $L$ en $\\text{m}$).\n                </li>\n                <li><strong>Conduction cylindrique (tuyau ou cuve calorifugée, rayon $r_1 \\to r_2$, longueur $L$) :</strong>\n                  $$\\mathbf{R_{th,\\text{cyl}} = \\frac{\\ln(r_2 / r_1)}{2\\pi\\,\\lambda\\,L}} \\quad [\\text{K/W}] \\qquad\\text{et}\\qquad \\Phi = \\frac{\\Delta T}{R_{th}}$$\n                </li>\n              </ul>\n            ",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Résistance thermique surfacique d'une couche plane :</strong> $R = \\dfrac{e}{\\lambda}$ [$\\text{m}^2\\cdot\\text{K/W}$] (avec $e$ en $\\text{m}$, $\\lambda$ en $\\text{W/(m}\\cdot\\text{K)}$).</li>\n                <li><strong>Paroi multicouche en série :</strong> $R_{\\text{tot}} = R_{si} + \\sum \\dfrac{e_i}{\\lambda_i} + R_{se}$ et coefficient de transmission surfacique :\n                  $$\\mathbf{U = \\frac{1}{R_{\\text{tot}}}} \\quad [\\text{W/(m}^2\\cdot\\text{K)}] \\qquad \\text{(ex. mur vertical : } R_{si} = 0{,}13,\\; R_{se} = 0{,}04\\text{)}$$\n                </li>\n                <li><strong>Déperditions d'un local (parois + ponts thermiques + renouvellement d'air) :</strong>\n                  $$\\Phi_{\\text{tot}} = \\left(\\sum U_i S_i + \\sum \\psi_j L_j + 0{,}34\\,q_{v,\\text{air}}\\right) \\cdot (T_{\\text{int}} - T_{\\text{ext}}) \\quad [\\text{W}]$$\n                  (avec $q_{v,\\text{air}}$ en $\\text{m}^3/\\text{h}$, $\\psi$ en $\\text{W/(m}\\cdot\\text{K)}$, $L$ en $\\text{m}$).\n                </li>\n                <li><strong>Conduction cylindrique (tuyau ou cuve calorifugée, rayon $r_1 \\to r_2$, longueur $L$) :</strong>\n                  $$\\mathbf{R_{th,\\text{cyl}} = \\frac{\\ln(r_2 / r_1)}{2\\pi\\,\\lambda\\,L}} \\quad [\\text{K/W}] \\qquad\\text{et}\\qquad \\Phi = \\frac{\\Delta T}{R_{th}}$$\n                </li>\n                <li><strong>Rayonnement &amp; Inertie :</strong> Stefan-Boltzmann $\\Phi_{\\text{ray}} = \\varepsilon\\,\\sigma\\,S\\,T^4$ ($T$ en <strong>Kelvins</strong> !) ; constante de temps thermique $\\tau = R_{th}\\cdot C_{th}$ (confort d'été RE2020 : indicateur $\\text{DH}$ en $^\\circ\\text{C}\\cdot\\text{h}$).</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Analogie électrique : paroi plane multicouche & paroi cylindrique",
           "html": "\n                      <p>En régime permanent, un flux de chaleur $\\Phi$ (en $\\text{W}$) traverse un mur exactement comme un courant électrique $I$ traverse des résistances en série : la plus grosse chute de température a toujours lieu dans l'isolant (là où $\\lambda \\approx 0{,}032\\text{ à }0{,}040\\text{ W/(m}\\cdot\\text{K)}$ est très faible) :</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 175\" width=\"440\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\">\n    <!-- Gauche : Mur multicouche + profil T(x) -->\n    <rect x=\"6\" y=\"8\" width=\"232\" height=\"158\" rx=\"8\" fill=\"rgba(37,99,235,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"122\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Paroi plane : R_tot = R_si + Σ(e_i/λ_i) + R_se</text>\n    <!-- Couches -->\n    <rect x=\"52\" y=\"42\" width=\"44\" height=\"86\" fill=\"rgba(148,163,184,0.30)\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <text x=\"74\" y=\"122\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#334155\">Béton</text>\n    <rect x=\"96\" y=\"42\" width=\"66\" height=\"86\" fill=\"rgba(245,158,11,0.22)\" stroke=\"#d97706\" stroke-width=\"1.5\"/>\n    <text x=\"129\" y=\"122\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#92400e\">Isolant (λ faible)</text>\n    <rect x=\"162\" y=\"42\" width=\"24\" height=\"86\" fill=\"rgba(100,116,139,0.25)\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n    <text x=\"174\" y=\"122\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" fill=\"#334155\">End.</text>\n    <!-- Profil de température rouge -->\n    <polyline points=\"20,52 52,58 96,65 162,106 186,109 224,114\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.6\"/>\n    <text x=\"20\" y=\"47\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#dc2626\">T_int</text>\n    <text x=\"202\" y=\"108\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#0284c7\">T_ext</text>\n    <text x=\"122\" y=\"145\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">U = 1 / R_tot [W/(m²·K)]</text>\n    <text x=\"122\" y=\"159\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#dc2626\">Forte chute de T dans l'isolant !</text>\n\n    <!-- Droite : Conduction cylindrique (tuyau calorifugé) -->\n    <rect x=\"246\" y=\"8\" width=\"208\" height=\"158\" rx=\"8\" fill=\"rgba(245,158,11,0.05)\" stroke=\"#cbd5e1\"/>\n    <text x=\"350\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">Paroi cylindrique (Tube + Isolant)</text>\n    <circle cx=\"312\" cy=\"84\" r=\"38\" fill=\"rgba(245,158,11,0.24)\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n    <circle cx=\"312\" cy=\"84\" r=\"20\" fill=\"rgba(2,132,199,0.20)\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n    <circle cx=\"312\" cy=\"84\" r=\"2.5\" fill=\"#0f172a\"/>\n    <line x1=\"312\" y1=\"84\" x2=\"332\" y2=\"84\" stroke=\"#0284c7\" stroke-width=\"1.6\"/>\n    <text x=\"322\" y=\"80\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#0369a1\">r₁</text>\n    <line x1=\"312\" y1=\"84\" x2=\"312\" y2=\"46\" stroke=\"#b45309\" stroke-width=\"1.6\"/>\n    <text x=\"320\" y=\"60\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#b45309\">r₂</text>\n    <text x=\"398\" y=\"68\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">Longueur L</text>\n    <text x=\"398\" y=\"86\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#334155\">Cond. λ</text>\n    <rect x=\"258\" y=\"128\" width=\"184\" height=\"30\" rx=\"5\" fill=\"#ffffff\" stroke=\"#d97706\"/>\n    <text x=\"350\" y=\"147\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">R_th = ln(r₂/r₁) / (2π·λ·L)</text>\n  </svg>\n  <div class=\"svg-caption\">Analogie électrique en thermique : les résistances en série s'additionnent. En cylindrique (calorifugeage), on utilise le logarithme ln(r₂/r₁) !</div>\n</div>\n\n                      <p><strong>Ne jamais confondre les 2 résistances thermiques :</strong></p>\n                      <ul>\n                        <li><strong>Surfacique $R = e/\\lambda$</strong> [$\\text{m}^2\\cdot\\text{K/W}$] : indépendante de la surface $S$, utilisée pour calculer $U = 1/R_{\\text{tot}}$.</li>\n                        <li><strong>Globale $R_{th} = R/S = e/(\\lambda S)$</strong> [$\\text{K/W}$] : donne directement le flux $\\Phi = \\Delta T / R_{th}$ (toujours utilisée en cylindrique car la surface change avec le rayon !).</li>\n                      </ul>\n                    "
+        },
+        {
+          "heading": "2. Rayonnement, Inertie thermique & Confort d'été (RE2020)",
+          "html": `
+            <ul>
+              <li><strong>Rayonnement (Stefan-Boltzmann) :</strong> tout corps à température absolue $T$ (en <strong>Kelvins</strong>) rayonne $\\Phi = \\varepsilon \\cdot \\sigma \\cdot S \\cdot T^4$ (avec $\\sigma = 5{,}67\\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$).</li>
+              <li><strong>Apports solaires par vitrage :</strong> $\\Phi_{\\text{sol}} = S_w \\cdot S_{\\text{baie}} \\cdot I_{\\text{sol}}$ où $S_w \\in [0, 1]$ est le <strong>facteur solaire</strong> de la fenêtre (un brise-soleil extérieur ou un vitrage à contrôle solaire réduit fortement $S_w$ en été !).</li>
+              <li><strong>Inertie thermique (régime transitoire) :</strong> un local de capacité thermique $C_{th} = m\\cdot c_p$ [$\\text{J/K}$] et de résistance globale $R_{th}$ [$\\text{K/W}$] se comporte comme un circuit RC du 1er ordre de constante de temps $\\mathbf{\\tau = R_{th}\\cdot C_{th}}$ (en secondes). Plus l'inertie (béton à l'intérieur = ITE) est forte, plus le bâtiment amortit et déphase les pics de chaleur !</li>
+              <li><strong>Confort d'été RE2020 (Degrés-Heures $\\text{DH}$) :</strong> cumul annuel des écarts de température au-dessus de la température de confort ($26\\text{–}28\\,^\\circ\\text{C}$) ; seuil bas $= 350\\text{ DH}$, plafond réglementaire $= 1250\\text{ DH}$.</li>
+            </ul>
+          `
         }
       ],
-      "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Oublier $R_{si}$ et $R_{se}$</strong> dans le calcul de $U$ d'une paroi extérieure (ou utiliser les mauvaises valeurs : flux horizontal $0{,}13 + 0{,}04 = 0{,}17$ ; ascendant toiture $0{,}10 + 0{,}04 = 0{,}14$).</li>\n                <li><strong>Additionner des coefficients $U$ de couches en série :</strong> on n'additionne JAMAIS des $U$, on additionne toujours des <strong>résistances $R$</strong>, puis $U = 1/R_{\\text{tot}}$ !</li>\n                <li><strong>Utiliser $\\log_{10}$ au lieu de $\\ln$</strong> dans la résistance cylindrique $R_{th} = \\dfrac{\\ln(r_2/r_1)}{2\\pi\\lambda L}$.</li>\n              </ul>\n            ",
+      "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Oublier $R_{si}$ et $R_{se}$</strong> dans le calcul de $U$ d'une paroi extérieure (ou utiliser les mauvaises valeurs : flux horizontal $0{,}13 + 0{,}04 = 0{,}17$ ; ascendant toiture $0{,}10 + 0{,}04 = 0{,}14$).</li>\n                <li><strong>Additionner des coefficients $U$ de couches en série :</strong> on n'additionne JAMAIS des $U$, on additionne toujours des <strong>résistances $R$</strong>, puis $U = 1/R_{\\text{tot}}$ !</li>\n                <li><strong>Utiliser $\\log_{10}$ au lieu de $\\ln$</strong> dans la résistance cylindrique $R_{th} = \\dfrac{\\ln(r_2/r_1)}{2\\pi\\lambda L}$, ou mettre $T$ en $^\\circ\\text{C}$ dans Stefan-Boltzmann ($T^4$ exige des <strong>Kelvins</strong> !).</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé (paroi extérieure + pont thermique) :</strong> Un mur de façade de surface $S = 40\\text{ m}^2$ est composé de $20\\text{ cm}$ de béton ($\\lambda_b = 1{,}75\\text{ W/(m}\\cdot\\text{K)}$) isolé par $14\\text{ cm}$ de laine minérale ($\\lambda_{\\text{iso}} = 0{,}035\\text{ W/(m}\\cdot\\text{K)}$), avec $R_{si} + R_{se} = 0{,}17\\text{ m}^2\\cdot\\text{K/W}$. On ajoute un pont thermique de plancher $L = 10\\text{ m}$ ($\\psi = 0{,}25\\text{ W/(m}\\cdot\\text{K)}$). Calculer $U_{\\text{mur}}$ et les déperditions pour $T_{\\text{int}} = 20\\,^\\circ\\text{C}$, $T_{\\text{ext}} = -5\\,^\\circ\\text{C}$.</p>\n              <p><strong>1. Résistance totale du mur :</strong> $R_{\\text{tot}} = 0{,}17 + \\dfrac{0{,}20}{1{,}75} + \\dfrac{0{,}14}{0{,}035} = 0{,}17 + 0{,}114 + 4{,}00 = \\mathbf{4{,}284\\text{ m}^2\\cdot\\text{K/W}}$.</p>\n              <p><strong>2. Coefficient $U$ :</strong> $U = \\dfrac{1}{4{,}284} \\approx \\mathbf{0{,}233\\text{ W/(m}^2\\cdot\\text{K)}}$.</p>\n              <p><strong>3. Déperditions ($\\Delta T = 20 - (-5) = 25\\text{ K}$) :</strong>\n              $$\\Phi = (U\\cdot S + \\psi\\cdot L)\\cdot\\Delta T = (0{,}233\\times 40 + 0{,}25\\times 10)\\times 25 = (9{,}34 + 2{,}50)\\times 25 = \\mathbf{296\\text{ W}}$$</p>\n            "
     },
     {
@@ -109,6 +120,95 @@ window.AGREG_DATA.energetique = {
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Confondre $A$ (aire d'absorption équivalente) et $R = A/(1-\\bar{\\alpha})$ (constante de salle) :</strong> si la salle est très absorbante ($\\bar{\\alpha}$ élevé), $R$ est nettement plus grand que $A$ !</li>\n                <li><strong>Soustraire les décibels globalement au lieu de travailler bande d'octave par bande d'octave :</strong> un piège à son atténue très bien les médiums/aigus ($500\\text{–}2000\\text{ Hz}$), beaucoup moins les graves ($63\\text{–}125\\text{ Hz}$), qui sont souvent la bande critique !</li>\n                <li><strong>Additionner linéairement $L_p$ de 2 bouches de soufflage :</strong> 2 bouches identiques ajoutent $\\mathbf{+3\\text{ dB}}$ ($+10\\log_{10}(n)$ pour $n$ bouches).</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé (type Q40–Q42 E2 2025) :</strong> Une salle de volume $V = 400\\text{ m}^3$ et surface totale $S_{\\text{tot}} = 350\\text{ m}^2$ a une aire d'absorption équivalente $A = 70\\text{ m}^2$ à $500\\text{ Hz}$. Une bouche au plafond ($Q = 2$) émet $L_w = 55\\text{ dB}$ à $r = 3\\text{ m}$ d'un auditeur. Calculer $TR_{60}$, $R$ et $L_p$.</p>\n              <p><strong>1. Temps de réverbération (Sabine) :</strong> $TR_{60} = 0{,}16 \\times \\dfrac{400}{70} \\approx \\mathbf{0{,}91\\text{ s}}$.</p>\n              <p><strong>2. Constante de salle $R$ :</strong> $\\bar{\\alpha} = \\dfrac{70}{350} = 0{,}20 \\implies R = \\dfrac{70}{1 - 0{,}20} = \\mathbf{87{,}5\\text{ m}^2}$.</p>\n              <p><strong>3. Niveau de pression $L_p$ à $r = 3\\text{ m}$ :</strong>\n              $$L_p = 55 + 10\\log_{10}\\!\\left(\\frac{2}{4\\pi \\times 3^2} + \\frac{4}{87{,}5}\\right) = 55 + 10\\log_{10}(0{,}0177 + 0{,}0457) = 55 - 12{,}0 = \\mathbf{43{,}0\\text{ dB}}$$</p>\n            "
+    },
+    {
+      "id": "ener_f7",
+      "shortTitle": "F7. Psychrométrie & Cycles PAC",
+      "title": "Fiche 7 — Air humide (Psychrométrie) & Cycles frigorifiques / PAC (Diagramme log P–h)",
+      "criticite": "Indispensable",
+      "readTime": "14 min",
+      "annales": "E2 2022–2026 (Traitement d'air CTA, déshumidification, PAC & groupes froids)",
+      "essentials": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Diagramme psychrométrique (Air humide) :</strong>
+            <ul>
+              <li><strong>Chauffage / Refroidissement sensible</strong> (sans condensation) : déplacement <strong>horizontal</strong> ($r = \\text{cte}$).</li>
+              <li><strong>Refroidissement avec déshumidification :</strong> on refroidit jusqu'à la courbe de saturation ($\\varphi = 100\\,\\%$, <strong>point de rosée $T_r$</strong>), puis on descend le long de la courbe ($r$ diminue $\\implies$ condensation d'eau $q_{m,\\text{cond}} = q_{m,\\text{as}}\\cdot\\Delta r$).</li>
+              <li><strong>Mélange adiabatique de 2 airs (1 et 2) :</strong> le point mélange $M$ est sur le segment $[1, 2]$ au barycentre des débits massiques ($h_M = \\frac{q_{m1} h_1 + q_{m2} h_2}{q_{m1} + q_{m2}}$ et idem pour $r_M$).</li>
+            </ul>
+          </li>
+          <li><strong>Cycle frigorifique / PAC sur diagramme $\\log P$–$h$ (4 transformations) :</strong>
+            <ol style="margin:4px 0;">
+              <li><strong>1 $\\to$ 2 (Compresseur) :</strong> compression (travail $w = h_2 - h_1$, rendement isentropique $\\eta_{is} = \\dfrac{h_{2,is} - h_1}{h_2 - h_1}$).</li>
+              <li><strong>2 $\\to$ 3 (Condenseur, HP cte) :</strong> désurchauffe + condensation + <strong>sous-refroidissement</strong> ($q_c = h_2 - h_3$).</li>
+              <li><strong>3 $\\to$ 4 (Détendeur) :</strong> détente <strong>isenthalpique</strong> ($h_4 = h_3$, droite verticale !).</li>
+              <li><strong>4 $\\to$ 1 (Évaporateur, BP cte) :</strong> évaporation + <strong>surchauffe</strong> ($q_f = h_1 - h_4$).</li>
+            </ol>
+          </li>
+          <li><strong>Performances sur enthalpies :</strong> $\\mathbf{\\text{COP}_{\\text{chaud}} = \\dfrac{h_2 - h_3}{h_2 - h_1}}$ &nbsp;|&nbsp; $\\mathbf{\\text{EER}_{\\text{froid}} = \\dfrac{h_1 - h_4}{h_2 - h_1}}$.</li>
+        </ul>
+      `,
+      "sections": [
+        {
+          "heading": "1. Lire un cycle frigorifique sur le diagramme enthalpique log P–h",
+          "html": `
+            <div class="svg-figure">
+              <svg viewBox="0 0 460 165" width="440" height="158" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="frArr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+                </defs>
+                <!-- Gauche : Diagramme log P - h -->
+                <rect x="6" y="8" width="234" height="148" rx="8" fill="rgba(37,99,235,0.04)" stroke="#cbd5e1"/>
+                <text x="123" y="24" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2563eb">Cycle PAC / Froid (log P – h)</text>
+                <!-- Cloche de saturation -->
+                <path d="M 46 138 Q 108 32 186 138" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+                <!-- Cycle 1-2-3-4 -->
+                <!-- 4 -> 1 Evap (bas) -->
+                <line x1="78" y1="122" x2="188" y2="122" stroke="#0284c7" stroke-width="2.6" marker-end="url(#frArr)"/>
+                <!-- 1 -> 2 Compresseur -->
+                <line x1="188" y1="122" x2="218" y2="56" stroke="#d97706" stroke-width="2.6" marker-end="url(#frArr)"/>
+                <!-- 2 -> 3 Condenseur (haut) -->
+                <line x1="218" y1="56" x2="78" y2="56" stroke="#dc2626" stroke-width="2.6" marker-end="url(#frArr)"/>
+                <!-- 3 -> 4 Detendeur (vertical isenthalpique) -->
+                <line x1="78" y1="56" x2="78" y2="122" stroke="#16a34a" stroke-width="2.6" marker-end="url(#frArr)"/>
+                <!-- Points 1,2,3,4 -->
+                <text x="194" y="132" font-size="10" font-weight="bold" fill="#0f172a">1</text>
+                <text x="222" y="54" font-size="10" font-weight="bold" fill="#0f172a">2</text>
+                <text x="68" y="54" font-size="10" font-weight="bold" fill="#0f172a">3</text>
+                <text x="68" y="132" font-size="10" font-weight="bold" fill="#0f172a">4</text>
+                <text x="148" y="49" text-anchor="middle" font-size="9" font-weight="bold" fill="#dc2626">Condenseur (HP)</text>
+                <text x="134" y="135" text-anchor="middle" font-size="9" font-weight="bold" fill="#0284c7">Évaporateur (BP)</text>
+                <text x="54" y="92" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#166534">h₃=h₄</text>
+
+                <!-- Droite : Surchauffe & Sous-refroidissement -->
+                <rect x="248" y="8" width="206" height="148" rx="8" fill="rgba(22,163,74,0.04)" stroke="#cbd5e1"/>
+                <text x="351" y="25" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Pourquoi ces 2 sécurités ?</text>
+                <text x="258" y="48" font-size="10" font-weight="bold" fill="#d97706">• Surchauffe (point 1 à droite) :</text>
+                <text x="264" y="63" font-size="9.2" fill="#334155">Garantit 100 % vapeur à l'aspiration</text>
+                <text x="264" y="76" font-size="9.2" fill="#dc2626">(évite le coup de liquide au comp. !)</text>
+                <text x="258" y="100" font-size="10" font-weight="bold" fill="#2563eb">• Sous-refroidissement (point 3) :</text>
+                <text x="264" y="115" font-size="9.2" fill="#334155">Garantit 100 % liquide au détendeur</text>
+                <text x="264" y="128" font-size="9.2" fill="#166534">(augmente l'EER et la puissance froid)</text>
+                <text x="351" y="148" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">COP = (h₂−h₃)/(h₂−h₁) • Carnot = T_c/(T_c−T_f)</text>
+              </svg>
+              <div class="svg-caption">Le diagramme log P–h donne instantanément les puissances frigorifique, calorifique et mécanique par simple soustraction d'enthalpies !</div>
+            </div>
+          `
+        }
+      ],
+      "traps": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Oublier les Kelvins dans le COP de Carnot :</strong> $\\text{COP}_{\\text{Carnot}} = \\dfrac{T_{\\text{chaud}}}{T_{\\text{chaud}} - T_{\\text{froid}}}$ avec $T$ impérativement en <strong>Kelvins</strong> ($T(\\text{K}) = T(^\\circ\\text{C}) + 273{,}15$) !</li>
+          <li><strong>Inverser le rendement isentropique du compresseur :</strong> le travail réel $h_2 - h_1$ est toujours <strong>plus grand</strong> que le travail idéal $h_{2,is} - h_1$, donc $\\eta_{is} = \\dfrac{h_{2,is} - h_1}{h_2 - h_1} < 1$.</li>
+          <li><strong>Confondre humidité relative $\\varphi$ (en %) et humidité absolue $r$ (en $\\text{g}_{\\text{eau}}/\\text{kg}_{\\text{as}}$) :</strong> chauffer un air sans ajouter d'eau garde $r$ constant mais fait <strong>baisser $\\varphi$</strong> !</li>
+        </ul>
+      `,
+      "workedExample": `
+        <p><strong>Énoncé (Bilan enthalpique PAC) :</strong> Sur un cycle frigorifique, on relève : $h_1 = 405\\text{ kJ/kg}$, $h_{2,is} = 445\\text{ kJ/kg}$, $h_3 = h_4 = 245\\text{ kJ/kg}$, débit massique $q_m = 0{,}20\\text{ kg/s}$ et rendement isentropique $\\eta_{is} = 0{,}80$. Calculer $h_2$, $P_{\\text{chaud}}$, $P_{\\text{comp}}$ et le $\\text{COP}_{\\text{chaud}}$.</p>
+        <p><strong>1. Enthalpie réelle sortie compresseur ($h_2$) :</strong> $h_2 - h_1 = \\dfrac{h_{2,is} - h_1}{\\eta_{is}} = \\dfrac{445 - 405}{0{,}80} = 50\\text{ kJ/kg} \\implies h_2 = 405 + 50 = \\mathbf{455\\text{ kJ/kg}}$.</p>
+        <p><strong>2. Puissances :</strong> $P_{\\text{comp}} = q_m(h_2 - h_1) = 0{,}20 \\times 50 = \\mathbf{10{,}0\\text{ kW}}$ ; $P_{\\text{chaud}} = q_m(h_2 - h_3) = 0{,}20 \\times (455 - 245) = \\mathbf{42{,}0\\text{ kW}}$.</p>
+        <p><strong>3. Performance :</strong> $\\text{COP}_{\\text{chaud}} = \\dfrac{42{,}0}{10{,}0} = \\mathbf{4{,}20}$ (et $\\text{EER}_{\\text{froid}} = 3{,}20$).</p>
+      `
     }
   ],
   "flashcards": [
@@ -321,6 +421,48 @@ window.AGREG_DATA.energetique = {
       "tag": "F6 • Piège à son",
       "front": "Comment vérifie-t-on qu'une salle respecte une courbe limite <strong>NR 30</strong> et comment dimensionne-t-on le piège à son ?",
       "back": "On vérifie <strong>pour chaque bande d'octave</strong> ($63\\text{ à }4000\\text{ Hz}$) que $L_p(f) \\le \\text{NR 30}(f)$. L'atténuation minimale du piège à son vaut $\\Delta L(f) = L_p(f) - \\text{NR 30}(f)$."
+    },
+    {
+      "id": "ener_fc31",
+      "lessonId": "ener_f7",
+      "tag": "F7 • Cycle PAC",
+      "front": "Sur un diagramme enthalpique $\\log P$–$h$, exprimer le $\\text{COP}_{\\text{chaud}}$ et l'$\\text{EER}_{\\text{froid}}$ à partir des enthalpies $h_1, h_2, h_3, h_4$.",
+      "back": "$$\\text{COP}_{\\text{chaud}} = \\frac{h_2 - h_3}{h_2 - h_1} \\qquad ; \\qquad \\text{EER}_{\\text{froid}} = \\frac{h_1 - h_4}{h_2 - h_1}$$ (avec $h_4 = h_3$ détente isenthalpique)."
+    },
+    {
+      "id": "ener_fc32",
+      "lessonId": "ener_f7",
+      "tag": "F7 • Cycle PAC",
+      "front": "Quel est le rôle pratique de la <strong>surchauffe</strong> en sortie d'évaporateur et du <strong>sous-refroidissement</strong> en sortie de condenseur ?",
+      "back": "• <strong>Surchauffe :</strong> garantit 100 % vapeur à l'aspiration du compresseur (évite le coup de liquide).<br>• <strong>Sous-refroidissement :</strong> garantit 100 % liquide au détendeur et augmente l'EER."
+    },
+    {
+      "id": "ener_fc33",
+      "lessonId": "ener_f7",
+      "tag": "F7 • Compresseur",
+      "front": "Écrire la définition du <strong>rendement isentropique $\\eta_{is}$</strong> d'un compresseur frigorifique.",
+      "back": "$$\\eta_{is} = \\frac{h_{2,is} - h_1}{h_2 - h_1} < 1$$"
+    },
+    {
+      "id": "ener_fc34",
+      "lessonId": "ener_f7",
+      "tag": "F7 • Air humide",
+      "front": "Lorsqu'on chauffe de l'air humide dans une batterie chaude (sans humidificateur), comment évoluent $r$ (humidité absolue) et $\\varphi$ (humidité relative) ?",
+      "back": "• $r$ reste <strong>constant</strong> (déplacement horizontal).<br>• $\\varphi$ <strong>diminue</strong> (l'air chaud peut contenir plus de vapeur)."
+    },
+    {
+      "id": "ener_fc35",
+      "lessonId": "ener_f1",
+      "tag": "F1 • Inertie",
+      "front": "Quelle est la constante de temps thermique $\\tau$ d'un local de résistance $R_{th}$ et de capacité thermique $C_{th}$ ?",
+      "back": "$$\\tau = R_{th} \\cdot C_{th} \\quad [\\text{s}]$$ (Plus l'inertie est forte, mieux le bâtiment amortit les pics de chaleur d'été !)"
+    },
+    {
+      "id": "ener_fc36",
+      "lessonId": "ener_f1",
+      "tag": "F1 • RE2020",
+      "front": "Que mesure l'indicateur <strong>DH (Degrés-Heures)</strong> de la RE2020 et quels sont ses deux seuils clés ?",
+      "back": "L'inconfort d'été (cumul des heures au-dessus de $26\\text{–}28\\,^\\circ\\text{C}$). Seuil bas $= \\mathbf{350\\text{ DH}}$, plafond réglementaire $= \\mathbf{1250\\text{ DH}}$."
     }
   ],
   "qcm": [
@@ -755,6 +897,66 @@ window.AGREG_DATA.energetique = {
       ],
       "answer": 0,
       "explanation": "$TR_{60}$ est inversement proportionnel à $A$ : doubler l'absorption divise par $2$ la réverbération."
+    },
+    {
+      "lessonId": "ener_f7",
+      "question": "Sur un diagramme $\\log P$–$h$, une transformation de détente à travers un <strong>détendeur</strong> est représentée par :",
+      "choices": [
+        "Une droite <strong>verticale</strong> ($h_4 = h_3$, isenthalpique)",
+        "Une droite horizontale ($P = \\text{cte}$)",
+        "Une courbe isentropique",
+        "Un point unique"
+      ],
+      "answer": 0,
+      "explanation": "La détente dans un détendeur adiabatique sans travail se fait à enthalpie constante ($h_4 = h_3$)."
+    },
+    {
+      "lessonId": "ener_f7",
+      "question": "Sur un cycle frigorifique, on lit $h_1 = 400$, $h_2 = 450$ et $h_3 = h_4 = 250\\text{ kJ/kg}$. Quel est le $\\text{COP}_{\\text{chaud}} = (h_2 - h_3) / (h_2 - h_1)$ ?",
+      "choices": [
+        "$4{,}0$",
+        "$3{,}0$",
+        "$5{,}0$",
+        "$2{,}0$"
+      ],
+      "answer": 0,
+      "explanation": "$\\text{COP} = (450 - 250) / (450 - 400) = 200 / 50 = 4{,}0$ (et $\\text{EER} = 150 / 50 = 3{,}0$)."
+    },
+    {
+      "lessonId": "ener_f7",
+      "question": "Pourquoi assure-t-on une <strong>surchauffe</strong> de quelques degrés en sortie d'évaporateur avant l'aspiration du compresseur ?",
+      "choices": [
+        "Pour éviter que du fluide liquide n'entre dans le compresseur (coup de liquide)",
+        "Pour faire geler l'évaporateur",
+        "Pour réduire la température de condensation",
+        "Pour augmenter la pression d'évaporation"
+      ],
+      "answer": 0,
+      "explanation": "Un liquide étant incompressible, son entrée dans le compresseur le détruirait mécaniquement."
+    },
+    {
+      "lessonId": "ener_f7",
+      "question": "Lorsqu'on chauffe de l'air humide dans une batterie chaude (sans apport d'eau), comment évoluent son humidité absolue $r$ et son humidité relative $\\varphi$ ?",
+      "choices": [
+        "$r$ reste constante et $\\varphi$ <strong>diminue</strong>",
+        "$r$ augmente et $\\varphi$ augmente",
+        "$r$ diminue et $\\varphi$ reste constante",
+        "Les deux restent constantes"
+      ],
+      "answer": 0,
+      "explanation": "La masse d'eau par kg d'air sec ($r$) ne change pas, mais l'air chaud s'éloigne de la saturation donc $\\varphi$ baisse."
+    },
+    {
+      "lessonId": "ener_f1",
+      "question": "Dans la loi de Stefan-Boltzmann ($\\Phi = \\varepsilon \\sigma S T^4$), en quelle unité doit impérativement être exprimée la température $T$ ?",
+      "choices": [
+        "En <strong>Kelvins ($\\text{K}$)</strong>",
+        "En degrés Celsius ($^\\circ\\text{C}$)",
+        "En Watts ($\\text{W}$)",
+        "Peu importe"
+      ],
+      "answer": 0,
+      "explanation": "Comme $T$ est élevé à la puissance 4 (et non un écart $\\Delta T$), il faut impérativement des Kelvins !"
     }
   ]
 };
