@@ -6,20 +6,75 @@ window.AGREG_DATA.pedago = {
   "criticite": "Indispensable",
   "epreuve": "Épreuve 1 (100 % — jusqu'à 40 % note) & BIM E2",
   "ready": true,
-  "description": "Le levier de rentabilité n°1 en Épreuve 1 (souvent 30 à 40 % de la note !) : maîtriser SysML, la modélisation multiphysique Simscape, le BIM (E2) et les 4 gabarits clés en main attendus par le jury (séquence, protocole expérimental, fiche connaissances, grille par indicateurs observables).",
+  "description": "Le levier de rentabilité n°1 en Épreuve 1 (souvent 30 à 40 % de la note !) : maîtriser SysML, les chaînes d'énergie/information, la modélisation multiphysique Simscape, le BIM (E2), la conduite de projet et les 4 gabarits clés en main attendus par le jury (séquence, protocole expérimental, fiche connaissances, grille par indicateurs observables).",
   "lessons": [
     {
       "id": "ped_f1",
-      "shortTitle": "F1. Lire SysML en 5 minutes",
-      "title": "Fiche 1 — Lire et exploiter SysML (req, bdd, ibd, stm) & Traçabilité",
+      "shortTitle": "F1. SysML & Chaînes E/I",
+      "title": "Fiche 1 — Lire et exploiter SysML (req, bdd, ibd, stm) & Chaînes d'énergie / d'information",
       "criticite": "Indispensable",
-      "readTime": "12 min",
+      "readTime": "14 min",
       "annales": "100 % des Épreuves 1 (2022–2026) — Cahier des charges LuneXplorer, Méthaniseur, Roland-Garros",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>SysML (Systems Modeling Language) :</strong> langage graphique normalisé qui décrit un système complexe selon 3 vues : <strong>Exigences</strong> (<code>req</code>), <strong>Structure</strong> (<code>bdd</code>, <code>ibd</code>) et <strong>Comportement</strong> (<code>stm</code>, <code>seq</code>, <code>act</code>).</li>\n                <li><strong>Diagramme des exigences (<code>req</code>) :</strong> chaque exigence a un <strong>id</strong> (ex. <code>1.30.2.1.2</code>) et un <strong>texte chiffré</strong> (critère + niveau + flexibilité).</li>\n                <li><strong>Les 4 liens stéréotypés à connaître par cœur :</strong>\n                  <ul>\n                    <li><code>«satisfy»</code> (satisfaire) : un composant matériel (bloc) répond à une exigence.</li>\n                    <li><code>«verify»</code> (vérifier) : un essai ou une simulation vérifie une exigence.</li>\n                    <li><code>«refine»</code> (affiner) : un diagramme précise une exigence.</li>\n                    <li><code>«deriveReqt»</code> (dériver) : une exigence technique découle d'une exigence client.</li>\n                  </ul>\n                </li>\n                <li><strong><code>bdd</code> vs <code>ibd</code> :</strong> le <code>bdd</code> montre la <em>composition</em> (losange noir $\\blacklozenge$ = « est composé de ») ; l'<code>ibd</code> montre les <em>flux internes</em> (Matière, Énergie, Information) entre les ports des composants.</li>\n              </ul>\n            ",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>SysML (Systems Modeling Language) :</strong> langage graphique normalisé qui décrit un système complexe selon 3 vues : <strong>Exigences</strong> (<code>req</code>), <strong>Structure</strong> (<code>bdd</code>, <code>ibd</code>) et <strong>Comportement</strong> (<code>stm</code>, <code>seq</code>, <code>act</code>).</li>\n                <li><strong>Diagramme des exigences (<code>req</code>) :</strong> chaque exigence a un <strong>id</strong> (ex. <code>1.30.2.1.2</code>) et un <strong>texte chiffré</strong> (critère + niveau + flexibilité).</li>\n                <li><strong>Les 4 liens stéréotypés à connaître par cœur :</strong>\n                  <ul>\n                    <li><code>«satisfy»</code> (satisfaire) : un composant matériel (bloc) répond à une exigence.</li>\n                    <li><code>«verify»</code> (vérifier) : un essai ou une simulation vérifie une exigence.</li>\n                    <li><code>«refine»</code> (affiner) : un diagramme précise une exigence.</li>\n                    <li><code>«deriveReqt»</code> (dériver) : une exigence technique découle d'une exigence client.</li>\n                  </ul>\n                </li>\n                <li><strong><code>bdd</code> vs <code>ibd</code> :</strong> le <code>bdd</code> montre la <em>composition</em> (losange noir $\\blacklozenge$ = « est composé de ») ; l'<code>ibd</code> montre les <em>flux internes</em> (Matière, Énergie, Information) entre les ports des composants.</li>\n                <li><strong>Chaînes fonctionnelles (lien direct avec l'<code>ibd</code>) :</strong> Chaîne d'information (<strong>Acquérir $\\to$ Traiter $\\to$ Communiquer</strong>) qui pilote la Chaîne d'énergie (<strong>Alimenter $\\to$ Distribuer $\\to$ Convertir $\\to$ Transmettre</strong>).</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Les 4 diagrammes SysML qui tombent en Épreuve 1",
           "html": "\n                      <p>En Épreuve 1, les premières pages du dossier technique sont presque toujours des diagrammes SysML. Ne les survolle pas : c'est là que se cachent les <strong>valeurs seuils</strong> à comparer avec tes résultats de calcul !</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 175\" width=\"440\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <marker id=\"syArr\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#2563eb\"/></marker>\n    </defs>\n    <text x=\"230\" y=\"19\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">Les 4 diagrammes SysML incontournables en Épreuve 1</text>\n\n    <!-- req -->\n    <rect x=\"8\" y=\"30\" width=\"214\" height=\"62\" rx=\"7\" fill=\"rgba(220,38,38,0.06)\" stroke=\"#dc2626\" stroke-width=\"1.6\"/>\n    <text x=\"20\" y=\"47\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#dc2626\">1. req — Exigences (CdC)</text>\n    <text x=\"20\" y=\"63\" font-size=\"9.5\" fill=\"#334155\">Critères chiffrés + niveaux (ex. 3g, ≤ 22 tr/min)</text>\n    <text x=\"20\" y=\"79\" font-size=\"9.2\" font-weight=\"bold\" fill=\"#991b1b\">Liens : «satisfy», «verify», «refine»</text>\n\n    <!-- bdd -->\n    <rect x=\"236\" y=\"30\" width=\"216\" height=\"62\" rx=\"7\" fill=\"rgba(37,99,235,0.06)\" stroke=\"#2563eb\" stroke-width=\"1.6\"/>\n    <text x=\"248\" y=\"47\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#2563eb\">2. bdd — Définition de Blocs</text>\n    <text x=\"248\" y=\"63\" font-size=\"9.5\" fill=\"#334155\">Architecture matérielle (QUI compose QUOI ?)</text>\n    <text x=\"248\" y=\"79\" font-size=\"9.2\" font-weight=\"bold\" fill=\"#1e3a8a\">Losange noir ◆ = composition</text>\n\n    <!-- ibd -->\n    <rect x=\"8\" y=\"102\" width=\"214\" height=\"62\" rx=\"7\" fill=\"rgba(22,163,74,0.06)\" stroke=\"#16a34a\" stroke-width=\"1.6\"/>\n    <text x=\"20\" y=\"119\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#166534\">3. ibd — Blocs Internes (Flux)</text>\n    <text x=\"20\" y=\"135\" font-size=\"9.5\" fill=\"#334155\">Connecteurs entre composants (M, E, I)</text>\n    <text x=\"20\" y=\"151\" font-size=\"9.2\" font-weight=\"bold\" fill=\"#166534\">Flux Matière, Énergie (P, C, ω), Info</text>\n\n    <!-- stm / seq -->\n    <rect x=\"236\" y=\"102\" width=\"216\" height=\"62\" rx=\"7\" fill=\"rgba(245,158,11,0.08)\" stroke=\"#d97706\" stroke-width=\"1.6\"/>\n    <text x=\"248\" y=\"119\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#b45309\">4. stm / seq — Comportement</text>\n    <text x=\"248\" y=\"135\" font-size=\"9.5\" fill=\"#334155\">stm = États / Transitions (marche, arrêt, défaut)</text>\n    <text x=\"248\" y=\"151\" font-size=\"9.2\" font-weight=\"bold\" fill=\"#92400e\">seq = Échanges chronologiques (messages)</text>\n  </svg>\n  <div class=\"svg-caption\">En E1, lis TOUJOURS le diagramme « req » en premier : chaque calcul technique vise à vérifier une exigence numérotée (ex. id 1.30.2.1.2) !</div>\n</div>\n\n                      <p><strong>Réflexe de rédaction en fin de question E1 :</strong> cite TOUJOURS le numéro exact de l'exigence SysML ! Exemple : <em>« On trouve $N = 19{,}86\\text{ tr/min} < 22\\text{ tr/min}$ : l'exigence 1.30.2.1.2 est donc <strong>validée</strong>. »</em></p>\n                    "
+        },
+        {
+          "heading": "2. Chaîne d'information & Chaîne d'énergie (Traduction directe de l'ibd)",
+          "html": `
+            <p>Au lycée (Première et Terminale STI2D / SI), tout système pluri-technologique se décrit par ses deux chaînes fonctionnelles en parallèle, qui correspondent exactement aux flux de l'<code>ibd</code> :</p>
+            <div class="svg-figure">
+              <svg viewBox="0 0 460 155" width="440" height="148" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="chArrB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+                  <marker id="chArrO" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/></marker>
+                </defs>
+                <!-- Chaîne d'information (Haut) -->
+                <text x="12" y="18" font-size="10" font-weight="bold" fill="#2563eb">Chaîne d'INFORMATION (Flux Info)</text>
+                <rect x="12" y="26" width="120" height="36" rx="6" fill="rgba(37,99,235,0.10)" stroke="#2563eb"/>
+                <text x="72" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">Acquérir</text>
+                <text x="72" y="55" text-anchor="middle" font-size="8.2" fill="#475569">Capteurs, codeurs</text>
+                <line x1="132" y1="44" x2="162" y2="44" stroke="#2563eb" stroke-width="2" marker-end="url(#chArrB)"/>
+
+                <rect x="166" y="26" width="124" height="36" rx="6" fill="rgba(37,99,235,0.10)" stroke="#2563eb"/>
+                <text x="228" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">Traiter</text>
+                <text x="228" y="55" text-anchor="middle" font-size="8.2" fill="#475569">Automate, µC, PID</text>
+                <line x1="290" y1="44" x2="320" y2="44" stroke="#2563eb" stroke-width="2" marker-end="url(#chArrB)"/>
+
+                <rect x="324" y="26" width="124" height="36" rx="6" fill="rgba(37,99,235,0.10)" stroke="#2563eb"/>
+                <text x="386" y="42" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">Communiquer</text>
+                <text x="386" y="55" text-anchor="middle" font-size="8.2" fill="#475569">IHM, bus CAN/Modbus</text>
+
+                <!-- Ordre vers Distribuer -->
+                <line x1="228" y1="62" x2="178" y2="92" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#chArrO)"/>
+                <text x="172" y="80" font-size="8.5" font-weight="bold" fill="#dc2626">Ordres</text>
+
+                <!-- Chaîne d'énergie (Bas) -->
+                <text x="12" y="88" font-size="10" font-weight="bold" fill="#b45309">Chaîne d'ÉNERGIE (Flux Puissance)</text>
+                <rect x="12" y="96" width="94" height="40" rx="6" fill="rgba(245,158,11,0.12)" stroke="#d97706"/>
+                <text x="59" y="113" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">Alimenter</text>
+                <text x="59" y="127" text-anchor="middle" font-size="8" fill="#475569">Réseau, batterie</text>
+                <line x1="106" y1="116" x2="122" y2="116" stroke="#d97706" stroke-width="2" marker-end="url(#chArrO)"/>
+
+                <rect x="126" y="96" width="96" height="40" rx="6" fill="rgba(245,158,11,0.12)" stroke="#d97706"/>
+                <text x="174" y="113" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">Distribuer</text>
+                <text x="174" y="127" text-anchor="middle" font-size="8" fill="#475569">Variateur, relais</text>
+                <line x1="222" y1="116" x2="238" y2="116" stroke="#d97706" stroke-width="2" marker-end="url(#chArrO)"/>
+
+                <rect x="242" y="96" width="96" height="40" rx="6" fill="rgba(245,158,11,0.12)" stroke="#d97706"/>
+                <text x="290" y="113" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">Convertir</text>
+                <text x="290" y="127" text-anchor="middle" font-size="8" fill="#475569">Moteur, vérin, PAC</text>
+                <line x1="338" y1="116" x2="354" y2="116" stroke="#d97706" stroke-width="2" marker-end="url(#chArrO)"/>
+
+                <rect x="358" y="96" width="90" height="40" rx="6" fill="rgba(22,163,74,0.12)" stroke="#16a34a"/>
+                <text x="403" y="113" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">Transmettre</text>
+                <text x="403" y="127" text-anchor="middle" font-size="8" fill="#475569">Réducteur, roue</text>
+              </svg>
+              <div class="svg-caption">Les 7 fonctions génériques : le bloc Traiter envoie des ordres au bloc Distribuer (pré-actionneur) pour piloter la puissance !</div>
+            </div>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Confondre <code>bdd</code> et <code>ibd</code> :</strong> le <code>bdd</code> (Block Definition Diagram) liste les briques et leur hiérarchie ; l'<code>ibd</code> (Internal Block Diagram) montre comment les briques sont <strong>reliées entre elles</strong> par des flux !</li>\n                <li><strong>Confondre <code>«satisfy»</code> et <code>«verify»</code> :</strong> un moteur <em>satisfait</em> (<code>«satisfy»</code>) l'exigence de couple ; un essai au banc ou une simulation Simscape <em>vérifie</em> (<code>«verify»</code>) cette exigence.</li>\n                <li><strong>Oublier de conclure par rapport à l'exigence SysML</strong> après un calcul technique (reproche récurrent du jury).</li>\n              </ul>\n            ",
@@ -44,16 +99,31 @@ window.AGREG_DATA.pedago = {
     },
     {
       "id": "ped_f3",
-      "shortTitle": "F3. Référentiels & Séquence",
-      "title": "Fiche 3 — Référentiels STI2D (2I2D/AC/EE) & Spécialité SI : Concevoir une Séquence",
+      "shortTitle": "F3. Référentiels, Séquence & Projet",
+      "title": "Fiche 3 — Référentiels STI2D/SI : Concevoir une Séquence & Conduire un Projet",
       "criticite": "Indispensable",
-      "readTime": "14 min",
+      "readTime": "16 min",
       "annales": "E1 2022, E1 2023, E1 2024, E1 2025, E1 2026 (Partie pédagogique — jusqu'à 40 % de la note !)",
       "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Les deux grandes filières du lycée en SII (BO 2019) :</strong>\n                  <ul>\n                    <li><strong>Voie Technologique — Bac STI2D :</strong> Première = <strong>I2D</strong> (Ingénierie et Développement Durable, 9 h) + IT (3 h) ; Terminale = <strong>2I2D</strong> (12 h, tronc commun + enseignement spécifique <strong>AC</strong> Architecture & Construction, <strong>EE</strong> Énergies & Environnement, ITEC ou SIN). Démarche concrète, inductive, fort poids des activités pratiques et du projet de 72 h.</li>\n                    <li><strong>Voie Générale — Spécialité SI :</strong> Première (4 h) & Terminale (6 h + 2 h Physique) ; forte coloration <strong>modélisation mathématique, multiphysique, Python et démarche des 3 écarts</strong> (projet de 48 h en Tle).</li>\n                  </ul>\n                </li>\n                <li><strong>Les 5 compétences majeures du BO (à citer explicitement !) :</strong>\n                  <strong>O1/C1</strong> Analyser (SysML, besoins) • <strong>O2/C2</strong> Modéliser (méca, énergie, info) • <strong>O3/C3</strong> Résoudre / Simuler • <strong>O4/C4</strong> Expérimenter (protocole, mesures, 3 écarts) • <strong>O5/C5</strong> Communiquer (synthèse, argumentaire).\n                </li>\n                <li><strong>Structure type d'une séquence (6 à 12 h) :</strong> Problématique contextualisée $\\to$ Séances d'investigation (TD/TP/Simu) $\\to$ Synthèse / Institutionnalisation $\\to$ Évaluation sommative + Remédiation.</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Structurer une séquence qui marque des points (et éviter le « générique »)",
           "html": "\n                      <p>Le reproche n°1 du jury sur la partie pédagogique est le <strong>« copier-coller générique »</strong> (recracher une trame toute faite sans lien avec le système du sujet). Chaque séance de ton tableau doit nommer <strong>le système réel du dossier</strong>, <strong>l'activité précise des élèves</strong> et <strong>la trace écrite produite</strong> :</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 155\" width=\"440\" height=\"148\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <marker id=\"sqArr\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 Z\" fill=\"#2563eb\"/></marker>\n    </defs>\n    <text x=\"230\" y=\"19\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">Architecture d'une Séquence Pédagogique STI2D / SI (6 à 12 h)</text>\n\n    <!-- 1. Problématique -->\n    <rect x=\"8\" y=\"34\" width=\"94\" height=\"72\" rx=\"7\" fill=\"rgba(220,38,38,0.10)\" stroke=\"#dc2626\" stroke-width=\"1.8\"/>\n    <text x=\"55\" y=\"53\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">1. Accroche</text>\n    <text x=\"55\" y=\"69\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">Système réel +</text>\n    <text x=\"55\" y=\"82\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">Problématique</text>\n    <text x=\"55\" y=\"96\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#991b1b\">(1 h)</text>\n\n    <line x1=\"102\" y1=\"70\" x2=\"118\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#sqArr)\"/>\n\n    <!-- 2. Activités / TP -->\n    <rect x=\"122\" y=\"34\" width=\"106\" height=\"72\" rx=\"7\" fill=\"rgba(37,99,235,0.10)\" stroke=\"#2563eb\" stroke-width=\"1.8\"/>\n    <text x=\"175\" y=\"53\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#2563eb\">2. Investigation</text>\n    <text x=\"175\" y=\"69\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">TD + TP mesures</text>\n    <text x=\"175\" y=\"82\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">+ Simu (3 écarts)</text>\n    <text x=\"175\" y=\"96\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#1e3a8a\">(4 à 6 h)</text>\n\n    <line x1=\"228\" y1=\"70\" x2=\"244\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#sqArr)\"/>\n\n    <!-- 3. Structuration -->\n    <rect x=\"248\" y=\"34\" width=\"96\" height=\"72\" rx=\"7\" fill=\"rgba(245,158,11,0.12)\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n    <text x=\"296\" y=\"53\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">3. Synthèse</text>\n    <text x=\"296\" y=\"69\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">Institutionnalisation</text>\n    <text x=\"296\" y=\"82\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">Fiche connaissances</text>\n    <text x=\"296\" y=\"96\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#92400e\">(1 à 2 h)</text>\n\n    <line x1=\"344\" y1=\"70\" x2=\"360\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#sqArr)\"/>\n\n    <!-- 4. Évaluation -->\n    <rect x=\"364\" y=\"34\" width=\"88\" height=\"72\" rx=\"7\" fill=\"rgba(22,163,74,0.12)\" stroke=\"#16a34a\" stroke-width=\"1.8\"/>\n    <text x=\"408\" y=\"53\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#166534\">4. Évaluation</text>\n    <text x=\"408\" y=\"69\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">Sommative +</text>\n    <text x=\"408\" y=\"82\" text-anchor=\"middle\" font-size=\"8.8\" fill=\"#334155\">Remédiation</text>\n    <text x=\"408\" y=\"96\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"bold\" fill=\"#166534\">(1 à 2 h)</text>\n\n    <text x=\"230\" y=\"132\" text-anchor=\"middle\" font-size=\"10.2\" font-weight=\"bold\" fill=\"#dc2626\">Règle d'or jury : TOUJOURS citer la classe exacte, la compétence du BO et le système du sujet !</text>\n  </svg>\n  <div class=\"svg-caption\">Une séquence n'est jamais une suite de cours magistraux : elle suit une démarche inductive (problème réel → investigation → synthèse → évaluation).</div>\n</div>\n\n                      <table class=\"data-table\">\n                        <thead><tr><th>Séance</th><th>Durée / Orga</th><th>Activité élève contextualisée</th><th>Compétence BO</th><th>Livrable / Trace</th></tr></thead>\n                        <tbody>\n                          <tr><td><strong>S1 — Accroche</strong></td><td>1 h (Classe entière)</td><td>Étude du diagramme <code>req</code> du système + formulation de la problématique</td><td>Analyser (C1)</td><td>Carte mentale / Problématique</td></tr>\n                          <tr><td><strong>S2 — Modélisation</strong></td><td>2 h (TD / Demi-gr.)</td><td>Isolement, BAME, PFD/TEC ou bilan thermique sur le sous-système</td><td>Modéliser (C2)</td><td>Fiche calcul guidée</td></tr>\n                          <tr><td><strong>S3 — TP &amp; Simu</strong></td><td>3 h (Îlots / TP)</td><td>Mesure sur banc + simulation Simscape / Python + calcul des 3 écarts</td><td>Expérimenter (C4)</td><td>Compte-rendu + graphe</td></tr>\n                          <tr><td><strong>S4 — Synthèse</strong></td><td>1 h (Classe entière)</td><td>Institutionnalisation collective des savoirs + exercices flash</td><td>Communiquer (C5)</td><td><strong>Fiche Connaissances A4</strong></td></tr>\n                          <tr><td><strong>S5 — Évaluation</strong></td><td>1 h (Individuel)</td><td>Devoir sommatif contextualisé sur un cas proche + remédiation</td><td>C1, C2, C4</td><td>Copie + Grille 3 niveaux</td></tr>\n                        </tbody>\n                      </table>\n                    "
+        },
+        {
+          "heading": "2. Conduite de projet (48 h SI / 72 h STI2D) & Évaluation de l'oral",
+          "html": `
+            <ul>
+              <li><strong>Pilotage par jalons (Diagramme de Gantt) :</strong> on découpe le projet en tâches avec antériorités, durées et <strong>chemin critique</strong>, ponctué de <strong>3 revues de projet</strong> :
+                <ul>
+                  <li><strong>Revue 1 (Cadrage) :</strong> analyse du besoin, diagramme <code>req</code>, répartition des tâches en îlot.</li>
+                  <li><strong>Revue 2 (Conception &amp; Simulation) :</strong> choix techniques argumentés, modèle Simscape / maquette IFC, premiers écarts.</li>
+                  <li><strong>Revue 3 (Prototype &amp; Validation) :</strong> mesures réelles sur maquette, bilan des 3 écarts, préparation du Grand Oral.</li>
+                </ul>
+              </li>
+              <li><strong>Évaluation de l'oral (Grand Oral / Soutenance) :</strong> séparer clairement les critères de <strong>fond scientifique</strong> (rigueur, vocabulaire technique, réponse aux questions) et de <strong>forme</strong> (posture, gestion du temps, clarté du support).</li>
+            </ul>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Confondre Séquence et Séance :</strong> une <strong>séquence</strong> est un chapitre complet (6 à 12 h) répondant à une problématique ; une <strong>séance</strong> est un créneau de cours/TP (1 h à 3 h) à l'intérieur de la séquence.</li>\n                <li><strong>Oublier les prérequis et le placement dans la progression annuelle :</strong> précise toujours ce que les élèves savent déjà avant la séquence (ex. « après la séquence sur le PFS et les conversions SI »).</li>\n                <li><strong>Mettre un cours magistral de 3 h au début :</strong> en STI2D/SI, on privilégie l'<strong>approche inductive</strong> (on part du problème technique réel et de l'activité, puis on institutionnalise !).</li>\n              </ul>\n            ",
@@ -325,6 +395,34 @@ window.AGREG_DATA.pedago = {
       "tag": "F6 • Grille",
       "front": "Comment formuler les 3 niveaux d'appréciation d'une grille d'évaluation pour un indicateur donné ?",
       "back": "Décrire concrètement le comportement attendu : <strong>Niv. 1</strong> (absent/erroné malgré aide), <strong>Niv. 2</strong> (partiel ou avec guidage / erreur mineure d'unité), <strong>Niv. 3</strong> (complet, juste, unités SI et argumenté en autonomie)."
+    },
+    {
+      "id": "ped_fc31",
+      "lessonId": "ped_f1",
+      "tag": "F1 • Chaînes E/I",
+      "front": "Citer dans l'ordre les 3 blocs de la <strong>Chaîne d'information</strong> et les 4 blocs de la <strong>Chaîne d'énergie</strong>.",
+      "back": "• Information : <strong>Acquérir $\\to$ Traiter $\\to$ Communiquer</strong>.<br>• Énergie : <strong>Alimenter $\\to$ Distribuer $\\to$ Convertir $\\to$ Transmettre</strong>."
+    },
+    {
+      "id": "ped_fc32",
+      "lessonId": "ped_f1",
+      "tag": "F1 • Chaînes E/I",
+      "front": "Quel bloc de la chaîne d'énergie reçoit les ordres de commande issus de la chaîne d'information (ex. variateur, relais) ?",
+      "back": "Le bloc <strong>Distribuer</strong> (pré-actionneur)."
+    },
+    {
+      "id": "ped_fc33",
+      "lessonId": "ped_f3",
+      "tag": "F3 • Projet",
+      "front": "Quels sont les objectifs des <strong>3 revues de projet</strong> (R1, R2, R3) en Terminale SI / STI2D ?",
+      "back": "• <strong>R1</strong> : Cadrage (besoin, <code>req</code>, Gantt).<br>• <strong>R2</strong> : Conception &amp; Simulation (modèles, écarts).<br>• <strong>R3</strong> : Prototype, mesures réelles &amp; bilan des 3 écarts."
+    },
+    {
+      "id": "ped_fc34",
+      "lessonId": "ped_f3",
+      "tag": "F3 • Gantt",
+      "front": "Qu'appelle-t-on le <strong>chemin critique</strong> sur un diagramme de Gantt de conduite de projet ?",
+      "back": "La suite de tâches sans marge dont tout retard entraîne automatiquement un <strong>retard équivalent sur la date de fin du projet</strong>."
     }
   ],
   "qcm": [
@@ -759,6 +857,54 @@ window.AGREG_DATA.pedago = {
       ],
       "answer": 0,
       "explanation": "Le Niveau 3 valide la maîtrise autonome complète de l'indicateur observable."
+    },
+    {
+      "lessonId": "ped_f1",
+      "question": "Dans la <strong>chaîne d'énergie</strong> d'un système motorisé, à quelle fonction générique correspond un <strong>variateur de vitesse</strong> ?",
+      "choices": [
+        "<strong>Distribuer</strong> (pré-actionneur)",
+        "Convertir",
+        "Transmettre",
+        "Acquérir"
+      ],
+      "answer": 0,
+      "explanation": "Le variateur module et distribue l'énergie électrique vers le moteur (qui lui assure la fonction Convertir)."
+    },
+    {
+      "lessonId": "ped_f1",
+      "question": "Quelles sont les 3 fonctions génériques de la <strong>chaîne d'information</strong> ?",
+      "choices": [
+        "Acquérir, Traiter, Communiquer",
+        "Alimenter, Distribuer, Convertir",
+        "Isoler, Modéliser, Simuler",
+        "Mesurer, Filtrer, Convertir"
+      ],
+      "answer": 0,
+      "explanation": "La chaîne d'information acquiert (capteurs), traite (automate/µC) et communique (IHM, bus)."
+    },
+    {
+      "lessonId": "ped_f3",
+      "question": "Sur un diagramme de <strong>Gantt</strong> de conduite de projet, qu'est-ce que le <strong>chemin critique</strong> ?",
+      "choices": [
+        "L'enchaînement de tâches sans marge qui fixe la durée minimale du projet",
+        "La tâche la moins importante du projet",
+        "Uniquement la soutenance orale finale",
+        "La liste des tâches annulées"
+      ],
+      "answer": 0,
+      "explanation": "Tout retard sur une tâche du chemin critique décale d'autant la date de livraison finale."
+    },
+    {
+      "lessonId": "ped_f3",
+      "question": "Lors d'une conduite de projet en Terminale SI/STI2D, que valide-t-on principalement lors de la <strong>Revue de projet n°1</strong> ?",
+      "choices": [
+        "L'analyse du besoin, le cahier des charges (<code>req</code>) et la planification (Gantt)",
+        "Les mesures finales sur le prototype terminé",
+        "Uniquement la note du Baccalauréat",
+        "La mise au rebut du prototype"
+      ],
+      "answer": 0,
+      "explanation": "La Revue 1 valide le cadrage (besoin, exigences, répartition des tâches) avant d'entrer en conception détaillée."
     }
   ]
 };
