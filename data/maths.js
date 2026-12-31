@@ -147,10 +147,80 @@ window.AGREG_DATA.maths = {
           "html": "\n                      <p>Une équation différentielle décrit comment un système (température d'une pièce, vitesse d'un moteur) évolue dans le temps quand on lui donne une consigne brusque (un « échelon »). Voici comment distinguer les deux grands modèles sur un graphique :</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 165\" width=\"440\" height=\"158\" xmlns=\"http://www.w3.org/2000/svg\">\n    <!-- Gauche : 1er ordre -->\n    <rect x=\"6\" y=\"8\" width=\"216\" height=\"148\" rx=\"8\" fill=\"rgba(22,163,74,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"114\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">1er Ordre : JAMAIS de dépassement</text>\n    <line x1=\"28\" y1=\"132\" x2=\"206\" y2=\"132\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"132\" x2=\"28\" y2=\"40\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"28\" y1=\"58\" x2=\"204\" y2=\"58\" stroke=\"#16a34a\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n    <!-- Tangente en 0 -->\n    <line x1=\"28\" y1=\"132\" x2=\"72\" y2=\"58\" stroke=\"#f59e0b\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n    <line x1=\"72\" y1=\"58\" x2=\"72\" y2=\"132\" stroke=\"#f59e0b\" stroke-width=\"1\" stroke-dasharray=\"2,2\"/>\n    <text x=\"72\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#d97706\">τ</text>\n    <text x=\"155\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">3τ (95%)</text>\n    <path d=\"M 28 132 Q 55 64 202 59\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n    <text x=\"122\" y=\"52\" font-size=\"10\" fill=\"#16a34a\">Consigne</text>\n\n    <!-- Droite : 2nd ordre -->\n    <rect x=\"236\" y=\"8\" width=\"218\" height=\"148\" rx=\"8\" fill=\"rgba(220,38,38,0.04)\" stroke=\"#cbd5e1\"/>\n    <text x=\"345\" y=\"25\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">2nd Ordre : Dépassement (si ξ &lt; 1)</text>\n    <line x1=\"258\" y1=\"132\" x2=\"438\" y2=\"132\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"258\" y1=\"132\" x2=\"258\" y2=\"40\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n    <line x1=\"258\" y1=\"74\" x2=\"436\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"1.3\" stroke-dasharray=\"4,3\"/>\n    <!-- Courbe 2nd ordre avec tangente horizontale en 0 et overshoot -->\n    <path d=\"M 258 132 C 282 132, 294 42, 318 48 C 340 54, 348 86, 372 80 C 392 75, 410 73, 434 74\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.8\"/>\n    <line x1=\"316\" y1=\"48\" x2=\"316\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n    <text x=\"322\" y=\"45\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Dépassement D%</text>\n    <text x=\"298\" y=\"146\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#475569\">Départ à plat (tangente = 0)</text>\n  </svg>\n  <div class=\"svg-caption\">Un seul coup d'œil suffit à identifier l'ordre : départ incliné sans bosse = 1er ordre ; départ plat + bosse = 2nd ordre.</div>\n</div>\n\n                      <table class=\"data-table\">\n                        <thead><tr><th>Propriété</th><th>1er ordre</th><th>2nd ordre</th></tr></thead>\n                        <tbody>\n                          <tr><td><strong>Départ en $t = 0$</strong></td><td>Pente non nulle (coupe la consigne en $t = \\tau$)</td><td>Pente horizontale ($s'(0) = 0$)</td></tr>\n                          <tr><td><strong>Dépassement</strong></td><td><strong>Impossible</strong></td><td><strong>Oui si $\\xi < 1$</strong></td></tr>\n                          <tr><td><strong>Temps de réponse $t_{5\\%}$</strong></td><td>$t_{5\\%} = 3\\tau$</td><td>Minimal autour de $\\xi \\approx 0{,}7$</td></tr>\n                          <tr><td><strong>En Laplace (CI nulles)</strong></td><td>$H(p) = \\dfrac{K}{1 + \\tau p}$</td><td>$H(p) = \\dfrac{K}{1 + \\frac{2\\xi}{\\omega_0}p + \\frac{1}{\\omega_0^2}p^2}$</td></tr>\n                        </tbody>\n                      </table>\n                      <p><em>Teste le <strong>Labo 3 interactif</strong> pour faire bouger $\\tau$, $\\xi$ et $\\omega_0$ et voir la courbe réagir en direct !</em></p>\n                    "
         }
       ],
+        {
+          "heading": "3. Systèmes linéaires & Matrices de passage (PFS / Cinématique)",
+          "html": `
+            <p>Un système de 2 ou 3 équations issu d'un PFS s'écrit sous forme matricielle $A \\cdot X = B$. En 2D, pour une rotation d'angle $\\theta$ autour de $\\vec{z}_0$, la <strong>matrice de passage</strong> relie directement les coordonnées :</p>
+            $$\\begin{pmatrix} x_0 \\\\ y_0 \\end{pmatrix} = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ y_1 \\end{pmatrix}$$
+            <p><em>Propriété utile :</em> une matrice de rotation est <strong>orthogonale</strong>, son inverse est simplement sa transposée ($R^{-1} = R^T$, soit remplacer $\\theta$ par $-\\theta$).</p>
+          `
+        },
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Additionner $R$ et $X$ directement :</strong> $|\\underline{Z}| = \\sqrt{R^2 + X^2}$ (Pythagore), JAMAIS $R + X$ !</li>\n                <li><strong>Oublier de justifier le choix entre les 2 racines d'un 2nd degré :</strong> le jury attend l'argument physique (ex. plus petite résistance $\\implies$ meilleur rendement).</li>\n                <li><strong>Répondre « 1er ordre » devant une courbe qui a un petit dépassement :</strong> la moindre bosse au-dessus de la consigne impose un <strong>2nd ordre</strong> (Q27 E1 2026).</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé (Q26 E1 2026 — Résistance rotorique MAS) :</strong> L'équation du couple de démarrage donne $R^2 - 10{,}07\\,R + 5{,}29 = 0$. Déterminer la valeur numérique retenue pour $R$.</p>\n              <p><strong>1. Identification :</strong> $a = 1$, $b = -10{,}07$, $c = 5{,}29$.</p>\n              <p><strong>2. Discriminant :</strong> $\\Delta = (-10{,}07)^2 - 4(1)(5{,}29) = 101{,}40 - 21{,}16 = 80{,}24 \\implies \\sqrt{\\Delta} \\approx 8{,}958$.</p>\n              <p><strong>3. Racines :</strong> $R_1 = \\dfrac{10{,}07 - 8{,}958}{2} \\approx \\mathbf{0{,}56\\,\\Omega}$ et $R_2 = \\dfrac{10{,}07 + 8{,}958}{2} \\approx 9{,}51\\,\\Omega$.</p>\n              <p><strong>4. Conclusion :</strong> On retient la plus petite valeur $\\mathbf{R = 0{,}56\\,\\Omega}$ pour limiter les pertes par effet Joule et maximiser le rendement de la machine.</p>\n            "
     }
   ],
+    {
+      "id": "maths_f7",
+      "shortTitle": "F7. Incertitudes & Statistiques",
+      "title": "Fiche 7 — Statistiques de mesure, Incertitudes (Type A / Type B) & Chiffres significatifs",
+      "criticite": "Fréquent",
+      "readTime": "12 min",
+      "annales": "E1 2023–2026 (Protocoles expérimentaux, exploitation de mesures & 3 Écarts)",
+      "essentials": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Moyenne expérimentale ($n$ mesures) :</strong> $\\bar{x} = \\dfrac{1}{n}\\displaystyle\\sum_{i=1}^{n} x_i$ (estime la vraie valeur).</li>
+          <li><strong>Écart-type expérimental $s$ :</strong> mesure la dispersion (fidélité) : $s = \\sqrt{\\dfrac{1}{n-1}\\displaystyle\\sum_{i=1}^{n} (x_i - \\bar{x})^2}$.</li>
+          <li><strong>Incertitude-type de Type A (répétabilité sur $n$ mesures) :</strong>
+            $$\\mathbf{u_A = \\frac{s}{\\sqrt{n}}}$$
+          </li>
+          <li><strong>Incertitude-type de Type B (constructeur / lecture seule) :</strong> pour une tolérance $\\pm \\Delta$ (loi uniforme),
+            $$\\mathbf{u_B = \\frac{\\Delta}{\\sqrt{3}}} \\qquad (\\text{ou } u_B = \\frac{\\text{graduation}}{\\sqrt{12}} \\text{ pour une lecture analogique})$$
+          </li>
+          <li><strong>Incertitude composée & élargie (niveau de confiance 95 %) :</strong>
+            $$u_c = \\sqrt{u_A^2 + u_B^2} \\qquad\\text{et}\\qquad \\mathbf{U = k\\cdot u_c} \\quad (k = 2 \\text{ à } 95\\,\\%)$$
+            Écriture finale obligatoire : $\\mathbf{X = \\bar{x} \\pm U\\text{ [unité]}}$ (arrondir $U$ à 1 ou 2 chiffres significatifs, et aligner $\\bar{x}$ sur la même décimale !).
+          </li>
+        </ul>
+      `,
+      "sections": [
+        {
+          "heading": "1. Type A vs Type B : d'où viennent les erreurs de mesure ?",
+          "html": `
+            <p>Dans un protocole expérimental (lien direct avec la <strong>Fiche 4 Pédagogie</strong>), une mesure brute sans incertitude n'a aucune valeur scientifique : elle ne permet pas de savoir si un écart de $3\\,\\%$ avec le cahier des charges est réel ou dû au capteur.</p>
+            <table class="data-table">
+              <thead><tr><th>Source</th><th>Méthode d'évaluation</th><th>Formule clé</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Type A (Aléatoire)</strong></td><td>Répéter $n$ fois la mesure dans les mêmes conditions</td><td>$u_A = s / \\sqrt{n}$</td></tr>
+                <tr><td><strong>Type B (Constructeur)</strong></td><td>Lire la fiche technique du capteur (classe, précision $\\pm\\Delta$)</td><td>$u_B = \\Delta / \\sqrt{3}$</td></tr>
+                <tr><td><strong>Incertitude élargie</strong></td><td>Combiner les sources indépendantes (Pythagore) puis $\\times k$</td><td>$U = 2\\sqrt{u_A^2 + u_B^2}$</td></tr>
+              </tbody>
+            </table>
+          `
+        },
+        {
+          "heading": "2. Propagation des incertitudes (produits / quotients)",
+          "html": `
+            <p>Si on calcule une grandeur indirecte comme une puissance $P = U \\cdot I$ ou un rendement $\\eta = P_u / P_a$, les <strong>incertitudes relatives</strong> s'additionnent quadratiquement :</p>
+            $$\\frac{u(P)}{P} = \\sqrt{\\left(\\frac{u(U)}{U}\\right)^2 + \\left(\\frac{u(I)}{I}\\right)^2}$$
+            <p><em>Règle pratique :</em> si une grandeur est élevée à la puissance $p$ (ex. $V^2$ dans les pertes de charge), son incertitude relative est multipliée par $|p|$ (ex. $2 \\times u(V)/V$).</p>
+          `
+        }
+      ],
+      "traps": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Oublier le facteur $\\sqrt{n}$ dans $u_A = s / \\sqrt{n}$ :</strong> $s$ est la dispersion d'une mesure isolée ; la moyenne de $n$ mesures est $\\sqrt{n}$ fois plus précise !</li>
+          <li><strong>Écrire $12{,}3456 \\pm 0{,}2\\text{ A}$ :</strong> incohérent ! On aligne toujours la dernière décimale de la mesure sur celle de l'incertitude : $\\mathbf{12{,}3 \\pm 0{,}2\\text{ A}}$.</li>
+          <li><strong>Additionner $u_A + u_B$ linéairement :</strong> pour des sources indépendantes, on somme toujours en <strong>quadratique</strong> ($\\sqrt{u_A^2 + u_B^2}$).</li>
+        </ul>
+      `,
+      "workedExample": `
+        <p><strong>Énoncé (exploitation TP — Mesure de courant moteur) :</strong> 4 mesures répétées donnent $\\bar{I} = 27{,}20\\text{ A}$ avec un écart-type $s = 0{,}30\\text{ A}$. La pince ampèremétrique annonce une précision constructeur $\\Delta = \\pm 0{,}40\\text{ A}$. Exprimer le résultat avec son incertitude élargie à $95\\,\\%$ ($k = 2$).</p>
+        <p><strong>1. Incertitudes-types :</strong> $u_A = \\dfrac{0{,}30}{\\sqrt{4}} = 0{,}15\\text{ A}$ et $u_B = \\dfrac{0{,}40}{\\sqrt{3}} \\approx 0{,}231\\text{ A}$.</p>
+        <p><strong>2. Incertitude composée :</strong> $u_c = \\sqrt{0{,}15^2 + 0{,}231^2} \\approx 0{,}275\\text{ A}$.</p>
+        <p><strong>3. Incertitude élargie ($k = 2$) :</strong> $U = 2 \\times 0{,}275 = 0{,}55\\text{ A} \\approx \\mathbf{0{,}6\\text{ A}}$.</p>
+        <p><strong>4. Écriture normalisée :</strong> $\\mathbf{I = 27{,}2 \\pm 0{,}6\\text{ A}}$ (intervalle $[26{,}6\\text{ A} ; 27{,}8\\text{ A}]$).</p>
+      `
+    },
   "flashcards": [
     {
       "id": "maths_fc1",
@@ -363,6 +433,34 @@ window.AGREG_DATA.maths = {
       "back": "La présence d'un <strong>dépassement</strong> (bosse au-dessus de la consigne, $\\xi < 1$) ou d'une <strong>tangente horizontale</strong> au départ."
     }
   ],
+    {
+      "id": "maths_fc31",
+      "lessonId": "maths_f7",
+      "tag": "F7 • Incertitudes",
+      "front": "Donner les formules des incertitudes-types de <strong>Type A</strong> ($n$ mesures, écart-type $s$) et de <strong>Type B</strong> (tolérance constructeur $\\pm\\Delta$).",
+      "back": "• Type A : $u_A = \\dfrac{s}{\\sqrt{n}}$<br>• Type B : $u_B = \\dfrac{\\Delta}{\\sqrt{3}}$."
+    },
+    {
+      "id": "maths_fc32",
+      "lessonId": "maths_f7",
+      "tag": "F7 • Incertitudes",
+      "front": "Comment calcule-t-on l'incertitude élargie $U$ à $95\\,\\%$ à partir de $u_A$ et $u_B$ ?",
+      "back": "$$U = 2 \\cdot \\sqrt{u_A^2 + u_B^2}$$ (facteur d'élargissement $k = 2$ pour $95\\,\\%$ de confiance)."
+    },
+    {
+      "id": "maths_fc33",
+      "lessonId": "maths_f7",
+      "tag": "F7 • Écriture",
+      "front": "Comment écrire correctement un résultat mesuré à $14{,}287\\text{ V}$ avec une incertitude élargie $U = 0{,}16\\text{ V}$ ?",
+      "back": "On arrondit $U$ à $0{,}2\\text{ V}$ (ou $0{,}16\\text{ V}$) et on aligne la mesure sur la même décimale : $\\mathbf{14{,}3 \\pm 0{,}2\\text{ V}}$ (ou $14{,}29 \\pm 0{,}16\\text{ V}$)."
+    },
+    {
+      "id": "maths_fc34",
+      "lessonId": "maths_f7",
+      "tag": "F7 • Propagation",
+      "front": "Pour un produit $P = U\\cdot I$, comment relier l'incertitude relative $u(P)/P$ à celles de $U$ et $I$ ?",
+      "back": "$$\\frac{u(P)}{P} = \\sqrt{\\left(\\frac{u(U)}{U}\\right)^2 + \\left(\\frac{u(I)}{I}\\right)^2}$$"
+    },
   "qcm": [
     {
       "lessonId": "maths_f1",
@@ -795,6 +893,42 @@ window.AGREG_DATA.maths = {
       ],
       "answer": 0,
       "explanation": "$1 - e^{-1} \\approx 0{,}632 = 63\\,\\%$ (et $95\\,\\%$ à $t = 3\\tau$)."
+    },
+    {
+      "lessonId": "maths_f7",
+      "question": "On répète $n = 9$ mesures identiques dont l'écart-type vaut $s = 0{,}6\\text{ A}$. Que vaut l'incertitude-type de Type A ($u_A = s/\\sqrt{n}$) ?",
+      "choices": [
+        "$0{,}2\\text{ A}$",
+        "$0{,}6\\text{ A}$",
+        "$0{,}067\\text{ A}$",
+        "$1{,}8\\text{ A}$"
+      ],
+      "answer": 0,
+      "explanation": "$u_A = s / \\sqrt{n} = 0{,}6 / \\sqrt{9} = 0{,}6 / 3 = 0{,}2\\text{ A}$."
+    },
+    {
+      "lessonId": "maths_f7",
+      "question": "Un capteur annonce une précision constructeur $\\pm 0{,}3\\text{ bar}$. Quelle est l'incertitude-type de Type B ($u_B = \\Delta/\\sqrt{3}$, avec $\\sqrt{3}\\approx 1{,}73$) ?",
+      "choices": [
+        "$\\approx 0{,}17\\text{ bar}$",
+        "$0{,}30\\text{ bar}$",
+        "$0{,}10\\text{ bar}$",
+        "$0{,}52\\text{ bar}$"
+      ],
+      "answer": 0,
+      "explanation": "$u_B = 0{,}3 / \\sqrt{3} \\approx 0{,}173\\text{ bar}$."
+    },
+    {
+      "lessonId": "maths_f7",
+      "question": "Quelle est l'écriture scientifique correcte d'une vitesse mesurée à $19{,}864\\text{ tr/min}$ avec une incertitude élargie $U = 0{,}3\\text{ tr/min}$ ?",
+      "choices": [
+        "$19{,}9 \\pm 0{,}3\\text{ tr/min}$",
+        "$19{,}864 \\pm 0{,}3\\text{ tr/min}$",
+        "$20 \\pm 0{,}3\\text{ tr/min}$",
+        "$19{,}86 \\pm 0{,}3\\text{ tr/min}$"
+      ],
+      "answer": 0,
+      "explanation": "La dernière décimale de la mesure doit toujours correspondre à celle de l'incertitude (ici le dixième)."
     }
   ]
 };
