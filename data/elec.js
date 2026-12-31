@@ -1,12 +1,12 @@
 window.AGREG_DATA.elec = {
   "id": "elec",
   "shortTitle": "3. Électricité",
-  "title": "Électricité & Électrotechnique (Triphasé, MAS & Motorisation)",
+  "title": "Électricité & Électrotechnique (Triphasé, MAS, MCC & Motorisation)",
   "icon": "⚡",
   "criticite": "Fréquent",
   "epreuve": "Épreuve 1 (4/5)",
   "ready": true,
-  "description": "Un fort levier de différenciation en Épreuve 1 (très peu de candidats maîtrisent cette partie selon le jury) : alternatif sinusoïdal, triphasé étoile/triangle, Machine Asynchrone (glissement, modèle équivalent R/g), variateurs et services S1/S6.",
+  "description": "Un fort levier de différenciation en Épreuve 1 (très peu de candidats maîtrisent cette partie selon le jury) : alternatif sinusoïdal, triphasé étoile/triangle & cos φ, Machine Asynchrone (glissement, modèle R/g), variateurs, services S1/S6, MCC & électronique de puissance.",
   "lessons": [
     {
       "id": "elec_f1",
@@ -31,12 +31,12 @@ window.AGREG_DATA.elec = {
     },
     {
       "id": "elec_f2",
-      "shortTitle": "F2. Triphasé (Étoile / Triangle)",
-      "title": "Fiche 2 — Systèmes triphasés équilibrés : couplage Étoile / Triangle & plaque moteur",
+      "shortTitle": "F2. Triphasé, cos φ & Neutre",
+      "title": "Fiche 2 — Systèmes triphasés (Étoile / Triangle), Relèvement cos φ & Régimes de neutre",
       "criticite": "Indispensable",
-      "readTime": "13 min",
+      "readTime": "15 min",
       "annales": "E1 2026 (Q18–Q20 LuneXplorer), E1 2025 (DT8/DT10), E1 2022",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Deux tensions sur un réseau triphasé 230/400 V :</strong>\n                  <ul>\n                    <li><strong>Tension simple $V$</strong> (entre 1 Phase et le Neutre) $= \\mathbf{230\\text{ V}}$.</li>\n                    <li><strong>Tension composée $U$</strong> (entre 2 Phases) $= \\mathbf{400\\text{ V}} = \\sqrt{3}\\cdot V$ (car $230 \\times \\sqrt{3} \\approx 400$).</li>\n                  </ul>\n                </li>\n                <li><strong>Couplage Étoile ($Y$) :</strong> chaque bobine reçoit $V = U/\\sqrt{3} = 230\\text{ V}$, et le courant bobine $J = I$ (courant de ligne).</li>\n                <li><strong>Couplage Triangle ($\\Delta$) :</strong> chaque bobine reçoit $U = 400\\text{ V}$, et le courant bobine $J = I/\\sqrt{3}$.</li>\n                <li><strong>Puissances en triphasé (valable en Étoile ET en Triangle !) :</strong>\n                  $$P = \\sqrt{3}\\,U\\,I\\,\\cos\\varphi \\quad|\\quad Q = \\sqrt{3}\\,U\\,I\\,\\sin\\varphi \\quad|\\quad S = \\sqrt{3}\\,U\\,I$$\n                </li>\n              </ul>\n            ",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Deux tensions sur un réseau triphasé 230/400 V :</strong>\n                  <ul>\n                    <li><strong>Tension simple $V$</strong> (entre 1 Phase et le Neutre) $= \\mathbf{230\\text{ V}}$.</li>\n                    <li><strong>Tension composée $U$</strong> (entre 2 Phases) $= \\mathbf{400\\text{ V}} = \\sqrt{3}\\cdot V$ (car $230 \\times \\sqrt{3} \\approx 400$).</li>\n                  </ul>\n                </li>\n                <li><strong>Couplage Étoile ($Y$) :</strong> chaque bobine reçoit $V = U/\\sqrt{3} = 230\\text{ V}$, et le courant bobine $J = I$ (courant de ligne).</li>\n                <li><strong>Couplage Triangle ($\\Delta$) :</strong> chaque bobine reçoit $U = 400\\text{ V}$, et le courant bobine $J = I/\\sqrt{3}$.</li>\n                <li><strong>Puissances en triphasé (valable en Étoile ET en Triangle !) :</strong>\n                  $$P = \\sqrt{3}\\,U\\,I\\,\\cos\\varphi \\quad|\\quad Q = \\sqrt{3}\\,U\\,I\\,\\sin\\varphi \\quad|\\quad S = \\sqrt{3}\\,U\\,I$$\n                </li>\n                <li><strong>Relèvement du facteur de puissance ($\cos\varphi_1 \to \cos\varphi_2$) :</strong> batterie de condensateurs fournissant $Q_c = P\\cdot(\\tan\\varphi_1 - \\tan\\varphi_2)$ (capacité par condensateur en Triangle : $C_\\Delta = \\dfrac{Q_c}{3\\,\\omega\\,U^2}$).</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Étoile ou Triangle : comment choisir le bon couplage sans jamais se tromper ?",
@@ -45,6 +45,22 @@ window.AGREG_DATA.elec = {
         {
           "heading": "2. Retenir les formules de puissance triphasée en 1 coup d'œil",
           "html": "\n                      <p>En triphasé équilibré, la puissance totale vaut <strong>3 fois la puissance d'une seule phase</strong> : $P = 3\\cdot V\\cdot J\\cdot\\cos\\varphi$.</p>\n                      <ul>\n                        <li>En Étoile : $V = U/\\sqrt{3}$ et $J = I \\implies P = 3\\cdot\\frac{U}{\\sqrt{3}}\\cdot I\\cos\\varphi = \\mathbf{\\sqrt{3}\\,U\\,I\\cos\\varphi}$.</li>\n                        <li>En Triangle : $V_{\\text{bob}} = U$ et $J = I/\\sqrt{3} \\implies P = 3\\cdot U\\cdot\\frac{I}{\\sqrt{3}}\\cos\\varphi = \\mathbf{\\sqrt{3}\\,U\\,I\\cos\\varphi}$.</li>\n                      </ul>\n                      <p><em>Magique :</em> que le moteur soit couplé en Étoile ou en Triangle, la formule vue depuis le réseau est <strong>toujours $P = \\sqrt{3}\\,U\\,I\\cos\\varphi$</strong> !</p>\n                    "
+        },
+        {
+          "heading": "3. Relèvement du cos φ & Régimes de neutre (TT, TN, IT)",
+          "html": `
+            <p><strong>Relèvement du facteur de puissance :</strong> un $\\cos\\varphi$ trop faible ($< 0{,}93$) entraîne des pénalités Enedis et surdimensionne les câbles. On branche en parallèle une <strong>batterie de condensateurs</strong> (qui fournit du réactif négatif $-Q_c$) :</p>
+            $$Q_c = P\\cdot(\\tan\\varphi_1 - \\tan\\varphi_2) \\qquad\\implies\\qquad C_\\Delta = \\frac{Q_c}{3\\,\\omega\\,U^2} \\quad (\\text{3 fois plus petite qu'en Étoile !})$$
+            <p><strong>Les 3 régimes de neutre (Schémas de Liaison à la Terre — sécurité électrique) :</strong></p>
+            <table class="data-table">
+              <thead><tr><th>Schéma</th><th>Neutre transfo / Masses</th><th>Comportement au 1er défaut d'isolement</th></tr></thead>
+              <tbody>
+                <tr><td><strong>TT</strong> (Domestique / Public)</td><td>Neutre à la <strong>T</strong>erre / Masses à la <strong>T</strong>erre</td><td>Coupure immédiate par <strong>DDR</strong> (différentiel 30 mA).</td></tr>
+                <tr><td><strong>TN</strong> (Industrie / Tertiaire)</td><td>Neutre à la <strong>T</strong>erre / Masses au <strong>N</strong>eutre</td><td>Défaut = court-circuit phase-neutre $\\to$ coupure par <strong>disjoncteur</strong>.</td></tr>
+                <tr><td><strong>IT</strong> (Hôpital / Site critique)</td><td>Neutre <strong>I</strong>solé / Masses à la <strong>T</strong>erre</td><td><strong>Pas de coupure au 1er défaut</strong> (continuité de service + alarme CPI) ; coupure obligatoire au 2e défaut.</td></tr>
+              </tbody>
+            </table>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Confondre $U$ (400 V) et $V$ (230 V) :</strong> dans $P = \\sqrt{3}\\,U\\,I\\cos\\varphi$, $U$ est la tension <em>entre phases</em> ($400\\text{ V}$), tandis que dans le schéma équivalent d'une phase (Q20–Q21 E1 2026), on utilise $V = 230\\text{ V}$ !</li>\n                <li><strong>Oublier le facteur $3$</strong> quand on passe d'une phase au moteur complet (ex. puissance transmise au rotor $P_{tr} = \\mathbf{3}\\cdot\\frac{R}{g}\\cdot I^2$).</li>\n                <li><strong>Inverser les couplages :</strong> un moteur 230/400 V branché en Triangle sur un réseau 400 V reçoit $400\\text{ V}$ sur des bobines de $230\\text{ V}$ $\\implies$ il grille !</li>\n              </ul>\n            ",
@@ -112,6 +128,90 @@ window.AGREG_DATA.elec = {
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Mal lire la courbe S6 :</strong> si tu calcules S6-46 %, c'est entre S6-40 % et S6-50 %. Par sécurité (approche conservatrice d'ingénieur), on prend la courbe la plus défavorable (S6-50 % = $130\\,\\%$) ou on interpole proprement ($135\\,\\%$).</li>\n                <li><strong>Oublier la conversion minutes $\\leftrightarrow$ secondes</strong> dans $x\\% = t_{\\text{charge}} / t_{\\text{cycle}}$ (420 s / 900 s = 46,7 %, et non 420 / 15 !).</li>\n                <li><strong>Confondre réduction de vitesse et réduction linéaire de puissance :</strong> sur un ventilateur ou un agitateur, $-20\\,\\%$ de vitesse fait baisser la puissance mécanique de près de $50\\,\\%$ ($0{,}8^3 = 0{,}512$ !).</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé (Q15 E1 2026 — Moteur 13,5 kW en scénario 2g) :</strong> La mission dure $420\\text{ s}$ pour un temps de cycle total de $15\\text{ min}$. Le besoin moteur calculé vaut $17{,}1\\text{ kW}$. Sachant qu'en S6-50 % le moteur admet $130\\,\\%$ de sa puissance nominale ($13{,}5\\text{ kW}$), valider le choix du moteur.</p>\n              <p><strong>1. Conversion dans la même unité :</strong> $t_{\\text{charge}} = 420\\text{ s}$ et $t_{\\text{cycle}} = 15 \\times 60 = 900\\text{ s}$.</p>\n              <p><strong>2. Facteur de marche S6-$x\\%$ :</strong> $x\\% = \\dfrac{420}{900}\\times 100 \\approx \\mathbf{46{,}7\\,\\%}$ (soit un service S6-46 %).</p>\n              <p><strong>3. Puissance admissible (en prenant la courbe sécuritaire S6-50 % $\\to 130\\,\\%$) :</strong>\n              $$P_{\\text{adm}} = 1{,}30 \\times 13{,}5 = \\mathbf{17{,}55\\text{ kW}}$$</p>\n              <p><strong>4. Conclusion :</strong> $P_{\\text{adm}} = 17{,}55\\text{ kW} > 17{,}10\\text{ kW}$ : après prise en compte du service intermittent S6, le moteur de $13{,}5\\text{ kW}$ convient parfaitement !</p>\n            "
+    },
+    {
+      "id": "elec_f6",
+      "shortTitle": "F6. MCC & Électronique de puissance",
+      "title": "Fiche 6 — Machine à Courant Continu (MCC), Hacheur 4 quadrants & Onduleur MLI",
+      "criticite": "Fréquent",
+      "readTime": "13 min",
+      "annales": "E1 2022–2024 (Vérins électriques, asservissements de position/vitesse, variateurs)",
+      "essentials": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Les 4 équations fondamentales de la MCC (à aimants permanents, constante $k$ en $\\text{V}\\cdot\\text{s/rad}$ ou $\\text{N}\\cdot\\text{m/A}$) :</strong>
+            $$\\mathbf{E = k\\cdot\\Omega} \\quad|\\quad \\mathbf{C_{em} = k\\cdot I} \\quad|\\quad \\mathbf{U = E + R\\cdot I + L\\frac{dI}{dt}} \\quad|\\quad \\mathbf{J\\frac{d\\Omega}{dt} = C_{em} - C_r}$$
+            (En régime permanent : $L\\frac{dI}{dt} = 0 \\implies U = k\\Omega + R I$.)
+          </li>
+          <li><strong>Hacheur (Convertisseur DC $\\to$ DC variable) :</strong> découpe une tension continue $U_0$ à haute fréquence avec un <strong>rapport cyclique $\\alpha \\in [0, 1]$</strong> :
+            <ul>
+              <li>Hacheur série (1 quadrant) : $\\mathbf{U_{\\text{moy}} = \\alpha \\cdot U_0}$.</li>
+              <li>Hacheur en pont en H (4 quadrants, réversible) : $\\mathbf{U_{\\text{moy}} = (2\\alpha - 1)\\cdot U_0}$ (permet les 2 sens de rotation ET le freinage par récupération !).</li>
+            </ul>
+          </li>
+          <li><strong>Onduleur MLI (Convertisseur DC $\\to$ AC triphasé) :</strong> cœur du variateur de vitesse de la MAS ; crée 3 tensions sinusoïdales équivalentes de fréquence $f$ et d'amplitude $U$ réglables par Modulation de Largeur d'Impulsion.</li>
+        </ul>
+      `,
+      "sections": [
+        {
+          "heading": "1. Modèle électromécanique de la MCC & Pont en H (Hacheur 4Q)",
+          "html": `
+            <p>La Machine à Courant Continu est l'actionneur roi des sujets d'asservissement (position de volet, robot, vérin) car sa vitesse est directement proportionnelle à la tension $U$ et son couple directement proportionnel au courant $I$ :</p>
+            <div class="svg-figure">
+              <svg viewBox="0 0 460 155" width="440" height="148" xmlns="http://www.w3.org/2000/svg">
+                <!-- Gauche : Modèle MCC -->
+                <rect x="6" y="8" width="218" height="138" rx="8" fill="rgba(37,99,235,0.04)" stroke="#cbd5e1"/>
+                <text x="115" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Modèle MCC (Induit)</text>
+                <line x1="34" y1="54" x2="72" y2="54" stroke="#0f172a" stroke-width="2"/>
+                <rect x="72" y="45" width="38" height="18" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+                <text x="91" y="58" text-anchor="middle" font-size="10" font-weight="bold" fill="#b45309">R</text>
+                <line x1="110" y1="54" x2="146" y2="54" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="146" cy="84" r="18" fill="rgba(22,163,74,0.14)" stroke="#16a34a" stroke-width="2.2"/>
+                <text x="146" y="88" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">E = kΩ</text>
+                <line x1="146" y1="54" x2="146" y2="66" stroke="#0f172a" stroke-width="2"/>
+                <line x1="146" y1="102" x2="146" y2="116" stroke="#0f172a" stroke-width="2"/>
+                <line x1="34" y1="116" x2="146" y2="116" stroke="#0f172a" stroke-width="2"/>
+                <text x="24" y="88" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2563eb">U</text>
+                <text x="54" y="46" font-size="10.5" font-weight="bold" fill="#dc2626">I →</text>
+                <text x="115" y="136" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">U = k·Ω + R·I   •   C_em = k·I</text>
+
+                <!-- Droite : Hacheur / Onduleur -->
+                <rect x="234" y="8" width="220" height="138" rx="8" fill="rgba(245,158,11,0.05)" stroke="#cbd5e1"/>
+                <text x="344" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">Convertisseurs statiques (MLI)</text>
+                <text x="246" y="48" font-size="10" font-weight="bold" fill="#2563eb">• Hacheur (DC → DC) :</text>
+                <text x="254" y="64" font-size="9.5" fill="#334155">1Q : U_moy = α · U₀</text>
+                <text x="254" y="79" font-size="9.5" fill="#334155">4Q (Pont H) : U_moy = (2α − 1)·U₀</text>
+                <line x1="246" y1="90" x2="442" y2="90" stroke="#cbd5e1"/>
+                <text x="246" y="108" font-size="10" font-weight="bold" fill="#16a34a">• Onduleur MLI (DC → AC) :</text>
+                <text x="254" y="124" font-size="9.5" fill="#334155">Pilote la MAS (f et U variables)</text>
+                <text x="254" y="139" font-size="9.2" fill="#64748b">Rendement très élevé (&gt; 95 %)</text>
+              </svg>
+              <div class="svg-caption">La constante électromécanique k est IDENTIQUE dans E = k·Ω et C = k·I (car en SI, P_em = E·I = C·Ω) !</div>
+            </div>
+          `
+        },
+        {
+          "heading": "2. Les 4 quadrants de fonctionnement d'une machine électrique",
+          "html": `
+            <ul>
+              <li><strong>Quadrants 1 &amp; 3 (Moteur, $C \\cdot \\Omega > 0$) :</strong> la machine reçoit de l'énergie électrique et entraîne la charge (sens avant ou sens arrière).</li>
+              <li><strong>Quadrants 2 &amp; 4 (Génératrice / Freinage, $C \\cdot \\Omega < 0$) :</strong> la charge entraîne la machine (ex. descente d'un ascenseur ou ralentissement d'une centrifugeuse) $\\implies$ énergie mécanique renvoyée vers la batterie ou dissipée dans une résistance de freinage.</li>
+            </ul>
+          `
+        }
+      ],
+      "traps": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Oublier que $k_e = k_t = k$ en unités SI :</strong> si l'énoncé donne la constante de couple $k_t = 0{,}25\\text{ N}\\cdot\\text{m/A}$, alors la constante de vitesse vaut exactement $k_e = 0{,}25\\text{ V}\\cdot\\text{s/rad}$ (attention si $k_e$ est donné en $\\text{V/(1000 tr/min)}$, convertir en $\\text{rad/s}$ !).</li>
+          <li><strong>Calculer le courant de démarrage ($\\Omega = 0$) avec $E \\neq 0$ :</strong> à l'arrêt ($\\Omega = 0$), $E = 0$, donc le courant de démarrage vaut $I_d = U / R$ (très élevé !).</li>
+          <li><strong>Confondre redresseur (AC $\\to$ DC), hacheur (DC $\\to$ DC) et onduleur (DC $\\to$ AC).</strong></li>
+        </ul>
+      `,
+      "workedExample": `
+        <p><strong>Énoncé (MCC pilotée par hacheur 4Q) :</strong> Une MCC ($R = 0{,}8\\,\\Omega$, $k = 0{,}20\\text{ N}\\cdot\\text{m/A}$) est alimentée par un hacheur pont en H sous $U_0 = 24\\text{ V}$ avec un rapport cyclique $\\alpha = 0{,}75$. En régime permanent, le couple résistant vaut $C_r = 0{,}50\\text{ N}\\cdot\\text{m}$ (pertes méca négligées). Calculer $U_{\\text{moy}}$, $I$ et $\\Omega$.</p>
+        <p><strong>1. Tension moyenne (pont en H) :</strong> $U_{\\text{moy}} = (2\\alpha - 1)\\cdot U_0 = (2\\times 0{,}75 - 1)\\times 24 = \\mathbf{12{,}0\\text{ V}}$.</p>
+        <p><strong>2. Courant en régime permanent :</strong> $C_{em} = C_r = k\\cdot I \\implies I = \\dfrac{0{,}50}{0{,}20} = \\mathbf{2{,}5\\text{ A}}$.</p>
+        <p><strong>3. Vitesse de rotation :</strong> $E = U_{\\text{moy}} - R\\cdot I = 12{,}0 - 0{,}8\\times 2{,}5 = 10{,}0\\text{ V} \\implies \\Omega = \\dfrac{E}{k} = \\dfrac{10{,}0}{0{,}20} = \\mathbf{50\\text{ rad/s}}$ (soit $477\\text{ tr/min}$).</p>
+      `
     }
   ],
   "flashcards": [
@@ -324,6 +424,41 @@ window.AGREG_DATA.elec = {
       "tag": "F5 • Variateur",
       "front": "Que se passe-t-il si un variateur pilote une MAS au-delà de sa fréquence nominale ($f > 50\\text{ Hz}$, tension plafonnée à $400\\text{ V}$) ?",
       "back": "Comme $V$ ne peut plus augmenter, $V/f$ diminue : le couple maximal <strong>diminue</strong> (zone de fonctionnement à puissance constante)."
+    },
+    {
+      "id": "elec_fc31",
+      "lessonId": "elec_f6",
+      "tag": "F6 • MCC",
+      "front": "Écrire les 3 équations de base d'une <strong>Machine à Courant Continu (MCC)</strong> en régime permanent ($E, C_{em}, U$).",
+      "back": "$$E = k\\cdot\\Omega \\qquad ; \\qquad C_{em} = k\\cdot I \\qquad ; \\qquad U = E + R\\cdot I$$ (avec la même constante $k$ en unités SI !)"
+    },
+    {
+      "id": "elec_fc32",
+      "lessonId": "elec_f6",
+      "tag": "F6 • Hacheur",
+      "front": "Donner la tension moyenne $U_{\\text{moy}}$ délivrée par un hacheur (tension bus $U_0$, rapport cyclique $\\alpha$) : (1) 1 quadrant ; (2) 4 quadrants (pont en H).",
+      "back": "(1) Hacheur 1Q : $U_{\\text{moy}} = \\alpha\\cdot U_0$.<br>(2) Hacheur 4Q (pont en H) : $\\mathbf{U_{\\text{moy}} = (2\\alpha - 1)\\cdot U_0}$."
+    },
+    {
+      "id": "elec_fc33",
+      "lessonId": "elec_f6",
+      "tag": "F6 • Convertisseurs",
+      "front": "Quel type de conversion réalisent : (1) un redresseur ? (2) un hacheur ? (3) un onduleur ?",
+      "back": "(1) Redresseur : AC $\\to$ DC.<br>(2) Hacheur : DC $\\to$ DC variable.<br>(3) Onduleur : DC $\\to$ AC (fréquence/tension variables)."
+    },
+    {
+      "id": "elec_fc34",
+      "lessonId": "elec_f2",
+      "tag": "F2 • cos φ",
+      "front": "Quelle puissance réactive $Q_c$ doit fournir une batterie de condensateurs pour relever le facteur de puissance d'une installation de $\\cos\\varphi_1$ à $\\cos\\varphi_2$ ?",
+      "back": "$$Q_c = P\\cdot(\\tan\\varphi_1 - \\tan\\varphi_2)$$"
+    },
+    {
+      "id": "elec_fc35",
+      "lessonId": "elec_f2",
+      "tag": "F2 • Neutre",
+      "front": "Quel régime de neutre (TT, TN ou IT) assure la <strong>continuité de service au 1er défaut d'isolement</strong> (hôpitaux, sites critiques) ?",
+      "back": "Le régime <strong>IT</strong> (Neutre isolé) : le 1er défaut ne coupe pas l'alimentation mais déclenche une alarme (CPI)."
     }
   ],
   "qcm": [
@@ -686,6 +821,54 @@ window.AGREG_DATA.elec = {
       ],
       "answer": 0,
       "explanation": "$n_s = 60f/p$ est proportionnelle à $f$, et garder $U/f$ constant maintient $C_{\\max}$ constant !"
+    },
+    {
+      "lessonId": "elec_f6",
+      "question": "Une MCC ($k = 0{,}25\\text{ N}\\cdot\\text{m/A}$) est parcourue par un courant d'induit $I = 4\\text{ A}$. Quel couple électromagnétique $C_{em}$ développe-t-elle ?",
+      "choices": [
+        "$1{,}0\\text{ N}\\cdot\\text{m}$",
+        "$16\\text{ N}\\cdot\\text{m}$",
+        "$0{,}0625\\text{ N}\\cdot\\text{m}$",
+        "$4{,}25\\text{ N}\\cdot\\text{m}$"
+      ],
+      "answer": 0,
+      "explanation": "$C_{em} = k\\cdot I = 0{,}25 \\times 4 = 1{,}0\\text{ N}\\cdot\\text{m}$."
+    },
+    {
+      "lessonId": "elec_f6",
+      "question": "Un hacheur 4 quadrants (pont en H) alimenté sous $U_0 = 48\\text{ V}$ est commandé avec un rapport cyclique $\\alpha = 0{,}5$. Quelle tension moyenne $U_{\\text{moy}}$ reçoit le moteur ?",
+      "choices": [
+        "$0\\text{ V}$ (arrêt)",
+        "$24\\text{ V}$",
+        "$48\\text{ V}$",
+        "$-24\\text{ V}$"
+      ],
+      "answer": 0,
+      "explanation": "En pont en H, $U_{\\text{moy}} = (2\\alpha - 1)\\cdot U_0 = (2\\times 0{,}5 - 1)\\times 48 = 0\\text{ V}$ !"
+    },
+    {
+      "lessonId": "elec_f6",
+      "question": "Quel convertisseur statique permet de piloter une Machine Asynchrone triphasée à fréquence et tension variables depuis un bus continu ?",
+      "choices": [
+        "Un <strong>onduleur MLI</strong> (DC $\\to$ AC)",
+        "Un hacheur série (DC $\\to$ DC)",
+        "Un redresseur à diodes (AC $\\to$ DC)",
+        "Un transformateur"
+      ],
+      "answer": 0,
+      "explanation": "L'onduleur MLI convertit la tension continue du bus en un système triphasé de fréquence $f$ et tension $U$ réglables."
+    },
+    {
+      "lessonId": "elec_f2",
+      "question": "Dans quel régime de neutre (SLT) la protection des personnes au 1er défaut d'isolement est-elle assurée par un <strong>disjoncteur différentiel (DDR)</strong> ?",
+      "choices": [
+        "Régime <strong>TT</strong>",
+        "Régime IT",
+        "Régime TN-C",
+        "Aucun"
+      ],
+      "answer": 0,
+      "explanation": "En régime TT (domestique/public), le courant de défaut passe par la terre et est détecté immédiatement par un DDR (30 mA)."
     }
   ]
 };
