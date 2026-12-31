@@ -6,7 +6,7 @@ window.AGREG_DATA.meca = {
   "criticite": "Indispensable",
   "epreuve": "Épreuve 1 (4/5) & Socle E2",
   "ready": true,
-  "description": "Le pilier de l'Épreuve 1 (souvent traité trop superficiellement selon le jury) : cinématique vectorielle, statique & torseurs, inerties & PFD, Théorème de l'Énergie Cinétique (TEC) et chaînes de puissance.",
+  "description": "Le pilier de l'Épreuve 1 (souvent traité trop superficiellement selon le jury) : cinématique vectorielle, statique, torseurs & hyperstatisme, inerties & PFD, Théorème de l'Énergie Cinétique (TEC), chaînes de puissance et frottement sec (Coulomb).",
   "lessons": [
     {
       "id": "meca_f1",
@@ -19,7 +19,7 @@ window.AGREG_DATA.meca = {
       "sections": [
         {
           "heading": "1. Visualiser la vitesse et les 2 accélérations d'un mouvement circulaire",
-          "html": "\n                      <p>Quand un objet tourne en rond au bout d'un bras de longueur $R$ (une nacelle de centrifugeuse, une pale d'agitateur), sa vitesse est toujours <strong>tangente au cercle</strong> ($V = R\\omega$). Mais attention à son accélération : elle possède <strong>deux morceaux</strong> qu'il ne faut jamais confondre :</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 195\" width=\"440\" height=\"186\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <marker id=\"mArrG\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#16a34a\"/></marker>\n      <marker id=\"mArrR\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#dc2626\"/></marker>\n      <marker id=\"mArrO\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#ea580c\"/></marker>\n      <marker id=\"mArrB\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#2563eb\"/></marker>\n    </defs>\n    <!-- Trajectoire circulaire -->\n    <circle cx=\"125\" cy=\"105\" r=\"76\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n    <circle cx=\"125\" cy=\"105\" r=\"4\" fill=\"#0f172a\"/>\n    <text x=\"112\" y=\"120\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">O</text>\n    <!-- Rayon OG à 25° -->\n    <!-- G = (125 + 76*cos25, 105 - 76*sin25) = (193.9, 72.9) -->\n    <line x1=\"125\" y1=\"105\" x2=\"194\" y2=\"73\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n    <text x=\"155\" y=\"102\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#2563eb\">R · x₁</text>\n    <circle cx=\"194\" cy=\"73\" r=\"5\" fill=\"#2563eb\"/>\n    <text x=\"204\" y=\"79\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">G</text>\n    <!-- Vitesse V (tangentielle selon y1 = (-sin25, -cos25) = (-0.42, -0.91)) -->\n    <line x1=\"194\" y1=\"73\" x2=\"167\" y2=\"16\" stroke=\"#16a34a\" stroke-width=\"3\" marker-end=\"url(#mArrG)\"/>\n    <text x=\"176\" y=\"25\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#16a34a\">V = R·θ̇·y₁</text>\n    <!-- Accélération normale (vers O : -x1) -->\n    <line x1=\"194\" y1=\"73\" x2=\"144\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3\" marker-end=\"url(#mArrR)\"/>\n    <text x=\"122\" y=\"75\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Γ_n = −R·θ̇²·x₁</text>\n    <!-- Accélération tangentielle -->\n    <line x1=\"194\" y1=\"73\" x2=\"180\" y2=\"43\" stroke=\"#ea580c\" stroke-width=\"2.5\" marker-end=\"url(#mArrO)\"/>\n    <text x=\"195\" y=\"48\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#ea580c\">Γ_t = R·θ̈·y₁</text>\n\n    <!-- Encart explicatif droite -->\n    <rect x=\"258\" y=\"16\" width=\"194\" height=\"162\" rx=\"8\" fill=\"rgba(37,99,235,0.05)\" stroke=\"#cbd5e1\"/>\n    <text x=\"355\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">2 composantes d'accélération</text>\n    <text x=\"268\" y=\"60\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">1. Normale (centripète) :</text>\n    <text x=\"268\" y=\"76\" font-size=\"10.5\" fill=\"#334155\">−R·θ̇²·x₁ (pointe vers le centre O)</text>\n    <text x=\"268\" y=\"91\" font-size=\"10\" fill=\"#64748b\">Existe même à vitesse constante !</text>\n    <text x=\"268\" y=\"116\" font-size=\"11\" font-weight=\"bold\" fill=\"#ea580c\">2. Tangentielle (latérale) :</text>\n    <text x=\"268\" y=\"132\" font-size=\"10.5\" fill=\"#334155\">+R·θ̈·y₁ (colinéaire à la vitesse)</text>\n    <text x=\"268\" y=\"147\" font-size=\"10\" fill=\"#64748b\">Nulle si la rotation est constante.</text>\n    <text x=\"355\" y=\"168\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#16a34a\">θ̇ = ω = 2πN/60 [rad/s]</text>\n  </svg>\n  <div class=\"svg-caption\">Mouvement circulaire : la vitesse est tangente, l'accélération centripète pointe TOUJOURS vers le centre O (E1 2026).</div>\n</div>\n\n                      <p><strong>Comment le retrouver en 2 lignes (sans apprendre par cœur) ?</strong> On écrit $\\vec{OG} = R\\,\\vec{x}_1$ et on dérive deux fois en utilisant la règle de la Fiche 3 Maths ($\\frac{d\\vec{x}_1}{dt} = +\\dot{\\theta}\\vec{y}_1$ et $\\frac{d\\vec{y}_1}{dt} = -\\dot{\\theta}\\vec{x}_1$) :</p>\n                      $$\\vec{V} = \\frac{d(R\\vec{x}_1)}{dt} = R\\dot{\\theta}\\,\\vec{y}_1 \\implies \\vec{\\Gamma} = \\frac{d(R\\dot{\\theta}\\vec{y}_1)}{dt} = R\\ddot{\\theta}\\,\\vec{y}_1 + R\\dot{\\theta}(-\\dot{\\theta}\\vec{x}_1) = R\\ddot{\\theta}\\,\\vec{y}_1 - R\\dot{\\theta}^2\\,\\vec{x}_1$$\n                      <p><em>Teste immédiatement le <strong>Labo 1 interactif (Centrifugeuse)</strong> pour voir les vecteurs $\\vec{V}$, $\\vec{\\Gamma}_n$ et $\\vec{\\Gamma}_t$ évoluer en temps réel !</em></p>\n                    "
+          "html": "\n                      <p>Quand un objet tourne en rond au bout d'un bras de longueur $R$ (une nacelle de centrifugeuse, une pale d'agitateur), sa vitesse est toujours <strong>tangente au cercle</strong> ($V = R\\omega$). Mais attention à son accélération : elle possède <strong>deux morceaux</strong> qu'il ne faut jamais confondre :</p>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 460 195\" width=\"440\" height=\"186\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <marker id=\"mArrG\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#16a34a\"/></marker>\n      <marker id=\"mArrR\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#dc2626\"/></marker>\n      <marker id=\"mArrO\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#ea580c\"/></marker>\n      <marker id=\"mArrB\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#2563eb\"/></marker>\n    </defs>\n    <!-- Trajectoire circulaire -->\n    <circle cx=\"125\" cy=\"105\" r=\"76\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\"/>\n    <circle cx=\"125\" cy=\"105\" r=\"4\" fill=\"#0f172a\"/>\n    <text x=\"112\" y=\"120\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">O</text>\n    <!-- Rayon OG à 25° -->\n    <line x1=\"125\" y1=\"105\" x2=\"194\" y2=\"73\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n    <text x=\"155\" y=\"102\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#2563eb\">R · x₁</text>\n    <circle cx=\"194\" cy=\"73\" r=\"5\" fill=\"#2563eb\"/>\n    <text x=\"204\" y=\"79\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">G</text>\n    <!-- Vitesse V -->\n    <line x1=\"194\" y1=\"73\" x2=\"167\" y2=\"16\" stroke=\"#16a34a\" stroke-width=\"3\" marker-end=\"url(#mArrG)\"/>\n    <text x=\"176\" y=\"25\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#16a34a\">V = R·θ̇·y₁</text>\n    <!-- Accélération normale -->\n    <line x1=\"194\" y1=\"73\" x2=\"144\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3\" marker-end=\"url(#mArrR)\"/>\n    <text x=\"122\" y=\"75\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Γ_n = −R·θ̇²·x₁</text>\n    <!-- Accélération tangentielle -->\n    <line x1=\"194\" y1=\"73\" x2=\"180\" y2=\"43\" stroke=\"#ea580c\" stroke-width=\"2.5\" marker-end=\"url(#mArrO)\"/>\n    <text x=\"195\" y=\"48\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#ea580c\">Γ_t = R·θ̈·y₁</text>\n\n    <!-- Encart explicatif droite -->\n    <rect x=\"258\" y=\"16\" width=\"194\" height=\"162\" rx=\"8\" fill=\"rgba(37,99,235,0.05)\" stroke=\"#cbd5e1\"/>\n    <text x=\"355\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">2 composantes d'accélération</text>\n    <text x=\"268\" y=\"60\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">1. Normale (centripète) :</text>\n    <text x=\"268\" y=\"76\" font-size=\"10.5\" fill=\"#334155\">−R·θ̇²·x₁ (pointe vers le centre O)</text>\n    <text x=\"268\" y=\"91\" font-size=\"10\" fill=\"#64748b\">Existe même à vitesse constante !</text>\n    <text x=\"268\" y=\"116\" font-size=\"11\" font-weight=\"bold\" fill=\"#ea580c\">2. Tangentielle (latérale) :</text>\n    <text x=\"268\" y=\"132\" font-size=\"10.5\" fill=\"#334155\">+R·θ̈·y₁ (colinéaire à la vitesse)</text>\n    <text x=\"268\" y=\"147\" font-size=\"10\" fill=\"#64748b\">Nulle si la rotation est constante.</text>\n    <text x=\"355\" y=\"168\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#16a34a\">θ̇ = ω = 2πN/60 [rad/s]</text>\n  </svg>\n  <div class=\"svg-caption\">Mouvement circulaire : la vitesse est tangente, l'accélération centripète pointe TOUJOURS vers le centre O (E1 2026).</div>\n</div>\n\n                      <p><strong>Comment le retrouver en 2 lignes (sans apprendre par cœur) ?</strong> On écrit $\\vec{OG} = R\\,\\vec{x}_1$ et on dérive deux fois en utilisant la règle de la Fiche 3 Maths ($\\frac{d\\vec{x}_1}{dt} = +\\dot{\\theta}\\vec{y}_1$ et $\\frac{d\\vec{y}_1}{dt} = -\\dot{\\theta}\\vec{x}_1$) :</p>\n                      $$\\vec{V} = \\frac{d(R\\vec{x}_1)}{dt} = R\\dot{\\theta}\\,\\vec{y}_1 \\implies \\vec{\\Gamma} = \\frac{d(R\\dot{\\theta}\\vec{y}_1)}{dt} = R\\ddot{\\theta}\\,\\vec{y}_1 + R\\dot{\\theta}(-\\dot{\\theta}\\vec{x}_1) = R\\ddot{\\theta}\\,\\vec{y}_1 - R\\dot{\\theta}^2\\,\\vec{x}_1$$\n                      <p><em>Teste immédiatement le <strong>Labo 1 interactif (Centrifugeuse)</strong> pour voir les vecteurs $\\vec{V}$, $\\vec{\\Gamma}_n$ et $\\vec{\\Gamma}_t$ évoluer en temps réel !</em></p>\n                    "
         },
         {
           "heading": "2. Passer d'un solide à l'autre : les lois entrée-sortie cinématiques",
@@ -31,12 +31,12 @@ window.AGREG_DATA.meca = {
     },
     {
       "id": "meca_f2",
-      "shortTitle": "F2. Statique & Torseurs",
-      "title": "Fiche 2 — Isolement, BAME, Liaisons, PFS & Transport de torseur (Babar)",
+      "shortTitle": "F2. Statique, Torseurs & Hyperstatisme",
+      "title": "Fiche 2 — Isolement, BAME, Liaisons, PFS, Babar & Hyperstatisme",
       "criticite": "Indispensable",
-      "readTime": "15 min",
+      "readTime": "16 min",
       "annales": "E1 2025 (Q16–Q18 agitateur), E2 2023–2026 (portiques, poutres, coffrages)",
-      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Démarche statique obligatoire (4 étapes) :</strong> 1) <strong>Isoler</strong> un solide (ou un ensemble) $\\to$ 2) Faire le <strong>BAME</strong> (Bilan des Actions Mécaniques Extérieures) $\\to$ 3) Écrire le <strong>PFS</strong> $\\to$ 4) Résoudre.</li>\n                <li><strong>Principe Fondamental de la Statique (PFS) :</strong> à l'équilibre,\n                  $$\\sum \\vec{F}_{\\text{ext}} = \\vec{0} \\qquad\\text{et}\\qquad \\sum \\vec{M}_{A,\\text{ext}} = \\vec{0} \\quad (\\text{en n'importe quel point } A)$$\n                </li>\n                <li><strong>Torseur d'action mécanique :</strong> c'est le duo $\\{\\mathcal{T}\\} = \\begin{Bmatrix} \\vec{R} \\\\ \\vec{M}_O \\end{Bmatrix}_O$.</li>\n                <li><strong>Transport du moment d'un point $O$ vers un point $A$ (Babar) :</strong> $\\mathbf{\\vec{M}_A = \\vec{M}_O + \\vec{AO}\\wedge\\vec{R}}$.</li>\n              </ul>\n            ",
+      "essentials": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Démarche statique obligatoire (4 étapes) :</strong> 1) <strong>Isoler</strong> un solide (ou un ensemble) $\\to$ 2) Faire le <strong>BAME</strong> (Bilan des Actions Mécaniques Extérieures) $\\to$ 3) Écrire le <strong>PFS</strong> $\\to$ 4) Résoudre.</li>\n                <li><strong>Principe Fondamental de la Statique (PFS) :</strong> à l'équilibre,\n                  $$\\sum \\vec{F}_{\\text{ext}} = \\vec{0} \\qquad\\text{et}\\qquad \\sum \\vec{M}_{A,\\text{ext}} = \\vec{0} \\quad (\\text{en n'importe quel point } A)$$\n                </li>\n                <li><strong>Torseur d'action mécanique :</strong> c'est le duo $\\{\\mathcal{T}\\} = \\begin{Bmatrix} \\vec{R} \\\\ \\vec{M}_O \\end{Bmatrix}_O$.</li>\n                <li><strong>Transport du moment d'un point $O$ vers un point $A$ (Babar) :</strong> $\\mathbf{\\vec{M}_A = \\vec{M}_O + \\vec{AO}\\wedge\\vec{R}}$.</li>\n                <li><strong>Degré d'hyperstatisme $h$ :</strong> $h = m - E_s + I_s$ (avec $E_s = 6(p-1)$ en 3D ou $3(p-1)$ en 2D). Si $h = 0$ : <strong>isostatique</strong> (résoluble par le PFS seul) ; si $h > 0$ : <strong>hyperstatique</strong> (nécessite la RDM / déformations).</li>\n              </ul>\n            ",
       "sections": [
         {
           "heading": "1. Les 4 liaisons mécaniques à reconnaître instantanément en 2D",
@@ -49,6 +49,30 @@ window.AGREG_DATA.meca = {
         {
           "heading": "3. L'astuce de résolution du PFS qui fait gagner 10 minutes",
           "html": "\n                      <p>Dans le plan 2D, le PFS donne <strong>3 équations scalaires</strong> : $\\sum F_x = 0$, $\\sum F_y = 0$ et $\\sum M_{A,z} = 0$.</p>\n                      <ul>\n                        <li><strong>Règle d'or :</strong> écris TOUJOURS l'équation des moments <strong>au point où se trouvent le plus d'inconnues</strong> (par exemple un pivot $A$ où passent $X_A$ et $Y_A$). Comme leur bras de levier en $A$ est nul, $X_A$ et $Y_A$ disparaissent de l'équation et tu trouves l'autre appui $Y_B$ en une ligne !</li>\n                        <li><strong>Isolement d'un sous-ensemble :</strong> les efforts <em>intérieurs</em> entre deux pièces faisant partie du même ensemble isolé s'annulent deux à deux (action = réaction). Pour trouver un effort dans une articulation interne, il suffit de « couper » et d'isoler une seule moitié (ex. demi-portique ABC en Q14 E2 2025).</li>\n                      </ul>\n                    "
+        },
+        {
+          "heading": "4. Liaisons usuelles en 3D & Degré d'hyperstatisme h",
+          "html": `
+            <p>En 3D, chaque solide possède <strong>6 degrés de liberté</strong> (3 translations + 3 rotations). Pour chaque liaison parfaite, $\\text{ddl} + N_{\\text{inconnues}} = 6$ :</p>
+            <table class="data-table">
+              <thead><tr><th>Liaison (3D)</th><th>ddl libres</th><th>Inconnues statiques ($I_s$)</th><th>Composantes nulles (effort)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Encastrement</strong></td><td>0</td><td><strong>6</strong> ($X,Y,Z,L,M,N$)</td><td>Aucune</td></tr>
+                <tr><td><strong>Pivot</strong> (axe $\\vec{z}$)</td><td>1 ($R_z$)</td><td><strong>5</strong> ($X,Y,Z,L,M$)</td><td>$N = 0$</td></tr>
+                <tr><td><strong>Glissière</strong> (axe $\\vec{x}$)</td><td>1 ($T_x$)</td><td><strong>5</strong> ($Y,Z,L,M,N$)</td><td>$X = 0$</td></tr>
+                <tr><td><strong>Pivot glissant</strong> (axe $\\vec{x}$)</td><td>2 ($T_x, R_x$)</td><td><strong>4</strong> ($Y,Z,M,N$)</td><td>$X = 0, L = 0$</td></tr>
+                <tr><td><strong>Rotule</strong> (centre $O$)</td><td>3 ($R_x,R_y,R_z$)</td><td><strong>3</strong> ($X,Y,Z$)</td><td>$L = M = N = 0$</td></tr>
+                <tr><td><strong>Appui plan</strong> (normale $\\vec{z}$)</td><td>3 ($T_x,T_y,R_z$)</td><td><strong>3</strong> ($Z,L,M$)</td><td>$X = Y = N = 0$</td></tr>
+                <tr><td><strong>Ponctuelle</strong> (normale $\\vec{z}$)</td><td>5</td><td><strong>1</strong> ($Z$)</td><td>$X=Y=L=M=N=0$</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Calcul du degré d'hyperstatisme $h$ :</strong> pour un mécanisme de $p$ pièces (bâti compris), $m$ mobilités indépendantes ($m = m_u + m_i$) et $I_s$ inconnues statiques totales :</p>
+            $$\\mathbf{h = m - E_s + I_s} \\qquad \\text{avec } E_s = 6(p - 1) \\text{ en 3D (ou } 3(p-1) \\text{ en 2D)}$$
+            <ul>
+              <li>$h = 0$ : système <strong>isostatique</strong> (aucune contrainte de montage, calculable par le PFS seul).</li>
+              <li>$h > 0$ : système <strong>hyperstatique de degré $h$</strong> (plus rigide, mais nécessite des tolérances géométriques serrées ; en RDM, il faut ajouter $h$ équations de déformation).</li>
+            </ul>
+          `
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Inverser $\\vec{AO}$ et $\\vec{OA}$ dans Babar :</strong> la formule est $\\vec{M}_A = \\vec{M}_O + \\vec{AO}\\wedge\\vec{R}$ (et non $\\vec{OA}\\wedge\\vec{R}$ !). Moyen mnémotechnique : on lit $A$ en premier, puis $O$ $\\implies \\vec{AO}$.</li>\n                <li><strong>Oublier de préciser clairement le système isolé</strong> : le jury attend toujours « On isole le solide $S$ » avant le bilan des forces.</li>\n                <li><strong>Ajouter le moment en $O$ avec le bras de levier de mauvais signe :</strong> vérifie toujours que $\\vec{M}_O$ et $\\vec{AO}\\wedge\\vec{R}$ tournent dans le même sens quand la force pousse du même côté !</li>\n              </ul>\n            ",
@@ -69,7 +93,7 @@ window.AGREG_DATA.meca = {
         },
         {
           "heading": "2. Le PFD en translation et en rotation : la même logique !",
-          "html": "\n                      <p>Le PFD est simplement la généralisation du PFS quand le système accélère (au lieu de $= 0$, on écrit $= m\\vec{\\Gamma}$ ou $= J\\dot{\\omega}$) :</p>\n                      <table class=\"data-table\">\n                        <thead><tr><th>Mouvement</th><th>Équation du PFD</th><th>Signification concrète</th></tr></thead>\n                        <tbody>\n                          <tr><td><strong>Translation</strong></td><td>$\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{\\Gamma}_G$</td><td>Force nette ($\\text{N}$) $=$ Masse ($\\text{kg}$) $\\times$ Accélération ($\\text{m/s}^2$)</td></tr>\n                          <tr><td><strong>Rotation (axe fixe $\\Delta$)</strong></td><td>$\\sum M_{\\Delta,\\text{ext}} = J_\\Delta\\,\\dot{\\omega}$</td><td>Couple net ($\\text{N}\\cdot\\text{m}$) $=$ Inertie ($\\text{kg}\\cdot\\text{m}^2$) $\\times$ Accél. angulaire ($\\text{rad/s}^2$)</td></tr>\n                        </tbody>\n                      </table>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 440 175\" width=\"425\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <marker id=\"pArrR\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#dc2626\"/></marker>\n      <marker id=\"pArrB\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#2563eb\"/></marker>\n      <marker id=\"pArrG\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#16a34a\"/></marker>\n    </defs>\n    <!-- Siège incliné de 16.5° -->\n    <line x1=\"120\" y1=\"140\" x2=\"152\" y2=\"32\" stroke=\"#475569\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <line x1=\"56\" y1=\"140\" x2=\"120\" y2=\"140\" stroke=\"#475569\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <!-- Centre de gravité G -->\n    <circle cx=\"112\" cy=\"96\" r=\"6\" fill=\"#2563eb\"/>\n    <text x=\"95\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">G</text>\n    <!-- Axes xp et zp -->\n    <line x1=\"112\" y1=\"96\" x2=\"195\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#pArrB)\"/>\n    <text x=\"198\" y=\"128\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#2563eb\">xₚ (ventre-dos)</text>\n    <line x1=\"112\" y1=\"96\" x2=\"136\" y2=\"24\" stroke=\"#0284c7\" stroke-width=\"2\" marker-end=\"url(#pArrB)\"/>\n    <text x=\"142\" y=\"28\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0284c7\">zₚ</text>\n    <!-- Force centripète résultante (vers le centre à gauche) -->\n    <line x1=\"112\" y1=\"96\" x2=\"36\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3.2\" marker-end=\"url(#pArrR)\"/>\n    <text x=\"20\" y=\"84\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">m·Γ_n</text>\n    <!-- Poids -->\n    <line x1=\"112\" y1=\"96\" x2=\"112\" y2=\"154\" stroke=\"#16a34a\" stroke-width=\"2.2\" marker-end=\"url(#pArrG)\"/>\n    <text x=\"118\" y=\"160\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">P = m·g</text>\n\n    <!-- Encart PFD -->\n    <rect x=\"242\" y=\"16\" width=\"190\" height=\"142\" rx=\"8\" fill=\"rgba(37,99,235,0.05)\" stroke=\"#cbd5e1\"/>\n    <text x=\"337\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">PFD = ΣF_ext = m·Γ</text>\n    <text x=\"252\" y=\"60\" font-size=\"10.5\" fill=\"#334155\">• Sur xₚ : F_x = −m·Rθ̇²cosα</text>\n    <text x=\"258\" y=\"75\" font-size=\"9.5\" fill=\"#16a34a\">→ plaque au dossier (3g)</text>\n    <text x=\"252\" y=\"96\" font-size=\"10.5\" fill=\"#334155\">• Sur y₁ : F_y = +m·Rθ̈</text>\n    <text x=\"258\" y=\"111\" font-size=\"9.5\" fill=\"#d97706\">→ effort latéral (&lt; 0,1mg)</text>\n    <text x=\"252\" y=\"132\" font-size=\"10.5\" fill=\"#334155\">• Sur zₚ : F_z = −m·Rθ̇²sinα</text>\n    <text x=\"258\" y=\"147\" font-size=\"9.5\" fill=\"#2563eb\">→ maintient dans le siège</text>\n  </svg>\n  <div class=\"svg-caption\">Application du PFD sur le passager (Q10 E1 2026) : les signes confirment l'absence de décollement.</div>\n</div>\n"
+          "html": "\n                      <p>Le PFD est simplement la généralisation du PFS quand le système accélère (au lieu de $= 0$, on écrit $= m\\vec{\\Gamma}$ ou $= J\\dot{\\omega}$) :</p>\n                      <table class=\"data-table\">\n                        <thead><tr><th>Mouvement</th><th>Équation du PFD</th><th>Signification concrète</th></tr></thead>\n                        <tbody>\n                          <tr><td><strong>Translation</strong></td><td>$\\sum \\vec{F}_{\\text{ext}} = m\\,\\vec{\\Gamma}_G$</td><td>Force nette ($\\text{N}$) $=$ Masse ($\\text{kg}$) $\\times$ Accélération ($\\text{m/s}^2$)</td></tr>\n                          <tr><td><strong>Rotation (axe fixe $\\Delta$)</strong></td><td>$\\sum M_{\\Delta,\\text{ext}} = J_\\Delta\\,\\dot{\\omega}$</td><td>Couple net ($\\text{N}\\cdot\\text{m}$) $=$ Inertie ($\\text{kg}\\cdot\\text{m}^2$) $\\times$ Accél. angulaire ($\\text{rad/s}^2$)</td></tr>\n                        </tbody>\n                      </table>\n                      \n<div class=\"svg-figure\">\n  <svg viewBox=\"0 0 440 175\" width=\"425\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\">\n    <defs>\n      <marker id=\"pArrR\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#dc2626\"/></marker>\n      <marker id=\"pArrB\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#2563eb\"/></marker>\n      <marker id=\"pArrG\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 Z\" fill=\"#16a34a\"/></marker>\n    </defs>\n    <!-- Siège incliné de 16.5° -->\n    <line x1=\"120\" y1=\"140\" x2=\"152\" y2=\"32\" stroke=\"#475569\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <line x1=\"56\" y1=\"140\" x2=\"120\" y2=\"140\" stroke=\"#475569\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <!-- Centre de gravité G -->\n    <circle cx=\"112\" cy=\"96\" r=\"6\" fill=\"#2563eb\"/>\n    <text x=\"95\" y=\"92\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">G</text>\n    <!-- Axes xp et zp -->\n    <line x1=\"112\" y1=\"96\" x2=\"195\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#pArrB)\"/>\n    <text x=\"198\" y=\"128\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#2563eb\">xₚ (ventre-dos)</text>\n    <line x1=\"112\" y1=\"96\" x2=\"136\" y2=\"24\" stroke=\"#0284c7\" stroke-width=\"2\" marker-end=\"url(#pArrB)\"/>\n    <text x=\"142\" y=\"28\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0284c7\">zₚ</text>\n    <!-- Force centripète résultante -->\n    <line x1=\"112\" y1=\"96\" x2=\"36\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3.2\" marker-end=\"url(#pArrR)\"/>\n    <text x=\"20\" y=\"84\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">m·Γ_n</text>\n    <!-- Poids -->\n    <line x1=\"112\" y1=\"96\" x2=\"112\" y2=\"154\" stroke=\"#16a34a\" stroke-width=\"2.2\" marker-end=\"url(#pArrG)\"/>\n    <text x=\"118\" y=\"160\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">P = m·g</text>\n\n    <!-- Encart PFD -->\n    <rect x=\"242\" y=\"16\" width=\"190\" height=\"142\" rx=\"8\" fill=\"rgba(37,99,235,0.05)\" stroke=\"#cbd5e1\"/>\n    <text x=\"337\" y=\"36\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0f172a\">PFD = ΣF_ext = m·Γ</text>\n    <text x=\"252\" y=\"60\" font-size=\"10.5\" fill=\"#334155\">• Sur xₚ : F_x = −m·Rθ̇²cosα</text>\n    <text x=\"258\" y=\"75\" font-size=\"9.5\" fill=\"#16a34a\">→ plaque au dossier (3g)</text>\n    <text x=\"252\" y=\"96\" font-size=\"10.5\" fill=\"#334155\">• Sur y₁ : F_y = +m·Rθ̈</text>\n    <text x=\"258\" y=\"111\" font-size=\"9.5\" fill=\"#d97706\">→ effort latéral (&lt; 0,1mg)</text>\n    <text x=\"252\" y=\"132\" font-size=\"10.5\" fill=\"#334155\">• Sur zₚ : F_z = −m·Rθ̇²sinα</text>\n    <text x=\"258\" y=\"147\" font-size=\"9.5\" fill=\"#2563eb\">→ maintient dans le siège</text>\n  </svg>\n  <div class=\"svg-caption\">Application du PFD sur le passager (Q10 E1 2026) : les signes confirment l'absence de décollement.</div>\n</div>\n"
         }
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Confondre moment d'inertie dynamique $J$ ($\\text{kg}\\cdot\\text{m}^2$) et moment quadratique RDM $I_G$ ($\\text{m}^4$) :</strong> le premier sert en dynamique (PFD/TEC), le second en RDM (flexion/flambement).</li>\n                <li><strong>Oublier le poids ou un couple résistant dans le BAME</strong> avant d'appliquer le PFD. (Astuce : pour un axe de rotation <em>vertical</em> comme le LuneXplorer, le poids est parallèle à l'axe $\\Delta$, donc son moment autour de $\\Delta$ est nul !)</li>\n                <li><strong>Mettre la force centrifuge dans le bilan des forces en repère galiléen :</strong> dans un repère fixe $R_0$, la force centrifuge n'existe pas — c'est le siège qui pousse le passager vers le centre ($-mR\\dot{\\theta}^2\\vec{x}_1$).</li>\n              </ul>\n            ",
@@ -116,6 +140,91 @@ window.AGREG_DATA.meca = {
       ],
       "traps": "\n              <ul style=\"margin:0;padding-left:18px;\">\n                <li><strong>Multiplier par $\\eta$ au lieu de diviser</strong> quand on remonte de la charge vers le moteur : erreur classique qui sous-dimensionne le moteur !</li>\n                <li><strong>Se tromper de sens dans le rapport de réduction $i$ :</strong> un sujet écrit $i = 0{,}0097$ ($\\omega_s/\\omega_m < 1$, E1 2026) et l'autre $i_{\\text{eff}} = 100{,}8$ ($\\omega_m/\\omega_s > 1$, E1 2025). Vérifie TOUJOURS physiquement que $\\omega_m > \\omega_s$ !</li>\n                <li><strong>Oublier le rendement du moteur lui-même</strong> quand on demande la puissance électrique <em>absorbée</em> ($P_{\\text{abs}} = P_{\\text{utile moteur}} / \\eta_{\\text{moteur}}$).</li>\n              </ul>\n            ",
       "workedExample": "\n              <p><strong>Énoncé (Q14 E1 2026 — Scénario 2g avec 5 moteurs) :</strong> La colonne demande $P_{\\text{colonne}} = 81\\,700\\text{ W}$ à $\\omega_{\\text{colonne}} = 1{,}73\\text{ rad/s}$. 5 groupes motoréducteurs identiques entraînent le disque par friction ($\\eta_{\\text{roue}} = 0{,}98$, $\\eta_{\\text{red}} = 0{,}975$, rapport global $i_{\\text{tot}} = \\omega_{\\text{colonne}}/\\omega_{\\text{mot}} = 0{,}0097$). Calculer $P_{\\text{moteur}}$ et $C_{\\text{moteur}}$.</p>\n              <p><strong>1. Puissance par roue de friction :</strong> $P_{\\text{roue}} = \\dfrac{P_{\\text{colonne}}}{5 \\times \\eta_{\\text{roue}}} = \\dfrac{81\\,700}{5 \\times 0{,}98} = 16\\,673\\text{ W}$.</p>\n              <p><strong>2. Puissance utile par moteur :</strong> $P_{\\text{moteur}} = \\dfrac{P_{\\text{roue}}}{\\eta_{\\text{red}}} = \\dfrac{16\\,673}{0{,}975} = \\mathbf{17\\,101\\text{ W} \\approx 17{,}1\\text{ kW}}$.</p>\n              <p><strong>3. Vitesse & Couple moteur :</strong> $\\omega_{\\text{mot}} = \\dfrac{\\omega_{\\text{colonne}}}{i_{\\text{tot}}} = \\dfrac{1{,}73}{0{,}0097} \\approx 178{,}4\\text{ rad/s}$, d'où :\n              $$C_{\\text{moteur}} = \\frac{P_{\\text{moteur}}}{\\omega_{\\text{mot}}} = \\frac{17\\,101}{178{,}4} \\approx \\mathbf{95{,}9\\text{ N}\\cdot\\text{m}}$$</p>\n              <p><strong>4. Conclusion :</strong> En service continu S1 ($13{,}5\\text{ kW}$), le moteur est trop faible ($17{,}1 > 13{,}5\\text{ kW}$) ; il faudra vérifier le fonctionnement intermittent S6 !</p>\n            "
+    },
+    {
+      "id": "meca_f6",
+      "shortTitle": "F6. Frottement (Coulomb) & Arc-boutement",
+      "title": "Fiche 6 — Frottement sec (Lois de Coulomb), Cône de frottement & Irréversibilité",
+      "criticite": "Fréquent",
+      "readTime": "13 min",
+      "annales": "E1 2023–2026 (Roues de friction, freins, vérins vis-écrou, adhérence)",
+      "essentials": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Décomposition de l'action de contact $\\vec{R}_{1\\to 2}$ :</strong> $\\vec{R} = \\vec{N} + \\vec{T}$ (composante normale $\\vec{N}$ perpendiculaire au contact, composante tangentielle $\\vec{T}$ dans le plan tangent).</li>
+          <li><strong>Lois de Coulomb (coefficient de frottement $f = \\tan\\varphi$, où $\\varphi$ est l'angle de frottement) :</strong>
+            <ul>
+              <li><strong>Adhérence ($\\vec{V}_g = \\vec{0}$, pas de glissement) :</strong> $\\mathbf{\\|\\vec{T}\\| \\le f \\cdot \\|\\vec{N}\\|}$ (le vecteur $\\vec{R}$ reste à l'<strong>intérieur</strong> du cône de frottement).</li>
+              <li><strong>Glissement ($\\vec{V}_g \\neq \\vec{0}$) :</strong> $\\mathbf{\\|\\vec{T}\\| = f \\cdot \\|\\vec{N}\\|}$ et $\\vec{T}$ est <strong>opposé au sens de la vitesse de glissement</strong> ($\\vec{T} \\cdot \\vec{V}_g < 0$, donc puissance dissipée en chaleur !).</li>
+            </ul>
+          </li>
+          <li><strong>Irréversibilité d'un système vis-écrou (angle d'hélice $\\alpha$, frottement $\\varphi$) :</strong> si $\\mathbf{\\alpha < \\varphi}$ (soit $\\tan\\alpha < f$), le système est <strong>irréversible</strong> (la charge ne peut pas redescendre toute seule quand on coupe le moteur — sécurité intrinsèque !).</li>
+        </ul>
+      `,
+      "sections": [
+        {
+          "heading": "1. Le cône de frottement : visualiser adhérence vs glissement",
+          "html": `
+            <p>Imagine un bloc posé sur une table rugueuse. Si tu pousses doucement horizontalement, il ne bouge pas : la table répond par une force tangentielle $T$ qui équilibre ta poussée, tant que l'effort résultant $\\vec{R}$ reste dans le <strong>cône de frottement</strong> de demi-angle au sommet $\\varphi = \\arctan(f)$ :</p>
+            <div class="svg-figure">
+              <svg viewBox="0 0 460 165" width="440" height="158" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="fArrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>
+                  <marker id="fArrR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/></marker>
+                  <marker id="fArrG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>
+                </defs>
+                <!-- Sol -->
+                <line x1="20" y1="138" x2="215" y2="138" stroke="#0f172a" stroke-width="3"/>
+                <!-- Cône de frottement -->
+                <polygon points="118,138 66,34 170,34" fill="rgba(22,163,74,0.12)" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <line x1="118" y1="138" x2="118" y2="28" stroke="#2563eb" stroke-width="2.4" marker-end="url(#fArrB)"/>
+                <text x="124" y="34" font-size="11" font-weight="bold" fill="#2563eb">N (normale)</text>
+                <!-- Vecteur R sur le bord du cône -->
+                <line x1="118" y1="138" x2="164" y2="46" stroke="#dc2626" stroke-width="2.8" marker-end="url(#fArrR)"/>
+                <text x="172" y="54" font-size="11" font-weight="bold" fill="#dc2626">R (glissement)</text>
+                <!-- Composante T -->
+                <line x1="118" y1="138" x2="164" y2="138" stroke="#d97706" stroke-width="3"/>
+                <text x="142" y="153" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b45309">T = f·N</text>
+                <text x="134" y="88" font-size="11" font-weight="bold" fill="#166534">φ</text>
+                <text x="118" y="18" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#166534">Cône d'adhérence (tan φ = f)</text>
+
+                <!-- Encart droite -->
+                <rect x="234" y="12" width=\"220\" height="142" rx="8" fill="rgba(37,99,235,0.05)" stroke="#cbd5e1"/>
+                <text x="344" y="32" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Lois de Coulomb (en 2 cas)</text>
+                <text x="244" y="56" font-size="10.5" font-weight="bold" fill="#16a34a">1. Adhérence (V_g = 0) :</text>
+                <text x="244" y="72" font-size="10" fill="#334155">‖T‖ ≤ f · ‖N‖  (R dans le cône)</text>
+                <text x="244" y="96" font-size="10.5" font-weight="bold" fill="#dc2626">2. Glissement (V_g ≠ 0) :</text>
+                <text x="244" y="112" font-size="10" fill="#334155">‖T‖ = f · ‖N‖  (R sur le bord)</text>
+                <text x="244" y="128" font-size="10" fill="#dc2626">T opposé à V_g (dissipe chaleur)</text>
+                <text x="344" y="146" text-anchor="middle" font-size="9.5" fill="#64748b">Ex : acier/acier sec f ≈ 0,15 à 0,20</text>
+              </svg>
+              <div class="svg-caption">Tant que R reste dans le cône vert, il y a adhérence. Dès que R touche le bord, le solide glisse (T = f·N).</div>
+            </div>
+          `
+        },
+        {
+          "heading": "2. Arc-boutement & Rendement d'un système vis-écrou",
+          "html": `
+            <ul>
+              <li><strong>Arc-boutement (blocage géométrique) :</strong> dans un tiroir ou un coulisseau trop court poussé de travers (excentration $e$), le frottement bloque le mouvement <em>quelle que soit la force appliquée</em> dès que $e > \\dfrac{L}{2f}$ (solution : allonger le guidage $L$ ou réduire $f$ avec des billes/téflon).</li>
+              <li><strong>Rendement d'un vis-écrou en montée :</strong> $\\eta = \\dfrac{\\tan\\alpha}{\\tan(\\alpha + \\varphi)}$ (avec $\\tan\\alpha = \\dfrac{p}{\\pi d_m}$). Si $\\alpha < \\varphi$, le rendement est inférieur à $50\\,\\%$, mais le mécanisme est <strong>irréversible</strong> (idéal pour un cric ou un vérin de levage !).</li>
+            </ul>
+          `
+        }
+      ],
+      "traps": `
+        <ul style="margin:0;padding-left:18px;">
+          <li><strong>Écrire $T = f \\cdot N$ alors que le solide est immobile (adhérence) :</strong> FAUX ! À l'arrêt, on a seulement l'inégalité $T \\le f \\cdot N$ (la valeur exacte de $T$ est donnée par le PFS, pas par $f\\cdot N$, sauf à la <em>limite du glissement</em> !).</li>
+          <li><strong>Se tromper de sens pour $\\vec{T}_{1\\to 2}$ :</strong> la force de frottement exercée par le sol $1$ sur le solide $2$ est toujours opposée à la vitesse de glissement $\\vec{V}_{2/1}$ (elle freine le glissement !).</li>
+          <li><strong>Oublier le facteur $2$ sur un frein à disque</strong> (2 plaquettes serrant des deux côtés du disque : couple de freinage $C_f = 2 \\cdot f \\cdot N \\cdot R_m$).</li>
+        </ul>
+      `,
+      "workedExample": `
+        <p><strong>Énoncé (Roue de friction — type LuneXplorer E1 2026) :</strong> Une roue de friction de rayon $R = 0{,}25\\text{ m}$ doit transmettre un effort tangentiel $T = 1\\,800\\text{ N}$ sans glisser sur le disque central. Le coefficient d'adhérence bandage/acier vaut $f = 0{,}45$. Calculer l'effort normal minimal de serrage $N_{\\min}$ à appliquer par le vérin presseur (avec un coefficient de sécurité $s = 1{,}5$).</p>
+        <p><strong>1. Condition de non-glissement (Coulomb) :</strong> Pour assurer l'adhérence, il faut $T \\le f \\cdot N \\implies N \\ge \\dfrac{T}{f}$.</p>
+        <p><strong>2. Prise en compte de la sécurité :</strong> $N_{\\min} = s \\cdot \\dfrac{T}{f}$.</p>
+        <p><strong>3. Application numérique :</strong> $N_{\\min} = 1{,}5 \\times \\dfrac{1\\,800}{0{,}45} = 1{,}5 \\times 4\\,000 = \\mathbf{6\\,000\\text{ N} = 6{,}0\\text{ kN}}$.</p>
+        <p><strong>4. Conclusion :</strong> Le vérin presseur doit maintenir au moins $6{,}0\\text{ kN}$ sur chaque roue pour garantir l'entraînement sans patinage.</p>
+      `
     }
   ],
   "flashcards": [
@@ -328,6 +437,41 @@ window.AGREG_DATA.meca = {
       "tag": "F5 • Énergie",
       "front": "Comment calculer l'énergie électrique consommée sur une année (en $\\text{kWh}$) pour un moteur absorbant $P_{\\text{abs}}$ (en $\\text{kW}$) et fonctionnant $40\\,\\%$ du temps ?",
       "back": "$$E_{\\text{an}} = P_{\\text{abs}} \\times 0{,}40 \\times 24 \\times 365 \\quad [\\text{kWh}]$$ (Q14 E1 2025)."
+    },
+    {
+      "id": "meca_fc31",
+      "lessonId": "meca_f6",
+      "tag": "F6 • Coulomb",
+      "front": "Énoncer les lois de Coulomb : (1) en <strong>adhérence</strong> ($V_g = 0$) ; (2) en <strong>glissement</strong> ($V_g \\neq 0$).",
+      "back": "(1) Adhérence : $\\|\\vec{T}\\| \\le f\\cdot\\|\\vec{N}\\|$ ($\\vec{R}$ dans le cône).<br>(2) Glissement : $\\|\\vec{T}\\| = f\\cdot\\|\\vec{N}\\|$ et $\\vec{T}$ opposé à $\\vec{V}_g$."
+    },
+    {
+      "id": "meca_fc32",
+      "lessonId": "meca_f6",
+      "tag": "F6 • Coulomb",
+      "front": "Quelle relation relie le coefficient de frottement $f$ et le demi-angle au sommet $\\varphi$ du cône de frottement ?",
+      "back": "$$f = \\tan(\\varphi) \\iff \\varphi = \\arctan(f)$$"
+    },
+    {
+      "id": "meca_fc33",
+      "lessonId": "meca_f6",
+      "tag": "F6 • Irréversibilité",
+      "front": "À quelle condition un système <strong>vis-écrou</strong> (angle d'hélice $\\alpha$, angle de frottement $\\varphi$) est-il <strong>irréversible</strong> ?",
+      "back": "Dès que $\\mathbf{\\alpha < \\varphi}$ (soit $\\tan\\alpha < f$) : la charge ne peut pas faire tourner la vis en redescendant."
+    },
+    {
+      "id": "meca_fc34",
+      "lessonId": "meca_f6",
+      "tag": "F6 • Arc-boutement",
+      "front": "Qu'est-ce que l'<strong>arc-boutement</strong> dans un guidage en translation ? Comment l'éviter ?",
+      "back": "Blocage géométrique dû au frottement quand la force est trop excentrée ($e > L / (2f)$). On l'évite en <strong>allongeant le guidage $L$</strong> ou en <strong>diminuant $f$</strong>."
+    },
+    {
+      "id": "meca_fc35",
+      "lessonId": "meca_f2",
+      "tag": "F2 • Hyperstatisme",
+      "front": "Écrire la formule du degré d'hyperstatisme $h$ en 3D et indiquer ce que signifie $h = 0$ vs $h > 0$.",
+      "back": "$$h = m - 6(p - 1) + I_s$$ • $h = 0$ : isostatique (PFS suffit).<br>• $h > 0$ : hyperstatique (nécessite la RDM / déformations)."
     }
   ],
   "qcm": [
@@ -690,6 +834,54 @@ window.AGREG_DATA.meca = {
       ],
       "answer": 0,
       "explanation": "À puissance (quasi) conservée ($P = C\\omega$), baisser la vitesse augmente proportionnellement le couple !"
+    },
+    {
+      "lessonId": "meca_f6",
+      "question": "Un bloc de poids $N = 200\\text{ N}$ repose sur un plan horizontal avec un coefficient d'adhérence $f = 0{,}30$. Quelle force horizontale maximale peut-on appliquer sans qu'il glisse ?",
+      "choices": [
+        "$60\\text{ N}$",
+        "$200\\text{ N}$",
+        "$667\\text{ N}$",
+        "$30\\text{ N}$"
+      ],
+      "answer": 0,
+      "explanation": "Condition d'adhérence de Coulomb : $T_{\\max} = f \\cdot N = 0{,}30 \\times 200 = 60\\text{ N}$."
+    },
+    {
+      "lessonId": "meca_f6",
+      "question": "Un bloc immobile ($V_g = 0$) de poids $N = 100\\text{ N}$ ($f = 0{,}5$) est tiré horizontalement par une force $F = 20\\text{ N}$. Que vaut l'effort tangentiel de frottement $T$ ?",
+      "choices": [
+        "$20\\text{ N}$ (donné par le PFS, car $20 \\le 50\\text{ N}$)",
+        "$50\\text{ N}$ ($f\\cdot N$)",
+        "$0\\text{ N}$",
+        "$100\\text{ N}$"
+      ],
+      "answer": 0,
+      "explanation": "Piège classique : en adhérence, $T$ équilibre exactement la sollicitation ($20\\text{ N}$) tant qu'il reste inférieur au seuil $f\\cdot N = 50\\text{ N}$ !"
+    },
+    {
+      "lessonId": "meca_f6",
+      "question": "Un système vis-écrou a un angle d'hélice $\\alpha = 4^\\circ$ et un angle de frottement $\\varphi = 9^\\circ$. Ce mécanisme est :",
+      "choices": [
+        "<strong>Irréversible</strong> ($\\alpha < \\varphi$)",
+        "Réversible",
+        "De rendement supérieur à $80\\,\\%$",
+        "Impossible à actionner"
+      ],
+      "answer": 0,
+      "explanation": "Comme $\\alpha < \\varphi$, la charge ne peut pas redescendre seule : le système est irréversible."
+    },
+    {
+      "lessonId": "meca_f2",
+      "question": "En 3D, combien d'inconnues statiques introduit une liaison <strong>rotule</strong> parfaite ?",
+      "choices": [
+        "$3$ ($X, Y, Z$ ; les 3 moments sont nuls)",
+        "$5$",
+        "$1$",
+        "$6$"
+      ],
+      "answer": 0,
+      "explanation": "La rotule laisse les 3 rotations libres (3 moments nuls) et bloque les 3 translations ($X, Y, Z$)."
     }
   ]
 };
